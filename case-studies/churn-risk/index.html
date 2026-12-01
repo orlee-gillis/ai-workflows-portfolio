@@ -53,6 +53,10 @@ iframe{width:100%;height:900px;border:1px solid #DDDEE1;border-radius:12px}
 <div class="note"><strong>Demo.</strong> Every customer, name, and number on this page is invented, and the product, Ridgeline, is fictional. The results show how the method works. They do not prove that the workflow predicts churn. Figures marked <span class="assume">ASSUMPTION</span> are not measured.</div>
 
 <section>
+  <iframe src="illustration.html" title="Churn-risk workflow illustration (demo)"></iframe>
+</section>
+
+<section>
   <h2>The problem</h2>
   <ul>
     <li>Warning signs for a leaving customer sit in five or six tools: support tickets, surveys, the CRM, call notes, and usage data.</li>
@@ -73,7 +77,7 @@ iframe{width:100%;height:900px;border:1px solid #DDDEE1;border-radius:12px}
 
 <section>
   <h2>How the n8n workflow runs</h2>
-  <p class="muted">Each step below is one node in the n8n workflow, in the order it runs. The animation shows the same flow: six signals, one account, one score, one brief.</p>
+  <p class="muted">Each step below is one node in the n8n workflow, in the order it runs. The animation at the top shows the same flow: six signals, one account, one score, one brief.</p>
   <div class="steps">
     <div class="step"><div class="num-badge">1</div><div><h3>Schedule trigger</h3><p>Runs every Monday at 07:00. No one has to start it.</p><p class="node">Schedule Trigger</p></div></div>
     <div class="step"><div class="num-badge">2</div><div><h3>Pull signals from six sources</h3><p>Six nodes read new items since the last run: support tickets, NPS responses, renewal dates from the CRM, call-note summaries, usage data, and contract files. Each node only reads.</p><p class="node">Jira · Survey tool · CRM · Gong · Usage analytics · Drive</p></div></div>
@@ -84,7 +88,6 @@ iframe{width:100%;height:900px;border:1px solid #DDDEE1;border-radius:12px}
     <div class="step"><div class="num-badge">7</div><div><h3>Write to the CRM and Slack, only after approval</h3><p>An approved brief becomes a task on the account and a message in the team channel. Rejected briefs are not written anywhere.</p><p class="node">HubSpot or CRM node · Slack node</p></div></div>
     <div class="step"><div class="num-badge">8</div><div><h3>Log every run</h3><p>Each run adds a row: date, account, score, level, approval decision, and reason. The log lets the team check the rules later.</p><p class="node">Google Sheets node</p></div></div>
   </div>
-  <div style="margin-top:24px"><iframe src="illustration.html" title="Churn-risk workflow illustration (demo)"></iframe></div>
 </section>
 
 <section>
