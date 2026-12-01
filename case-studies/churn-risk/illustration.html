@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Churn-risk illustration (animated)</title>
+<style>
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--muted:#F0F1F2;--border:#DDDEE1;--border2:#F0F1F2;--text:#292A2E;--text2:#505258;--source:#1868DB;--scored:#1868DB;--people:#505258;--drafted:#9E4C00;--approved:#5B7F24;--warn:#9E4C00;--error:#AE2E24;--font:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+[fill="#0F766E"]{fill:#1868DB}
+[fill="#B45309"]{fill:#9E4C00}
+[fill="#4A5568"]{fill:#505258}
+[fill="#101214"]{fill:#292A2E}
+[fill="#F7F8F9"]{fill:#F0F1F2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);padding:24px;min-height:100vh}
+.wrap{max-width:880px;margin:0 auto}
+h1{font-size:20px;font-weight:700;margin:0 0 4px}
+.sub{font-size:14px;color:var(--text2);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tile{background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:12px;min-height:160px;display:flex;flex-direction:column;gap:10px;transition:border-color .5s,background .5s,opacity .5s,transform .5s,box-shadow .5s}
+.tile.off{background:var(--muted);color:var(--text2);opacity:.42;transform:scale(.96)}
+.tile.off .body{color:var(--text2)}
+.tile.on{border-color:var(--source);background:var(--surface);opacity:1;transform:scale(1.05);box-shadow:0 14px 32px rgba(24,104,219,.24);position:relative;z-index:2}
+.head{display:flex;align-items:center;gap:8px}
+.logo{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden;background:#fff}
+.logo img{width:100%;height:100%;object-fit:contain}
+.logo[data-logo="jira"],.logo[data-logo="pendo"],.logo[data-logo="salesforce"],.logo[data-logo="gong"],.logo[data-logo="delighted"],.logo[data-logo="drive"]{width:36px;height:36px;border-radius:8px;background:transparent}
+.logo[data-logo="gong"]{background:#3E0075}
+.logo[data-logo="delighted"]{background:#474645}
+.logo .ini{font-size:12px;font-weight:700;color:#0e1116;display:none}
+.logo.fallback .ini{display:block}
+.logo.fallback img{display:none}
+.name{font-size:14px;font-weight:700}
+.team{margin-left:auto;font-size:11px;color:var(--text2);text-transform:none}
+.ctx{margin-left:auto;font-size:12px;font-weight:700;color:#FFFFFF;background:var(--text2);border-radius:999px;padding:4px 10px;white-space:nowrap;letter-spacing:.01em}
+.ctx.high{background:var(--error)}
+.ctx.med{background:var(--warn)}
+.ctx.low{background:var(--approved)}
+.body{font-size:13px;color:var(--text);line-height:1.5}
+.box{background:var(--muted);border-radius:8px;padding:8px;font-size:12px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:52px}
+.bars span{flex:1;background:var(--border);border-radius:3px;height:var(--h)}
+.mark{background:rgba(24,104,219,.16);border-radius:3px;padding:0 2px}
+.match{margin-top:20px;background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:14px;opacity:1;transform:none;transition:none}
+.match.on,.score.on,.brief.on{opacity:1;transform:none}
+.match.on{transition:none}
+.mhead{font-size:14px;font-weight:600;margin:0 0 10px;text-align:center}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.chip{background:var(--muted);border:1px solid var(--border2);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--text2)}
+.match.on .chip{opacity:1;transform:none}
+.chip .cl{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--source);font-weight:700}
+.chip b{color:var(--text);font-weight:600;font-size:13px}
+.join{text-align:center;color:var(--source);font-size:22px;line-height:1;margin:8px 0}
+.match.on .join{opacity:1}
+.acct{display:flex;align-items:center;gap:12px;border:2px solid var(--approved);border-radius:12px;padding:12px;background:var(--surface)}
+.match.on .acct{opacity:1;transform:none}
+.acct .ok{width:28px;height:28px;border-radius:50%;background:var(--approved);color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.acct b{display:block;font-size:15px}
+.acct small{color:var(--text2);font-size:12px}
+.cimg{width:16px;height:16px;object-fit:contain;vertical-align:middle;margin-right:6px}
+.big{color:var(--source);font-size:16px}
+.meter{height:8px;background:var(--border2);border-radius:999px;overflow:hidden;margin-top:10px}
+.meter span{display:block;height:100%;background:var(--error)}
+.sigs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sigs span{font-size:12px;border:1px solid var(--border);border-radius:999px;padding:3px 9px;color:var(--text2);background:var(--surface)}
+.src{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.src div{background:var(--muted);border-radius:8px;padding:8px;font-size:12px;color:var(--text2)}
+.src b{color:var(--text);font-weight:500}
+.one{margin:10px 0;text-align:center;border:1px solid var(--source);border-radius:8px;padding:8px;font-size:13px}
+.note{font-size:12px;color:var(--text2)}
+.score{margin-top:12px;display:flex;align-items:center;gap:12px;background:var(--muted);border-radius:8px;padding:10px;opacity:1;transition:opacity .5s}
+.score .n{font-family:var(--mono);font-size:40px;color:var(--warn)}
+.brief{margin-top:12px;background:var(--surface);border:1px solid var(--border2);border-left:3px solid var(--drafted);border-radius:0 12px 12px 0;padding:14px;opacity:1;transition:opacity .5s}
+.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--drafted);margin-bottom:6px}
+.pill{display:inline-block;margin-top:8px;font-size:12px;color:var(--text2);border:1px solid var(--border);border-radius:999px;padding:4px 10px}
+.pill.reach{color:#FFFFFF;border-color:var(--approved);background:var(--approved)}
+.step{font-size:12px;color:var(--text2);margin-top:14px;min-height:18px}
+.owner{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text);border-top:1px solid var(--border2);padding-top:8px;margin-top:auto}.av{width:22px;height:22px;border-radius:50%;background:var(--border);color:var(--text);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}.owner small{color:var(--text2)}
+@media (max-width:640px){.grid,.src{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.tile,.match,.score,.brief{transition:none}}
+</style>
+</head>
+<body>
+<p style="max-width:880px;margin:0 auto 12px;font-size:12px;color:#505258">Demo: invented accounts and names. Not measured results. <a href="../../">Back to the portfolio</a> · <a href="index.html">Back to the case study</a></p>
+<div class="wrap">
+<h1>Churn risk from six sources</h1>
+<p class="sub">Each source is read in turn. Then the signals match to one account, and Claude drafts a brief for Customer Success to review.</p>
+
+<div class="grid">
+  <div class="tile" id="t0"><div class="head"><span class="logo" data-logo="jira"><img alt="Jira logo"><span class="ini">Ji</span></span><span class="name">Jira tickets</span><span class="ctx high" title="High urgency">Escalation</span></div><div class="owner"><span class="av" style="background:none"><svg viewBox="0 0 40 40" width="22" height="22" aria-hidden="true"><rect width="40" height="40" fill="#F7F8F9"/><path d="M6 40c1.5-8 6.5-11 14-11s12.5 3 14 11z" fill="#0F766E"/><path d="M12 17c0-6 3.5-10 8-10s8 4 8 10v9c-1 1.5-3 2-4 1-2-1.5-6-1.5-8 0-1 1-3 .5-4-1z" fill="#2b1d14"/><ellipse cx="20" cy="16" rx="6.5" ry="8" fill="#c68642"/><path d="M13.5 13c2-1.5 4-2.5 6.5-2.5s4.5 1 6.5 2.5c-1-1-3-1.5-6.5-1.5S14.5 12 13.5 13z" fill="#2b1d14"/><circle cx="17.5" cy="16" r=".9" fill="#0e1116"/><circle cx="22.5" cy="16" r=".9" fill="#0e1116"/></svg></span><span>Priya Anand <small>· Support</small></span></div>
+    <div class="body box">ACME-412 · Login fails for admins<br><span style="color:var(--error)">Escalated, open 9 days</span></div></div>
+  <div class="tile" id="t1"><div class="head"><span class="logo" data-logo="pendo"><img alt="Pendo logo"><span class="ini">Pe</span></span><span class="name">Pendo usage data</span><span class="ctx med" title="Medium urgency">Logins</span></div><div class="owner"><span class="av" style="background:none"><svg viewBox="0 0 40 40" width="22" height="22" aria-hidden="true"><rect width="40" height="40" fill="#F7F8F9"/><path d="M6 40c1.5-8 6.5-11 14-11s12.5 3 14 11z" fill="#B45309"/><path d="M12.5 15c0-5 3.5-8 7.5-8s7.5 3 7.5 8c-2-2-5-3-7.5-3s-5.5 1-7.5 3z" fill="#6b4423"/><ellipse cx="20" cy="16" rx="6.5" ry="8" fill="#f1c27d"/><circle cx="17.5" cy="16" r=".9" fill="#0e1116"/><circle cx="22.5" cy="16" r=".9" fill="#0e1116"/></svg></span><span>Tom Levi <small>· Product</small></span></div>
+    <div class="bars"><span style="--h:90%"></span><span style="--h:70%"></span><span style="--h:45%"></span><span style="--h:20%"></span></div>
+    <div class="note">Weekly logins, last 4 weeks</div></div>
+  <div class="tile" id="t2"><div class="head"><span class="logo" data-logo="salesforce"><img alt="Salesforce logo"><span class="ini">Sf</span></span><span class="name">Salesforce renewal date</span><span class="ctx med" title="Medium urgency">Renewal</span></div><div class="owner"><span class="av" style="background:none"><svg viewBox="0 0 40 40" width="22" height="22" aria-hidden="true"><rect width="40" height="40" fill="#F7F8F9"/><path d="M6 40c1.5-8 6.5-11 14-11s12.5 3 14 11z" fill="#4A5568"/><circle cx="20" cy="6" r="4" fill="#1a1a1a"/><path d="M13 14c0-4.5 3-7 7-7s7 2.5 7 7c-2-1.5-4.5-2.5-7-2.5S15 12.5 13 14z" fill="#1a1a1a"/><ellipse cx="20" cy="16" rx="6.5" ry="8" fill="#8d5524"/><circle cx="17.5" cy="16" r=".9" fill="#0e1116"/><circle cx="22.5" cy="16" r=".9" fill="#0e1116"/></svg></span><span>Maya Cohen <small>· Sales</small></span></div>
+    <div class="body">Renewal date</div>
+    <div style="height:6px;background:var(--border2);border-radius:3px"><span style="display:block;width:80%;height:6px;background:var(--border);border-radius:3px"></span></div>
+    <div class="note">In 60 days</div></div>
+  <div class="tile" id="t3"><div class="head"><span class="logo" data-logo="gong"><img alt="Gong logo"><span class="ini">Gn</span></span><span class="name">Gong call notes</span><span class="ctx high" title="High urgency">Unsatisfied</span></div><div class="owner"><span class="av" style="background:none"><svg viewBox="0 0 40 40" width="22" height="22" aria-hidden="true"><rect width="40" height="40" fill="#F7F8F9"/><path d="M6 40c1.5-8 6.5-11 14-11s12.5 3 14 11z" fill="#101214"/><circle cx="13" cy="11" r="3.5" fill="#3d2314"/><circle cx="17" cy="7.5" r="4" fill="#3d2314"/><circle cx="23" cy="7.5" r="4" fill="#3d2314"/><circle cx="27" cy="11" r="3.5" fill="#3d2314"/><ellipse cx="20" cy="16" rx="6.5" ry="8" fill="#e0ac69"/><circle cx="17.5" cy="16" r=".9" fill="#0e1116"/><circle cx="22.5" cy="16" r=".9" fill="#0e1116"/></svg></span><span>Lior Ben-David <small>· Customer Success</small></span></div>
+    <div class="box">"…we're also <span class="mark">evaluating alternatives</span> this quarter…"</div></div>
+  <div class="tile" id="t4"><div class="head"><span class="logo" data-logo="drive"><img alt="Google Drive logo"><span class="ini">Dr</span></span><span class="name">Drive</span><span class="ctx low" title="Low urgency">Contract</span></div><div class="owner"><span class="av" style="background:none"><svg viewBox="0 0 40 40" width="22" height="22" aria-hidden="true"><rect width="40" height="40" fill="#F7F8F9"/><path d="M6 40c1.5-8 6.5-11 14-11s12.5 3 14 11z" fill="#4A5568"/><path d="M13.5 14c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6c-1.5-1-3.5-1.5-6.5-1.5S15 13 13.5 14z" fill="#8a6b3f"/><ellipse cx="20" cy="16" rx="6.5" ry="8" fill="#ffdbac"/><circle cx="17.5" cy="16" r=".9" fill="#0e1116"/><circle cx="22.5" cy="16" r=".9" fill="#0e1116"/></svg></span><span>Dan Oren <small>· IT</small></span></div>
+    <div class="box"><span style="display:block;height:6px;width:70%;background:var(--border);border-radius:2px;margin-bottom:5px"></span><span style="display:block;height:6px;width:90%;background:var(--border2);border-radius:2px;margin-bottom:5px"></span><span style="display:block;height:6px;width:55%;background:var(--border2);border-radius:2px"></span></div>
+    <div class="note">Account plan, last edited in March</div></div>
+  <div class="tile" id="t5"><div class="head"><span class="logo" data-logo="delighted"><img alt="Delighted logo"><span class="ini">De</span></span><span class="name">Delighted NPS score</span><span class="ctx high" title="High urgency">NPS</span></div><div class="owner"><span class="av" style="background:none"><svg viewBox="0 0 40 40" width="22" height="22" aria-hidden="true"><rect width="40" height="40" fill="#F7F8F9"/><path d="M6 40c1.5-8 6.5-11 14-11s12.5 3 14 11z" fill="#0F766E"/><path d="M12.5 15c0-5.5 3.5-8.5 7.5-8.5s7.5 3 7.5 8.5c-1.5-2-4-2.5-7.5-2.5S14 13 12.5 15z" fill="#222"/><ellipse cx="20" cy="16" rx="6.5" ry="8" fill="#d19a6b"/><circle cx="17.5" cy="16" r=".9" fill="#0e1116"/><circle cx="22.5" cy="16" r=".9" fill="#0e1116"/></svg></span><span>Eli Katz <small>· Marketing</small></span></div>
+    <div style="display:flex;align-items:center;gap:10px"><span style="font-family:var(--mono);font-size:32px">4</span><span class="note">NPS, out of 10</span></div></div>
+</div>
+
+<div class="match" id="match">
+  <p class="mhead"><span class="big">3 records</span> from 3 tools point to <span class="big">1 customer</span></p>
+  <div class="chips">
+    <div class="chip" style="--d:0s"><span class="cl"><img class="cimg" src="logos/jira-symbol.png" alt="">Jira</span><b>acme.com</b><small>Ticket email domain</small></div>
+    <div class="chip" style="--d:.3s"><span class="cl"><img class="cimg" src="logos/pendo-symbol.png" alt="">Pendo</span><b>admin@acme.com</b><small>Admin user</small></div>
+    <div class="chip" style="--d:.6s"><span class="cl"><img class="cimg" src="logos/salesforce-symbol.svg" alt="">Salesforce</span><b>Acme Ltd</b><small>Account name</small></div>
+  </div>
+  <div class="join">↓</div>
+  <div class="acct"><span class="ok">✓</span><div><b>Acme Ltd</b><small>One customer, matched by domain and checked against the contract</small></div></div>
+  <div class="note" style="margin-top:8px">A signal that matches no account goes to a review queue and does not change the score.</div>
+</div>
+
+<div class="score" id="score" style="display:block"><div style="display:flex;align-items:baseline;gap:10px"><span class="n">72</span><span style="font-size:13px;color:var(--text2)">Churn risk: <b style="color:var(--error)">High</b>, from fixed rules on five signals</span></div><div class="meter"><span style="width:72%"></span></div><div class="sigs"><span>Logins down · Pendo</span><span>Escalation open · Jira</span><span>Renewal in 60 days · Salesforce</span><span>Alternatives mentioned · Gong</span><span>NPS 4 · Delighted</span></div></div>
+
+<div class="brief" id="brief">
+  <span class="tag">Drafted for Customer Success</span>
+  <p style="font-size:14px;line-height:1.6;margin:0">Logins are down, an admin login escalation is open, the renewal is 60 days away, and the customer mentioned alternatives on the last call.</p>
+  <span class="pill" id="pill">Waiting for Customer Success review</span>
+</div>
+
+<div class="step" id="caption"></div>
+</div>
+
+<script>
+// Logo files: put SVG or PNG files in a logos/ folder next to this page, using these names.
+// If a file is missing, the letter badge shows instead.
+const LOGOS = {
+  jira: "logos/jira-symbol.png",
+  pendo: "logos/pendo-symbol.png",
+  salesforce: "logos/salesforce-symbol.svg",
+  gong: "logos/gong-symbol.svg",
+  drive: "logos/google-drive.svg",
+  delighted: "logos/delighted-symbol.svg"
+};
+document.querySelectorAll("[data-logo]").forEach(el => {
+  const img = el.querySelector("img");
+  const src = LOGOS[el.dataset.logo];
+  img.onerror = () => el.classList.add("fallback");
+  img.src = src;
+});
+
+const tiles = [...document.querySelectorAll(".tile")];
+const captions = ["Reading Jira", "Reading Pendo", "Reading Salesforce", "Reading Gong", "Reading Drive", "Reading Delighted"];
+const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function showEnd() {
+  tiles.forEach(t => t.classList.remove("off"));
+  $("match").classList.add("on"); $("score").style.opacity = 1; $("brief").classList.add("on");
+  $("caption").textContent = "";
+}
+function reset() {
+  tiles.forEach(t => { t.classList.remove("on"); t.classList.add("off"); });
+  $("match").classList.add("on"); $("score").style.opacity = 1; $("brief").classList.add("on");
+  $("caption").textContent = "";
+}
+function timeline() {
+  reset();
+  const T = 1500;
+  const timers = [];
+  tiles.forEach((t, i) => {
+    timers.push(setTimeout(() => {
+      tiles.forEach(x => { x.classList.remove("on"); x.classList.add("off"); });
+      t.classList.remove("off"); t.classList.add("on");
+      $("caption").textContent = captions[i];
+    }, i * T));
+  });
+  const base = tiles.length * T;
+  timers.push(setTimeout(() => { tiles.forEach(x => { x.classList.remove("on", "off"); }); $("caption").textContent = "Matching signals to one account"; $("match").classList.add("on"); }, base));
+  timers.push(setTimeout(() => { $("caption").textContent = "Scoring from fixed rules"; $("score").style.opacity = 1; }, base + 2200));
+  timers.push(setTimeout(() => { $("caption").textContent = "Claude drafts; Customer Success reviews"; $("brief").classList.add("on"); }, base + 3800));
+  timers.push(setTimeout(() => { $("pill").textContent = "Reviewed by Customer Success"; $("pill").classList.add("reach"); $("caption").textContent = "Account manager reaches out after review"; }, base + 6000));
+  timers.push(setTimeout(timeline, base + 9000));
+}
+if (reduce) { showEnd(); } else { timeline(); }
+</script>
+</body>
+</html>
