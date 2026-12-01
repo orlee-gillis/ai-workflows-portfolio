@@ -59,7 +59,7 @@ iframe{width:100%;height:900px;border:1px solid #DDDEE1;border-radius:12px}
 <section>
   <h2>The problem</h2>
   <ul>
-    <li>Warning signs for a leaving customer sit in five or six tools: support tickets, surveys, the CRM, call notes, and usage data.</li>
+    <li>Warning signs for a leaving customer sit in six tools: Jira tickets, Delighted surveys, Salesforce accounts, Gong call notes, Pendo usage data, and Drive contracts.</li>
     <li>No one sees them together, so the first real signal is often the renewal call.</li>
     <li>The team's response to a risk signal takes a median of 45 days (a baseline recorded in the demo). The goal is 7 days or fewer.</li>
   </ul>
@@ -72,20 +72,20 @@ iframe{width:100%;height:900px;border:1px solid #DDDEE1;border-radius:12px}
     <div class="stat"><span class="tag">DEMO · MEASURED</span><span class="num">29 of 50</span><span class="muted">agreement with a language model when it sees only the account signals (58%)</span></div>
     <div class="stat"><span class="tag">DEMO · MEASURED</span><span class="num">50 of 50</span><span class="muted">agreement when the model is given the scoring steps</span></div>
   </div>
-  <p class="muted" style="margin-top:16px">These results show the model can apply the written steps. They do not show whether the scores match real churn, because no real outcomes are available yet.</p>
+  <p class="muted" style="margin-top:16px">The two model figures come from a test where the model assigned each risk level itself. The production design does not do this: code applies the points, and the model only drafts the brief. So these figures show whether the rules can be applied consistently. They do not show whether the scores match real churn, because no real outcomes are available yet.</p>
 </section>
 
 <section>
   <h2>How the n8n workflow runs</h2>
-  <p class="muted">Each step below is one node in the n8n workflow, in the order it runs. The animation at the top shows the same flow: six signals, one account, one score, one brief.</p>
+  <p class="muted">Each step below is one stage of the n8n workflow, in the order it runs. The animation at the top shows the same flow: six signals, one account, one score, one brief.</p>
   <div class="steps">
     <div class="step"><div class="num-badge">1</div><div><h3>Schedule trigger</h3><p>Runs every Monday at 07:00. No one has to start it.</p><p class="node">Schedule Trigger</p></div></div>
-    <div class="step"><div class="num-badge">2</div><div><h3>Pull signals from six sources</h3><p>Six nodes read new items since the last run: support tickets, NPS responses, renewal dates from the CRM, call-note summaries, usage data, and contract files. Each node only reads.</p><p class="node">Jira · Survey tool · CRM · Gong · Usage analytics · Drive</p></div></div>
+    <div class="step"><div class="num-badge">2</div><div><h3>Pull signals from six sources</h3><p>Six sources are read through one local MCP server. The server exposes each source as named tools, such as get_renewal, get_account_profile, get_open_tickets and get_usage_trend. The sources are Jira (tickets), Delighted (NPS surveys), Gong (call notes), Salesforce (accounts and renewals), Drive (contracts) and Pendo (usage). Every source is read-only.</p><p class="node">MCP Client node → local MCP server (read-only tools)</p></div></div>
     <div class="step"><div class="num-badge">3</div><div><h3>Match each signal to one account</h3><p>Customer names differ between tools, so a matching step normalises the names and joins everything to one account ID. Unmatched items go to a review list, not to a wrong account.</p><p class="node">Merge · Code node (match on normalised name)</p></div></div>
     <div class="step"><div class="num-badge">4</div><div><h3>Score each account with fixed rules</h3><p>The points rules below are applied the same way every time. The score and level are written to the account record.</p><p class="node">Code node (points rules)</p></div></div>
     <div class="step"><div class="num-badge">5</div><div><h3>Draft a brief with the evidence</h3><p>For each account rated High or Medium, a language model writes a short brief that quotes the signals it used. It does not change the score.</p><p class="node">AI Agent node (brief only)</p></div></div>
     <div class="step"><div class="num-badge">6</div><div><h3>Wait for a person to approve</h3><p>The brief is sent to the account's customer success manager. The workflow pauses until the manager approves, edits, or rejects it.</p><p class="node">Send and Wait for Approval</p></div></div>
-    <div class="step"><div class="num-badge">7</div><div><h3>Write to the CRM and Slack, only after approval</h3><p>An approved brief becomes a task on the account and a message in the team channel. Rejected briefs are not written anywhere.</p><p class="node">HubSpot or CRM node · Slack node</p></div></div>
+    <div class="step"><div class="num-badge">7</div><div><h3>Write to Jira and Slack, only after approval</h3><p>An approved brief becomes a Jira task and a Slack notice. Rejected briefs are not written anywhere.</p><p class="node">Jira node · Slack node</p></div></div>
     <div class="step"><div class="num-badge">8</div><div><h3>Log every run</h3><p>Each run adds a row: date, account, score, level, approval decision, and reason. The log lets the team check the rules later.</p><p class="node">Google Sheets node</p></div></div>
   </div>
 </section>
@@ -109,7 +109,7 @@ iframe{width:100%;height:900px;border:1px solid #DDDEE1;border-radius:12px}
 <section>
   <h2>Where a person decides</h2>
   <ul>
-    <li>A customer success manager approves, edits, or rejects every brief. Nothing reaches the CRM or the team channel without that approval.</li>
+    <li>A customer success manager approves, edits, or rejects every brief. Nothing reaches Jira or Slack without that approval.</li>
     <li>The workflow never contacts a customer, changes terms, or escalates on its own.</li>
     <li>The scoring rules are written down and can be changed by the team. Each change is logged.</li>
   </ul>
@@ -136,6 +136,7 @@ iframe{width:100%;height:900px;border:1px solid #DDDEE1;border-radius:12px}
     <li>The test used 50 invented accounts. A real test needs real accounts and real outcomes.</li>
     <li>The scoring points are set by hand. They could be wrong in ways the test cannot show.</li>
     <li>The brief-drafting step has not been tested on its own.</li>
+    <li>The model's cost per run has not been recorded, so no cost figure is shown for the production workflow.</li>
     <li>Customer data must stay within the company's approved tools. A real rollout needs a privacy review first.</li>
   </ul>
 </section>
