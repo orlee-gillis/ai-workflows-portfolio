@@ -91,6 +91,22 @@ iframe{width:100%;height:900px;border:1px solid #DDDEE1;border-radius:12px}
 </section>
 
 <section>
+  <h2>How the data would arrive</h2>
+  <div class="note"><strong>Illustrative, not run.</strong> These calls show the method. The endpoints come from each vendor's public documentation. The request details have not been tested against a live account, and no connection exists yet.</div>
+  <p class="muted" style="margin-top:16px">Delighted (NPS scores): list survey responses with the API key as the Basic auth username.</p>
+  <pre style="background:#F0F1F2;border-radius:8px;padding:12px;overflow-x:auto;font-size:13px"><code>curl "https://api.delighted.com/v1/survey_responses.json" \
+  -u "YOUR_DELIGHTED_API_KEY:"</code></pre>
+  <p class="muted">The response is paginated, so the workflow requests each page in turn. The score becomes the account's NPS value after matching.</p>
+  <p class="muted">Gong (call notes): retrieve transcripts for a date range, with an access key and secret.</p>
+  <pre style="background:#F0F1F2;border-radius:8px;padding:12px;overflow-x:auto;font-size:13px"><code>curl -X POST "https://YOUR-GONG-BASE-URL/v2/calls/transcript" \
+  -u "ACCESS_KEY:ACCESS_KEY_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{"filter": {"fromDateTime": "2026-11-24T00:00:00Z", "toDateTime": "2026-12-01T00:00:00Z"}}'</code></pre>
+  <p class="muted">Gong limits access to 3 calls per second and 10,000 per day, and pages long lists with a cursor.</p>
+  <p>Each response and transcript is then matched to an account ID. A step that turns the transcript text into a call count and a complaint category comes next. That step has not been built or tested, so the Gong-based points have no live source yet.</p>
+</section>
+
+<section>
   <h2>The scoring rules</h2>
   <p class="muted">Each warning sign adds points. The total sets the level. The points were set by hand and have not been fitted to real data.</p>
   <table>
