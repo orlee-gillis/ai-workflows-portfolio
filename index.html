@@ -5,24 +5,58 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI workflows portfolio</title>
 <style>
-body{margin:0;padding:24px;font-family:"IBM Plex Sans",system-ui,sans-serif;color:#292A2E;background:#FFFFFF}
-.wrap{max-width:880px;margin:0 auto}
-h1{font-size:24px;font-weight:600;margin:0 0 8px}
-p{color:#505258;line-height:1.5}
+body{margin:0;font-family:"IBM Plex Sans",system-ui,sans-serif;color:#292A2E;background:#FFFFFF}
 a{color:#1868DB}
-li{margin:8px 0}
+.top{display:flex;align-items:center;padding:20px 64px;border-bottom:1px solid #DDDEE1;font-size:16px;font-weight:600}
+.hero{display:flex;align-items:center;gap:48px;padding:72px 64px 56px;flex-wrap:wrap}
+.hero-text{display:flex;flex-direction:column;gap:16px;flex:1 1 560px;min-width:0}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1868DB}
+h1{margin:0;font-size:48px;line-height:56px;font-weight:600}
+.lead{margin:0;font-size:18px;line-height:28px;color:#505258}
+.ph{box-sizing:border-box;border-radius:12px;background:#F0F1F2;border:2px dashed #8C8F97}
+.hero-ph{flex:0 1 480px;width:100%;aspect-ratio:4/3}
+.cases{display:flex;flex-direction:column;gap:16px;padding:0 64px 72px}
+.cases h2{margin:0;font-size:20px;font-weight:600}
+.card{display:flex;align-items:center;gap:32px;max-width:960px;padding:24px;border:1px solid #DDDEE1;border-radius:12px;text-decoration:none;color:#292A2E;background:#FFFFFF;flex-wrap:wrap}
+.card-img{flex:0 0 400px;min-width:0;max-width:100%}
+.card-img .ph{width:100%;aspect-ratio:16/9;border:1px solid #DDDEE1;border-style:solid;border-radius:8px}
+.card-text{display:flex;flex-direction:column;gap:12px;flex:1 1 0;min-width:0}
+.tag{font-size:12px;font-weight:700;color:#505258}
+.card-title{font-size:24px;font-weight:600;line-height:32px}
+.card-sub{font-size:16px;line-height:24px;color:#505258}
+.cta{font-size:14px;font-weight:600;color:#1868DB}
+.illus{padding:0 64px 72px}
+.illus h2{font-size:18px;font-weight:600;margin:0 0 8px}
+.illus p{color:#505258;margin:0 0 16px}
+iframe{width:100%;height:900px;border:0}
 </style>
 </head>
 <body>
-<div class="wrap">
-<h1>AI workflows portfolio</h1>
-<p>Business case studies on AI workflows, written for business readers. The examples use invented data and are demonstrations, not measured results.</p>
-<ul>
-<li><a href="churn-risk/">Churn-risk early warning: six sources, one customer</a></li>
-</ul>
-<h2 style="font-size:18px;font-weight:600;margin:32px 0 8px">Churn-risk early warning: how it works</h2>
-<p>Six sources are read in turn, matched to one customer, and scored. Demo data.</p>
-<iframe src="churn-risk/" title="Churn-risk illustration" style="width:100%;height:900px;border:0"></iframe>
+<div class="top">Orlee Gillis · AI workflows portfolio</div>
+<div class="hero">
+  <div class="hero-text">
+    <span class="eyebrow">Automated productivity case studies</span>
+    <h1>AI-native workflows that raise productivity within budget</h1>
+    <p class="lead">Each case study shows a manual process, the automated flow that replaced it, and the productivity gained within budget. Demo figures are labelled as demo.</p>
+  </div>
+  <div class="ph hero-ph" aria-label="Animation placeholder"></div>
+</div>
+<div class="cases">
+  <h2>Case studies</h2>
+  <a class="card" href="churn-risk/">
+    <div class="card-img"><div class="ph" role="img" aria-label="Image placeholder"></div></div>
+    <div class="card-text">
+      <span class="tag">Customer Success · Demo data</span>
+      <span class="card-title">Churn-risk early warning: six sources, one customer</span>
+      <span class="card-sub">Warning signs sit in six tools. The workflow matches them to one account, scores the risk, and drafts a brief for a person to review.</span>
+      <span class="cta">Read the case study →</span>
+    </div>
+  </a>
+</div>
+<div class="illus">
+  <h2>Churn-risk early warning: how it works</h2>
+  <p>Six sources are read in turn, matched to one customer, and scored. Demo data.</p>
+  <iframe src="churn-risk/" title="Churn-risk illustration"></iframe>
 </div>
 </body>
 </html>
