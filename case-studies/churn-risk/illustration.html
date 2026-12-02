@@ -168,7 +168,7 @@ const captions = ["n8n: reads Jira", "n8n: reads Pendo", "n8n: reads Salesforce"
 const $ = id => document.getElementById(id);
 const TOTAL = 8;
 function say(n, text) {
-  $("caption").innerHTML = `<b>Step ${n} of ${TOTAL}</b> · ${text}`;
+  $("caption").innerHTML = `<span class="stepno">Step ${n} of ${TOTAL}</span>${text}`;
   document.querySelectorAll("#progress i").forEach((d, k) => d.classList.toggle("done", k < n));
 }
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
