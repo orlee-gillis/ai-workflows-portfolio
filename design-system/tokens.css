@@ -1,0 +1,30 @@
+/* Design tokens for the AI workflows portfolio.
+   Collected 2026-12-02 from the values already used in index.html, about/, the case studies
+   and churn-risk/illustration.html. Pages still carry their own copies; this file is the
+   reference. Change a value here, then update the pages. */
+:root{
+  /* color */
+  --bg:#FFFFFF;
+  --surface:#FFFFFF;
+  --muted:#F0F1F2;          /* light fill: tiles, chips, boxes */
+  --border:#DDDEE1;         /* default border */
+  --border-strong:#8C8F97;  /* dashed placeholders, toggle outline */
+  --text:#292A2E;
+  --text-2:#505258;         /* secondary text */
+  --accent:#1868DB;         /* links, step numbers, active states */
+  --warn:#9E4C00;           /* drafted by AI, medium urgency */
+  --approved:#5B7F24;       /* approved by a person, low urgency */
+  --error:#AE2E24;          /* high urgency */
+
+  /* type */
+  --font:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --fs-12:12px; --fs-14:14px; --fs-16:16px; --fs-18:18px; --fs-20:20px;
+  --fs-24:24px; --fs-28:28px; --fs-36:36px; --fs-40:40px; --fs-48:48px;
+
+  /* shape */
+  --radius-sm:8px; --radius:12px; --radius-pill:999px;
+
+  /* spacing (px steps used on the pages) */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px;
+}
