@@ -41,7 +41,7 @@ h1{font-size:20px;font-weight:700;margin:0 0 4px}
 .bars{display:flex;align-items:flex-end;gap:6px;height:52px}
 .bars span{flex:1;background:var(--border);border-radius:3px;height:var(--h)}
 .mark{background:rgba(24,104,219,.16);border-radius:3px;padding:0 2px}
-.match{margin-top:20px;background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:14px;opacity:0;transform:none;transition:opacity .5s}
+.match{margin-top:20px;background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:14px;opacity:1;transform:none;transition:none}
 .match.on,.score.on,.brief.on{opacity:1;transform:none}
 .match.on{transition:none}
 .mhead{font-size:14px;font-weight:600;margin:0 0 10px;text-align:center}
@@ -73,9 +73,9 @@ h1{font-size:20px;font-weight:700;margin:0 0 4px}
 .src b{color:var(--text);font-weight:500}
 .one{margin:10px 0;text-align:center;border:1px solid var(--source);border-radius:8px;padding:8px;font-size:13px}
 .note{font-size:12px;color:var(--text2)}
-.score{margin-top:12px;display:flex;align-items:center;gap:12px;background:var(--muted);border-radius:8px;padding:10px;opacity:0;transition:opacity .5s}
+.score{margin-top:12px;display:flex;align-items:center;gap:12px;background:var(--muted);border-radius:8px;padding:10px;opacity:1;transition:opacity .5s}
 .score .n{font-family:var(--mono);font-size:40px;color:var(--warn)}
-.brief{margin-top:12px;background:var(--surface);border:1px solid var(--border2);border-left:3px solid var(--drafted);border-radius:0 12px 12px 0;padding:14px;opacity:0;transition:opacity .5s}
+.brief{margin-top:12px;background:var(--surface);border:1px solid var(--border2);border-left:3px solid var(--drafted);border-radius:0 12px 12px 0;padding:14px;opacity:1;transition:opacity .5s}
 .tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--drafted);margin-bottom:6px}
 .pill{display:inline-block;margin-top:8px;font-size:12px;color:var(--text2);border:1px solid var(--border);border-radius:999px;padding:4px 10px}
 .pill.reach{color:#FFFFFF;border-color:var(--approved);background:var(--approved)}
@@ -121,26 +121,29 @@ h1{font-size:20px;font-weight:700;margin:0 0 4px}
 
 <p class="stage-static"><span class="stepno">Step 3</span>The three records are matched to one customer.</p>
 <div class="match" id="match">
-  <p class="mhead"><span class="big">3 records</span> from 3 tools point to <span class="big">1 customer</span></p>
+  <p class="mhead">Each record is linked to <span class="big">one customer</span> by its email domain or account name</p>
   <div class="chips">
     <div class="chip" style="--d:0s"><span class="cl"><img class="cimg" src="logos/jira-symbol.png" alt="">Jira</span><b>acme.com</b><small>Domain of the customer's email on the ticket</small></div>
     <div class="chip" style="--d:.3s"><span class="cl"><img class="cimg" src="logos/pendo-symbol.png" alt="">Pendo</span><b>admin@acme.com</b><small>Admin user's email in Pendo</small></div>
     <div class="chip" style="--d:.6s"><span class="cl"><img class="cimg" src="logos/salesforce-symbol.svg" alt="">Salesforce</span><b>Acme Ltd</b><small>Account name in Salesforce</small></div>
   </div>
-  <div class="join">↓</div>
+  <div class="join">↓ all three are the same customer</div>
+  <p class="stage-static"><span class="stepno">Step 4</span>Fixed rules score the account from the signals.</p>
   <div class="unit">
     <div class="acct"><span class="logo-mock" aria-label="Acme Ltd logo (mock)"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#292A2E"/><path d="M8 30 L20 9 L32 30 L27 30 L20 18 L13 30 Z" fill="#FFFFFF"/><rect x="16" y="26" width="8" height="3" fill="#F5A524"/></svg></span><div style="flex:1"><b>Acme Ltd</b><small>One customer, matched by domain and checked against the contract</small></div><span class="tier" title="Mock tier, set by annual contract value">Tier 2 · Mid-market</span></div>
-    <div class="score" id="score" style="display:block"><div style="display:flex;align-items:baseline;gap:10px"><span class="stepno">Step 4</span><span class="n">72</span><span style="font-size:13px;color:var(--text2)">Churn risk: <b style="color:var(--error)">High</b>, from fixed rules on five signals</span></div><div class="meter"><span style="width:72%"></span></div><div class="sigs"><span>Logins down · Pendo</span><span>Escalation open · Jira</span><span>Renewal in 60 days · Salesforce</span><span>Alternatives mentioned · Gong</span><span>NPS 4 · Delighted</span></div></div>
+    <div class="score" id="score" style="display:block"><div style="display:flex;align-items:baseline;gap:10px"><span class="n">72</span><span style="font-size:13px;color:var(--text2)">Churn risk: <b style="color:var(--error)">High</b>, from fixed rules on five signals</span></div><div class="meter"><span style="width:72%"></span></div><div class="sigs"><span>Logins down · Pendo</span><span>Escalation open · Jira</span><span>Renewal in 60 days · Salesforce</span><span>Alternatives mentioned · Gong</span><span>NPS 4 · Delighted</span></div></div>
   </div>
   <div class="note" style="margin-top:8px">A signal that matches no account goes to a review queue and does not change the score.</div>
 </div>
 
+<p class="stage-static"><span class="stepno">Step 5</span>Claude drafts a brief from the signals and the score.</p>
 <div class="brief" id="brief">
-  <span class="tag"><span class="stepno">Step 5</span>AI draft · needs approval before anything is sent</span>
+  <span class="tag">AI draft · needs approval before anything is sent</span>
   <p style="font-size:14px;line-height:1.6;margin:0">Logins are down, an admin login escalation is open, the renewal is 60 days away, and the customer mentioned alternatives on the last call.</p>
   <p class="note" style="margin:8px 0 0">Built from the signals and the score above. Sent to the account's CSM on Slack. Nothing goes to Jira or Slack until they approve it.</p>
-  <span class="pill" id="pill"><span class="stepno">Step 6</span>Waiting for CSM approval</span>
 </div>
+<p class="stage-static"><span class="stepno">Step 6</span>The CSM approves, edits or rejects the brief.</p>
+<span class="pill" id="pill">Waiting for CSM approval</span>
 <p class="stage-static"><span class="stepno">Step 8</span>Every run is logged, with the score, the decision and the reason.</p>
 
 </div>
@@ -168,7 +171,7 @@ const captions = ["n8n: reads Jira", "n8n: reads Pendo", "n8n: reads Salesforce"
 const $ = id => document.getElementById(id);
 const TOTAL = 8;
 function say(n, text) {
-  $("caption").innerHTML = `<span class="stepno">Step ${n} of ${TOTAL}</span>${text}`;
+  $("caption").innerHTML = text;
   document.querySelectorAll("#progress i").forEach((d, k) => d.classList.toggle("done", k < n));
 }
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -180,9 +183,9 @@ function showEnd() {
 }
 function reset() {
   tiles.forEach(t => { t.classList.remove("on"); t.classList.add("off"); });
-  $("match").classList.remove("on"); $("score").style.opacity = ""; $("brief").classList.remove("on");
+  $("match").classList.add("on"); $("score").style.opacity = 1; $("brief").classList.add("on");
   document.querySelectorAll("#progress i").forEach(d => d.classList.remove("done"));
-  $("pill").innerHTML = '<span class="stepno">Step 6</span>Waiting for CSM approval'; $("pill").classList.remove("reach");
+  $("pill").textContent = "Waiting for CSM approval"; $("pill").classList.remove("reach");
   $("caption").textContent = "";
 }
 function timeline() {
@@ -200,7 +203,7 @@ function timeline() {
   timers.push(setTimeout(() => { tiles.forEach(x => { x.classList.remove("on", "off"); }); say(3, "n8n: matches the signals to one account"); $("match").classList.add("on"); }, base));
   timers.push(setTimeout(() => { say(4, "n8n: scores the account with fixed rules"); $("score").style.opacity = 1; }, base + 2200));
   timers.push(setTimeout(() => { say(5, "Claude: drafts the brief for the CSM to review"); $("brief").classList.add("on"); }, base + 3800));
-  timers.push(setTimeout(() => { $("pill").innerHTML = '<span class="stepno">Step 6</span>Approved by CSM'; $("pill").classList.add("reach"); say(6, "CSM: approves the brief"); }, base + 6000));
+  timers.push(setTimeout(() => { $("pill").textContent = "Approved by CSM"; $("pill").classList.add("reach"); say(6, "CSM: approves the brief"); }, base + 6000));
   timers.push(setTimeout(() => { say(7, "n8n: writes the approved brief to Jira and Slack"); }, base + 7500));
   timers.push(setTimeout(timeline, base + 9000));
 }
