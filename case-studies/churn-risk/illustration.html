@@ -126,9 +126,10 @@ h1{font-size:20px;font-weight:700;margin:0 0 4px}
 </div>
 
 <div class="brief" id="brief">
-  <span class="tag">Drafted for Customer Success</span>
+  <span class="tag">AI draft · needs approval before anything is sent</span>
   <p style="font-size:14px;line-height:1.6;margin:0">Logins are down, an admin login escalation is open, the renewal is 60 days away, and the customer mentioned alternatives on the last call.</p>
-  <span class="pill" id="pill">Waiting for Customer Success review</span>
+  <p class="note" style="margin:8px 0 0">Sent to the account's Customer Success manager on Slack. Nothing goes to Jira or Slack until they approve it.</p>
+  <span class="pill" id="pill">Waiting for Customer Success manager approval</span>
 </div>
 
 <div class="step" id="caption"></div>
@@ -155,6 +156,8 @@ document.querySelectorAll("[data-logo]").forEach(el => {
 const tiles = [...document.querySelectorAll(".tile")];
 const captions = ["Reading Jira", "Reading Pendo", "Reading Salesforce", "Reading Gong", "Reading Drive", "Reading Delighted"];
 const $ = id => document.getElementById(id);
+const TOTAL = 10;
+function say(n, text) { $("caption").innerHTML = `<b>Step ${n} of ${TOTAL}</b> · ${text}`; }
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function showEnd() {
@@ -175,14 +178,14 @@ function timeline() {
     timers.push(setTimeout(() => {
       tiles.forEach(x => { x.classList.remove("on"); x.classList.add("off"); });
       t.classList.remove("off"); t.classList.add("on");
-      $("caption").textContent = captions[i];
+      say(i + 1, captions[i]);
     }, i * T));
   });
   const base = tiles.length * T;
-  timers.push(setTimeout(() => { tiles.forEach(x => { x.classList.remove("on", "off"); }); $("caption").textContent = "Matching signals to one account"; $("match").classList.add("on"); }, base));
-  timers.push(setTimeout(() => { $("caption").textContent = "Scoring from fixed rules"; $("score").style.opacity = 1; }, base + 2200));
-  timers.push(setTimeout(() => { $("caption").textContent = "Claude drafts; Customer Success reviews"; $("brief").classList.add("on"); }, base + 3800));
-  timers.push(setTimeout(() => { $("pill").textContent = "Reviewed by Customer Success"; $("pill").classList.add("reach"); $("caption").textContent = "Account manager reaches out after review"; }, base + 6000));
+  timers.push(setTimeout(() => { tiles.forEach(x => { x.classList.remove("on", "off"); }); say(7, "Matching signals to one account"); $("match").classList.add("on"); }, base));
+  timers.push(setTimeout(() => { say(8, "Scoring from fixed rules"); $("score").style.opacity = 1; }, base + 2200));
+  timers.push(setTimeout(() => { say(9, "Claude drafts a brief; Customer Success reviews it"); $("brief").classList.add("on"); }, base + 3800));
+  timers.push(setTimeout(() => { $("pill").textContent = "Approved by Customer Success manager"; $("pill").classList.add("reach"); say(10, "Approved brief is written to Jira and Slack"); }, base + 6000));
   timers.push(setTimeout(timeline, base + 9000));
 }
 if (reduce) { showEnd(); } else { timeline(); }
