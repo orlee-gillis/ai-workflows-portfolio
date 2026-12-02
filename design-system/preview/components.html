@@ -1,0 +1,29 @@
+<!-- @dsCard group="Components" -->
+<!doctype html><html lang="en"><head><title>Components</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../tokens.css">
+<style>body{margin:0;padding:24px;font-family:var(--font);color:var(--text);background:var(--bg)}h1{font-size:var(--fs-20);margin:0 0 16px}.row{display:flex;flex-wrap:wrap;gap:12px}
+h2{font-size:var(--fs-14);color:var(--text-2);margin:24px 0 8px;font-weight:600}
+.pill{display:inline-block;font-size:var(--fs-12);font-weight:700;color:#fff;border-radius:var(--radius-pill);padding:4px 10px}
+.pill.high{background:var(--error)}.pill.med{background:var(--warn)}.pill.low{background:var(--approved)}
+.status{display:inline-block;font-size:var(--fs-12);color:#7A5200;background:#FFF4CC;border:1px solid #E0A800;border-radius:var(--radius-pill);padding:4px 10px}
+.status.ok{color:#fff;background:var(--approved);border-color:var(--approved)}
+.card{border:1px solid var(--border);border-radius:var(--radius);padding:16px;max-width:360px}
+.tile{border:1px solid var(--border);border-radius:var(--radius);padding:12px;width:200px;font-size:var(--fs-14)}
+.tile.on{border-color:var(--accent);box-shadow:0 10px 24px rgba(24,104,219,.22);transform:translateY(-3px)}
+.tile.off{background:var(--muted);color:var(--text-2);opacity:.5}
+.draft{border:1px solid var(--border);border-left:3px solid var(--warn);border-radius:0 var(--radius) var(--radius) 0;padding:14px;max-width:420px}
+.draft .tag{font-size:var(--fs-12);letter-spacing:.06em;text-transform:uppercase;color:var(--warn)}
+.chip{display:inline-block;border:1px solid var(--border);border-radius:var(--radius-pill);padding:3px 9px;font-size:var(--fs-12);color:var(--text-2)}
+.seg{display:inline-flex;padding:4px;gap:4px;border:1px solid var(--border-strong);border-radius:var(--radius-pill)}
+.seg button{border:0;border-radius:var(--radius-pill);padding:12px 28px;min-height:44px;font:600 var(--fs-16) var(--font);background:#fff;color:var(--text)}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+.meter{height:8px;background:var(--muted);border-radius:var(--radius-pill);overflow:hidden;width:280px}.meter span{display:block;height:100%;width:72%;background:var(--error)}
+</style></head><body>
+<h1>Components</h1>
+<h2>Urgency pills</h2><div class="row"><span class="pill high">Escalation</span><span class="pill med">Logins</span><span class="pill low">Contract</span></div>
+<h2>Status pills (AI draft, then approved by a person)</h2><div class="row"><span class="status">Waiting for CSM approval</span><span class="status ok">Approved by CSM</span></div>
+<h2>Card</h2><div class="card"><b>Card title</b><p style="margin:8px 0 0;color:var(--text-2)">Border --border, radius 12px, padding 16px.</p></div>
+<h2>Source tile: active and inactive</h2><div class="row"><div class="tile on"><b>Usage data</b><br>Active tile lifts and gets an accent border.</div><div class="tile off"><b>Renewal date</b><br>Inactive tile is dimmed.</div></div>
+<h2>AI draft (always needs a person to approve)</h2><div class="draft"><span class="tag">AI draft · needs approval before anything is sent</span><p style="margin:8px 0 0;line-height:1.6">Drafted text appears here, with a warm left border.</p></div>
+<h2>Chip and meter</h2><div class="row" style="align-items:center"><span class="chip">Renewal in 60 days</span><div class="meter"><span></span></div></div>
+<h2>Segmented toggle</h2><div class="seg"><button aria-pressed="true">Business</button><button aria-pressed="false">Technical</button></div>
+</body></html>
