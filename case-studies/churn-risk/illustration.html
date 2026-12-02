@@ -55,6 +55,9 @@ h1{font-size:20px;font-weight:700;margin:0 0 4px}
 .unit{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--surface);margin-top:8px;display:flex;flex-direction:column;gap:10px}
 .unit .score{margin-top:0}
 .acct{display:flex;align-items:center;gap:12px}
+.logo-mock{flex:none;display:flex}
+.logo-mock svg{display:block;border-radius:9px}
+.tier{flex:none;font-size:12px;font-weight:600;color:var(--text);border:1px solid var(--border);border-radius:999px;padding:4px 10px;background:var(--surface);white-space:nowrap}
 .match.on .acct{opacity:1;transform:none}
 .acct .ok{width:28px;height:28px;border-radius:50%;background:var(--text2);color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
 .acct b{display:block;font-size:15px}
@@ -116,7 +119,7 @@ h1{font-size:20px;font-weight:700;margin:0 0 4px}
   </div>
   <div class="join">↓</div>
   <div class="unit">
-    <div class="acct"><span class="ok">✓</span><div><b>Acme Ltd</b><small>One customer, matched by domain and checked against the contract</small></div></div>
+    <div class="acct"><span class="logo-mock" aria-label="Acme Ltd logo (mock)"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#292A2E"/><path d="M8 30 L20 9 L32 30 L27 30 L20 18 L13 30 Z" fill="#FFFFFF"/><rect x="16" y="26" width="8" height="3" fill="#F5A524"/></svg></span><div style="flex:1"><b>Acme Ltd</b><small>One customer, matched by domain and checked against the contract</small></div><span class="tier" title="Mock tier, set by annual contract value">Tier 2 · Mid-market</span></div>
     <div class="score" id="score" style="display:block"><div style="display:flex;align-items:baseline;gap:10px"><span class="n">72</span><span style="font-size:13px;color:var(--text2)">Churn risk: <b style="color:var(--error)">High</b>, from fixed rules on five signals</span></div><div class="meter"><span style="width:72%"></span></div><div class="sigs"><span>Logins down · Pendo</span><span>Escalation open · Jira</span><span>Renewal in 60 days · Salesforce</span><span>Alternatives mentioned · Gong</span><span>NPS 4 · Delighted</span></div></div>
   </div>
   <div class="note" style="margin-top:8px">A signal that matches no account goes to a review queue and does not change the score.</div>
