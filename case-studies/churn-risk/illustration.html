@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Churn-risk illustration (animated)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--fs-12:12px;--fs-16:16px;--fs-20:20px;--fs-28:28px;--fs-36:36px}
 :root{--bg:#FFFFFF;--surface:#FFFFFF;--muted:#F0F1F2;--border:#DDDEE1;--border2:#F0F1F2;--text:#292A2E;--text2:#505258;--source:#1868DB;--scored:#1868DB;--people:#505258;--drafted:#9E4C00;--approved:#5B7F24;--warn:#9E4C00;--error:#AE2E24;--font:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
@@ -21,7 +23,7 @@ h1{font-size:var(--fs-28);font-weight:700;margin:0 0 4px}
 .tile{background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:12px;min-height:160px;display:flex;flex-direction:column;gap:10px;transition:border-color .5s,background .5s,opacity .5s,transform .5s,box-shadow .5s}
 .tile.off{background:var(--muted);color:var(--text2);opacity:.42;transform:scale(.96)}
 .tile.off .body{color:var(--text2)}
-.tile.on{border-color:var(--source);background:var(--surface);opacity:1;transform:scale(1.05);box-shadow:0 14px 32px rgba(24,104,219,.24);position:relative;z-index:2}
+.tile.on{border-color:var(--source);background:var(--surface);opacity:1;transform:translateY(-3px);box-shadow:0 10px 24px rgba(24,104,219,.22);position:relative;z-index:2}
 .head{display:flex;align-items:center;gap:8px}
 .logo{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden;background:#fff}
 .logo img{width:100%;height:100%;object-fit:contain}
@@ -42,7 +44,7 @@ h1{font-size:var(--fs-28);font-weight:700;margin:0 0 4px}
 .bars{display:flex;align-items:flex-end;gap:6px;height:52px}
 .bars span{flex:1;background:var(--border);border-radius:3px;height:var(--h)}
 .mark{background:rgba(24,104,219,.16);border-radius:3px;padding:0 2px}
-.match{margin-top:20px;background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:14px;opacity:1;transform:none;transition:none}
+.match{margin-top:12px;background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:14px;opacity:1;transform:none;transition:none}
 .match.on,.score.on,.brief.on{opacity:1;transform:none}
 .match.on{transition:none}
 .mhead{font-size:var(--fs-16);font-weight:600;margin:0 0 10px;text-align:center}
@@ -50,7 +52,7 @@ h1{font-size:var(--fs-28);font-weight:700;margin:0 0 4px}
 .chip{background:var(--muted);border:1px solid var(--border2);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--text2)}
 .match.on .chip{opacity:1;transform:none}
 .chip .cl{font-size:var(--fs-12);text-transform:uppercase;letter-spacing:.06em;color:var(--source);font-weight:700}
-.chip b{color:var(--text);font-weight:600;font-size:var(--fs-16)}
+.chip b{color:var(--text);font-weight:600;font-size:var(--fs-16);overflow-wrap:anywhere}
 .join{text-align:center;color:var(--source);font-size:22px;line-height:1;margin:8px 0}
 .match.on .join{opacity:1}
 .unit{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--surface);margin-top:8px;display:flex;flex-direction:column;gap:10px}
@@ -98,16 +100,48 @@ h1{font-size:var(--fs-28);font-weight:700;margin:0 0 4px}
 .progress i{flex:1;height:6px;border-radius:3px;background:var(--border)}
 .progress i.done{background:var(--source)}
 .owner{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text);border-top:1px solid var(--border2);padding-top:8px;margin-top:auto}.av{width:22px;height:22px;border-radius:50%;background:var(--border);color:var(--text);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}.owner small{color:var(--text2)}
-@media (max-width:640px){.grid,.src{grid-template-columns:1fr 1fr}}
-@media (prefers-reduced-motion:reduce){.tile,.match,.score,.brief{transition:none}}
+@media (max-width:640px){.grid,.src{grid-template-columns:1fr 1fr}.chips{grid-template-columns:1fr}.acct{flex-wrap:wrap}.flow{--rail:36px}.st h2{font-size:17px}}
+@media (prefers-reduced-motion:reduce){.tile,.match,.score,.brief,.st{transition:none}}
+
+/* flow of steps (redesign 2026-12-02) */
+header{margin-bottom:8px}
+.eyebrow{margin:0 0 8px;font-size:var(--fs-12);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--source)}
+h1{font-size:var(--fs-36);line-height:1.15;letter-spacing:-.01em}
+.progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;margin:8px 0 8px}
+.flow{list-style:none;margin:0;padding:0;--rail:44px}
+.st{position:relative;display:grid;grid-template-columns:var(--rail) minmax(0,1fr);padding:0 0 28px;transition:opacity .5s}
+.st::before{content:"";position:absolute;left:calc(var(--rail)/2 - 1px);top:34px;bottom:2px;width:2px;background:var(--border);border-radius:1px}
+.st:last-child::before{display:none}
+.no{width:28px;height:28px;margin-top:2px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;background:var(--muted);color:var(--text2);border:1px solid var(--border);position:relative;z-index:1;transition:background .4s,color .4s,border-color .4s}
+.st.active .no,.st.done .no{background:var(--source);border-color:var(--source);color:#fff}
+.st.done::before{background:var(--source)}
+.st h2{margin:0 0 4px;font-size:var(--fs-20);line-height:1.3;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.st p{margin:0 0 10px;font-size:var(--fs-16);line-height:1.5;color:var(--text2)}
+.st .in{min-width:0}
+.st.dim{opacity:.5}
+.live{min-height:24px;color:var(--text2)}
+.live b{color:var(--text)}
+.tm.pk{background:#EA4B71;border:none}
+.tm.pk img{padding:1px}
+.stage-static{display:none}
+.sigs span.tm{width:22px;height:22px;padding:3px;border-radius:5px;border:1px solid var(--border);background:#fff;vertical-align:middle}
+.sigs span.tm.dk{background:#191919;border:none}
+.sigs span.tm.pk{background:#EA4B71;border:none}
 </style>
 </head>
 <body>
 <div class="wrap">
+<header>
+<p class="eyebrow">Case study · Customer Success</p>
 <h1>Churn risk from six sources</h1>
-<p class="sub">Signals from six tools are matched to one account. <span class="tm"><img src="logos/claude-symbol.svg" alt="Claude"></span> drafts a brief, and the CSM reviews it.</p>
+<p class="sub">Signals from six tools are matched to one account. <span class="tm"><img src="logos/claude-symbol.svg" alt="Claude"></span> drafts a brief, and the CSM reviews it before anything happens.</p>
+</header>
 <div class="progress" id="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<p class="stage-static"><span class="stepno">Step 1</span>Runs every Monday at 07:00. No one has to start it.</p>
+
+<ol class="flow">
+<li class="st" data-n="1"><span class="no">1</span><div class="in"><h2>Starts by itself</h2><p>Runs every Monday at 07:00. No one has to start it.</p></div></li>
+
+<li class="st" data-n="2"><span class="no">2</span><div class="in"><h2><span class="tm pk"><img src="logos/n8n-symbol.svg" alt="n8n"></span> n8n reads all six sources</h2><p class="live" id="live">Support tickets, usage, renewals, calls, account plans and NPS.</p>
 <div class="grid">
   <div class="tile" id="t0"><div class="head"><span class="logo" data-logo="jira"><img alt="Jira logo"><span class="ini">Ji</span></span><span class="name">Support tickets</span><span class="ctx high" title="High urgency">Escalation</span></div><div class="owner"><span class="av" style="background:none"><svg viewBox="0 0 40 40" width="22" height="22" aria-hidden="true"><rect width="40" height="40" fill="#F7F8F9"/><path d="M6 40c1.5-8 6.5-11 14-11s12.5 3 14 11z" fill="#0F766E"/><path d="M12 17c0-6 3.5-10 8-10s8 4 8 10v9c-1 1.5-3 2-4 1-2-1.5-6-1.5-8 0-1 1-3 .5-4-1z" fill="#2b1d14"/><ellipse cx="20" cy="16" rx="6.5" ry="8" fill="#c68642"/><path d="M13.5 13c2-1.5 4-2.5 6.5-2.5s4.5 1 6.5 2.5c-1-1-3-1.5-6.5-1.5S14.5 12 13.5 13z" fill="#2b1d14"/><circle cx="17.5" cy="16" r=".9" fill="#0e1116"/><circle cx="22.5" cy="16" r=".9" fill="#0e1116"/></svg></span><span>Priya Anand <small>· Support</small></span></div>
     <div class="body box">ACME-412 · Login fails for admins<br><span style="color:var(--error)">Escalated, open 9 days</span></div></div>
@@ -126,9 +160,9 @@ h1{font-size:var(--fs-28);font-weight:700;margin:0 0 4px}
   <div class="tile" id="t5"><div class="head"><span class="logo" data-logo="delighted"><img alt="Delighted logo"><span class="ini">De</span></span><span class="name">NPS score</span><span class="ctx high" title="High urgency">NPS</span></div><div class="owner"><span class="av" style="background:none"><svg viewBox="0 0 40 40" width="22" height="22" aria-hidden="true"><rect width="40" height="40" fill="#F7F8F9"/><path d="M6 40c1.5-8 6.5-11 14-11s12.5 3 14 11z" fill="#0F766E"/><path d="M12.5 15c0-5.5 3.5-8.5 7.5-8.5s7.5 3 7.5 8.5c-1.5-2-4-2.5-7.5-2.5S14 13 12.5 15z" fill="#222"/><ellipse cx="20" cy="16" rx="6.5" ry="8" fill="#d19a6b"/><circle cx="17.5" cy="16" r=".9" fill="#0e1116"/><circle cx="22.5" cy="16" r=".9" fill="#0e1116"/></svg></span><span>Eli Katz <small>· Marketing</small></span></div>
     <div style="display:flex;align-items:center;gap:10px"><span style="font-family:var(--mono);font-size:32px">4</span><span class="note">NPS, out of 10</span></div></div>
 </div>
+</div></li>
 
-<div class="step" id="caption"></div>
-<p class="stage-static"><span class="stepno">Step 3</span></p>
+<li class="st" data-n="3"><span class="no">3</span><div class="in"><h2>Match every record to one customer</h2>
 <div class="match" id="match">
   <p class="mhead">Each record is linked to <span class="big">one customer</span> by its email domain or account name</p>
   <div class="chips">
@@ -137,26 +171,30 @@ h1{font-size:var(--fs-28);font-weight:700;margin:0 0 4px}
     <div class="chip" style="--d:.6s"><span class="cl"><img class="cimg" src="logos/salesforce-symbol.svg" alt="Salesforce"></span><b>Acme Ltd</b><small>Account name in <span class="tm"><img src="logos/salesforce-symbol.svg" alt="Salesforce"></span></small></div>
   </div>
 </div>
-<div id="scoring">
-  <p class="stage-static"><span class="stepno">Step 4</span>Fixed rules score the account from the signals.</p>
-  <div class="unit">
-    <div class="acct"><span class="logo-mock" aria-label="Acme Ltd logo (mock)"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#292A2E"/><path d="M8 30 L20 9 L32 30 L27 30 L20 18 L13 30 Z" fill="#FFFFFF"/><rect x="16" y="26" width="8" height="3" fill="#F5A524"/></svg></span><div style="flex:1"><b>Acme Ltd</b><small>One customer, matched by domain and checked against the contract</small></div><span class="tier" title="Mock tier, set by annual contract value">Tier 2 · Mid-market</span></div>
+</div></li>
+
+<li class="st" data-n="4"><span class="no">4</span><div class="in" id="scoring"><h2>Score the account with fixed rules</h2>
+<div class="unit">
+    <div class="acct"><span class="logo-mock" aria-label="Acme Ltd logo (mock)"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#292A2E"/><path d="M8 30 L20 9 L32 30 L27 30 L20 18 L13 30 Z" fill="#FFFFFF"/><rect x="16" y="26" width="8" height="3" fill="#F5A524"/></svg></span><div style="flex:1;min-width:0"><b>Acme Ltd</b><small>One customer, matched by domain and checked against the contract</small></div><span class="tier" title="Mock tier, set by annual contract value">Tier 2 · Mid-market</span></div>
     <div class="score" id="score" style="display:block"><div style="display:flex;align-items:baseline;gap:10px"><span class="n">72</span><span style="font-size:var(--fs-16);color:var(--text2)">Churn risk: <b style="color:var(--error)">High</b>, from fixed rules on five signals</span></div><div class="meter"><span style="width:72%"></span></div><div class="sigs"><span>Logins down · <span class="tm"><img src="logos/pendo-symbol.png" alt="Pendo"></span></span><span>Escalation open · <span class="tm"><img src="logos/jira-symbol.png" alt="Jira"></span></span><span>Renewal in 60 days · <span class="tm"><img src="logos/salesforce-symbol.svg" alt="Salesforce"></span></span><span>Alternatives mentioned · <span class="tm dk"><img src="logos/gong-symbol.svg" alt="Gong"></span></span><span>NPS 4 · <span class="tm dk"><img src="logos/delighted-symbol.svg" alt="Delighted"></span></span></div></div>
   </div>
-  <div class="note" style="margin-top:8px">A signal that matches no account goes to a review queue and does not change the score.</div>
-</div>
+<div class="note" style="margin-top:8px">A signal that matches no account goes to a review queue and does not change the score.</div></div></li>
 
-<p class="stage-static"><span class="stepno">Step 5</span><span class="actor" style="display:inline-flex;vertical-align:middle;margin-right:8px"><span class="logo" data-logo="claude"><img alt="Claude logo"><span class="ini">C</span></span></span>drafts a brief from the signals and the score.</p>
+<li class="st" data-n="5"><span class="no">5</span><div class="in"><h2><span class="tm"><img src="logos/claude-symbol.svg" alt="Claude"></span> Claude drafts a brief</h2><p>It writes from the signals and the score, and nothing else.</p>
 <div class="brief" id="brief">
   <span class="tag">AI draft · needs approval in <span class="tm"><img src="logos/slack-symbol.svg" alt="Slack"></span> before anything is sent</span>
   <p style="font-size:var(--fs-16);line-height:1.6;margin:0">Logins are down, an admin login escalation is open, the renewal is 60 days away, and the customer mentioned alternatives on the last call.</p>
   <p class="note" style="margin:8px 0 0">Built from the signals and the score above.</p>
   <span class="pill" id="pill">Waiting for CSM approval</span>
 </div>
-<p class="stage-static"><span class="stepno">Step 6</span>The brief is sent to the account's CSM on <span class="tm"><img src="logos/slack-symbol.svg" alt="Slack"></span>. The CSM approves, edits or rejects it, and nothing goes to <span class="tm"><img src="logos/jira-symbol.png" alt="Jira"></span> or <span class="tm"><img src="logos/slack-symbol.svg" alt="Slack"></span> until they approve.</p>
-<p class="stage-static"><span class="stepno">Step 7</span>After approval, <span class="tm"><img src="logos/n8n-symbol.svg" alt="n8n"></span> creates a <span class="tm"><img src="logos/jira-symbol.png" alt="Jira"></span> task and posts a <span class="tm"><img src="logos/slack-symbol.svg" alt="Slack"></span> notice.</p>
-<p class="stage-static"><span class="stepno">Step 8</span><span class="tm"><img src="logos/n8n-symbol.svg" alt="n8n"></span> adds a row to a <span class="tm"><img src="logos/google-symbol.svg" alt="Google Sheets"></span> log for each account: date, score, level, approval decision and reason.</p>
+</div></li>
 
+<li class="st" data-n="6"><span class="no">6</span><div class="in"><h2>The CSM decides</h2><p>The brief is sent to the account's CSM on <span class="tm"><img src="logos/slack-symbol.svg" alt="Slack"></span>. The CSM approves, edits or rejects it, and nothing goes to <span class="tm"><img src="logos/jira-symbol.png" alt="Jira"></span> or <span class="tm"><img src="logos/slack-symbol.svg" alt="Slack"></span> until they approve.</p></div></li>
+
+<li class="st" data-n="7"><span class="no">7</span><div class="in"><h2>Approved work is created</h2><p>After approval, <span class="tm pk"><img src="logos/n8n-symbol.svg" alt="n8n"></span> creates a <span class="tm"><img src="logos/jira-symbol.png" alt="Jira"></span> task and posts a <span class="tm"><img src="logos/slack-symbol.svg" alt="Slack"></span> notice.</p></div></li>
+
+<li class="st" data-n="8"><span class="no">8</span><div class="in"><h2>Every decision is logged</h2><p><span class="tm pk"><img src="logos/n8n-symbol.svg" alt="n8n"></span> adds a row to a <span class="tm"><img src="logos/google-sheets.svg" alt="Google Sheets"></span> log for each account: date, score, level, approval decision and reason.</p></div></li>
+</ol>
 </div>
 
 <script>
@@ -181,55 +219,60 @@ document.querySelectorAll("[data-logo]").forEach(el => {
 
 const tiles = [...document.querySelectorAll(".tile")];
 const M = {
-  n8n: '<span class="tm"><img src="logos/n8n-symbol.svg" alt="n8n"></span>',
-  claude: '<span class="tm"><img src="logos/claude-symbol.svg" alt="Claude"></span>',
-  slack: '<span class="tm"><img src="logos/slack-symbol.svg" alt="Slack"></span>',
-  jira: '<span class="tm"><img src="logos/jira-symbol.png" alt="Jira"></span>',
+  n8n: '<span class="tm pk"><img src="logos/n8n-symbol.svg" alt="n8n"></span>',
   pendo: '<span class="tm"><img src="logos/pendo-symbol.png" alt="Pendo"></span>',
+  jira: '<span class="tm"><img src="logos/jira-symbol.png" alt="Jira"></span>',
   salesforce: '<span class="tm"><img src="logos/salesforce-symbol.svg" alt="Salesforce"></span>',
   gong: '<span class="tm dk"><img src="logos/gong-symbol.svg" alt="Gong"></span>',
   drive: '<span class="tm"><img src="logos/google-drive.svg" alt="Google Drive"></span>',
   delighted: '<span class="tm dk"><img src="logos/delighted-symbol.svg" alt="Delighted"></span>'
 };
-const captions = [M.jira, M.pendo, M.salesforce, M.gong, M.drive, M.delighted];
+const sources = [M.jira, M.pendo, M.salesforce, M.gong, M.drive, M.delighted];
 const $ = id => document.getElementById(id);
-const TOTAL = 8;
-function say(n, text) {
-  $("caption").innerHTML = text;
-  document.querySelectorAll("#progress i").forEach((d, k) => d.classList.toggle("done", k < n));
-}
+const steps = [...document.querySelectorAll(".st")];
+const LIVE_IDLE = "Support tickets, usage, renewals, calls, account plans and NPS.";
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// n = current step (1-8). Earlier steps are marked done, later ones dim.
+function mark(n) {
+  steps.forEach((st, k) => {
+    st.classList.toggle("active", k + 1 === n);
+    st.classList.toggle("done", k + 1 < n);
+    st.classList.toggle("dim", n > 0 && k + 1 > n);
+  });
+  document.querySelectorAll("#progress i").forEach((d, k) => d.classList.toggle("done", k < n));
+}
 function showEnd() {
-  tiles.forEach(t => t.classList.remove("off"));
-  $("match").classList.add("on"); $("scoring").classList.add("on"); $("score").style.opacity = 1; $("brief").classList.add("on");
-  $("caption").textContent = "";
+  tiles.forEach(t => t.classList.remove("on", "off"));
+  steps.forEach(st => st.classList.remove("active", "dim", "done"));
+  document.querySelectorAll("#progress i").forEach(d => d.classList.add("done"));
+  $("live").innerHTML = LIVE_IDLE;
 }
 function reset() {
   tiles.forEach(t => { t.classList.remove("on"); t.classList.add("off"); });
-  $("match").classList.add("on"); $("scoring").classList.add("on"); $("score").style.opacity = 1; $("brief").classList.add("on");
-  document.querySelectorAll("#progress i").forEach(d => d.classList.remove("done"));
   $("pill").textContent = "Waiting for CSM approval"; $("pill").classList.remove("reach");
-  $("caption").textContent = "";
+  $("live").innerHTML = LIVE_IDLE;
+  mark(1);
 }
 function timeline() {
   reset();
-  const T = 1500;
-  const timers = [];
+  const T = 1500, base = 1800;
   tiles.forEach((t, i) => {
-    timers.push(setTimeout(() => {
+    setTimeout(() => {
+      mark(2);
       tiles.forEach(x => { x.classList.remove("on"); x.classList.add("off"); });
       t.classList.remove("off"); t.classList.add("on");
-      say(2, `<span class="stepno">Step 2</span>${M.n8n} reads all data sources simultaneously: <b>${t.querySelector(".name").textContent}</b> from ${captions[i]}`);
-    }, i * T));
+      $("live").innerHTML = `Reading <b>${t.querySelector(".name").textContent}</b> from ${sources[i]}`;
+    }, base + i * T);
   });
-  const base = tiles.length * T;
-  timers.push(setTimeout(() => { tiles.forEach(x => { x.classList.remove("on", "off"); }); say(3, `${M.n8n} matches the signals to one account`); $("match").classList.add("on"); $("scoring").classList.add("on"); }, base));
-  timers.push(setTimeout(() => { say(4, `${M.n8n} scores the account with fixed rules`); $("score").style.opacity = 1; }, base + 2200));
-  timers.push(setTimeout(() => { say(5, `${M.claude} drafts the brief for the CSM to review`); $("brief").classList.add("on"); }, base + 3800));
-  timers.push(setTimeout(() => { $("pill").textContent = "Approved by CSM"; $("pill").classList.add("reach"); say(6, "CSM: approves the brief"); }, base + 6000));
-  timers.push(setTimeout(() => { say(7, `${M.n8n} creates a ${M.jira} task and posts a ${M.slack} notice`); }, base + 7500));
-  timers.push(setTimeout(timeline, base + 9000));
+  const e = base + tiles.length * T;
+  setTimeout(() => { tiles.forEach(x => x.classList.remove("on", "off")); $("live").innerHTML = "All six sources read."; mark(3); }, e);
+  setTimeout(() => mark(4), e + 2200);
+  setTimeout(() => mark(5), e + 3800);
+  setTimeout(() => { mark(6); $("pill").textContent = "Approved by CSM"; $("pill").classList.add("reach"); }, e + 6000);
+  setTimeout(() => mark(7), e + 7500);
+  setTimeout(() => mark(8), e + 9000);
+  setTimeout(timeline, e + 11000);
 }
 if (reduce) { showEnd(); } else { timeline(); }
 </script>
