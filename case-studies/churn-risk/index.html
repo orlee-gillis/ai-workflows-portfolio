@@ -18,8 +18,8 @@ h2{margin:0 0 12px;font-size:24px;line-height:32px;font-weight:600}
 h3{margin:0 0 6px;font-size:16px;font-weight:700}
 p{margin:0 0 12px;color:#292A2E}
 .muted{color:#505258}
-.note{border:1px solid #9E4C00;border-radius:8px;padding:16px;background:#FFFFFF;color:#292A2E}
-.note strong{color:#9E4C00}
+.fn{font-size:13px;line-height:20px;color:#505258;margin:8px 0 0}
+.fn strong{color:#9E4C00;font-weight:600}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
 .stat{border:1px solid #DDDEE1;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px}
 .stat .num{font-size:32px;font-weight:600;line-height:40px}
@@ -47,10 +47,9 @@ iframe{width:100%;height:900px;border:1px solid #DDDEE1;border-radius:12px}
 <header>
   <div class="chips"><span class="chip wf">AI WORKFLOW</span><span class="chip demo">DEMO</span></div>
   <h1>Churn-risk early warning: six sources, one customer</h1>
-  <p class="muted">A weekly n8n workflow that brings warning signs for each customer into one place, scores them with fixed rules, and drafts a brief for a person to approve.</p>
+  <p class="muted">A weekly n8n workflow that brings warning signs for each customer into one place, scores them with fixed rules, and drafts a brief for a person to approve.<sup>*</sup></p>
+  <p class="fn">* <strong>Demo.</strong> Every customer, name, and number on this page is invented, and the product, Ridgeline, is fictional. The results show how the method works. They do not prove that the workflow predicts churn. Figures marked <span class="assume">ASSUMPTION</span> are not measured.</p>
 </header>
-
-<div class="note"><strong>Demo.</strong> Every customer, name, and number on this page is invented, and the product, Ridgeline, is fictional. The results show how the method works. They do not prove that the workflow predicts churn. Figures marked <span class="assume">ASSUMPTION</span> are not measured.</div>
 
 <section>
   <iframe src="illustration.html" title="Churn-risk workflow illustration (demo)"></iframe>

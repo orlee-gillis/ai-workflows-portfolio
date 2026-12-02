@@ -52,9 +52,11 @@ h1{font-size:20px;font-weight:700;margin:0 0 4px}
 .chip b{color:var(--text);font-weight:600;font-size:13px}
 .join{text-align:center;color:var(--source);font-size:22px;line-height:1;margin:8px 0}
 .match.on .join{opacity:1}
-.acct{display:flex;align-items:center;gap:12px;border:2px solid var(--approved);border-radius:12px;padding:12px;background:var(--surface)}
+.unit{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--surface);margin-top:8px;display:flex;flex-direction:column;gap:10px}
+.unit .score{margin-top:0}
+.acct{display:flex;align-items:center;gap:12px}
 .match.on .acct{opacity:1;transform:none}
-.acct .ok{width:28px;height:28px;border-radius:50%;background:var(--approved);color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.acct .ok{width:28px;height:28px;border-radius:50%;background:var(--text2);color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
 .acct b{display:block;font-size:15px}
 .acct small{color:var(--text2);font-size:12px}
 .cimg{width:16px;height:16px;object-fit:contain;vertical-align:middle;margin-right:6px}
@@ -113,11 +115,12 @@ h1{font-size:20px;font-weight:700;margin:0 0 4px}
     <div class="chip" style="--d:.6s"><span class="cl"><img class="cimg" src="logos/salesforce-symbol.svg" alt="">Salesforce</span><b>Acme Ltd</b><small>Account name</small></div>
   </div>
   <div class="join">↓</div>
-  <div class="acct"><span class="ok">✓</span><div><b>Acme Ltd</b><small>One customer, matched by domain and checked against the contract</small></div></div>
+  <div class="unit">
+    <div class="acct"><span class="ok">✓</span><div><b>Acme Ltd</b><small>One customer, matched by domain and checked against the contract</small></div></div>
+    <div class="score" id="score" style="display:block"><div style="display:flex;align-items:baseline;gap:10px"><span class="n">72</span><span style="font-size:13px;color:var(--text2)">Churn risk: <b style="color:var(--error)">High</b>, from fixed rules on five signals</span></div><div class="meter"><span style="width:72%"></span></div><div class="sigs"><span>Logins down · Pendo</span><span>Escalation open · Jira</span><span>Renewal in 60 days · Salesforce</span><span>Alternatives mentioned · Gong</span><span>NPS 4 · Delighted</span></div></div>
+  </div>
   <div class="note" style="margin-top:8px">A signal that matches no account goes to a review queue and does not change the score.</div>
 </div>
-
-<div class="score" id="score" style="display:block"><div style="display:flex;align-items:baseline;gap:10px"><span class="n">72</span><span style="font-size:13px;color:var(--text2)">Churn risk: <b style="color:var(--error)">High</b>, from fixed rules on five signals</span></div><div class="meter"><span style="width:72%"></span></div><div class="sigs"><span>Logins down · Pendo</span><span>Escalation open · Jira</span><span>Renewal in 60 days · Salesforce</span><span>Alternatives mentioned · Gong</span><span>NPS 4 · Delighted</span></div></div>
 
 <div class="brief" id="brief">
   <span class="tag">Drafted for Customer Success</span>
