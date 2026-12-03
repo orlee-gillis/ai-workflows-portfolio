@@ -21,7 +21,7 @@ h1{font-size:var(--fs-28);font-weight:700;margin:0 0 4px}
 .sub{font-size:var(--fs-16);color:var(--text2);margin:0 0 20px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .tile{background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:12px;min-height:160px;display:flex;flex-direction:column;gap:10px;transition:border-color .5s,background .5s,opacity .5s,transform .5s,box-shadow .5s}
-.tile.off{background:var(--muted);color:var(--text2);opacity:.42;transform:scale(.96)}
+.tile.off{background:var(--muted);color:var(--text2);opacity:.55;transform:scale(.97)}
 .tile.off .body{color:var(--text2)}
 .tile.on{border-color:var(--source);background:var(--surface);opacity:1;transform:translateY(-3px);box-shadow:0 10px 24px rgba(24,104,219,.22);position:relative;z-index:2}
 .head{display:flex;align-items:center;gap:8px}
@@ -107,7 +107,125 @@ h1{font-size:var(--fs-28);font-weight:700;margin:0 0 4px}
 header{margin-bottom:8px}
 .eyebrow{margin:0 0 8px;font-size:var(--fs-12);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--source)}
 h1{font-size:var(--fs-36);line-height:1.15;letter-spacing:-.01em}
-.progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;margin:8px 0 8px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:12px;padding:10px 0;margin:8px 0}
+.progress{flex:1;margin:0}
+.replay{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--bg);color:var(--source);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.replay[hidden]{display:none}
+.replay:hover{border-color:var(--source);background:#F0F1F2}
+.replay:focus-visible{outline:2px solid var(--source);outline-offset:2px}
+.owner{gap:4px}
+.embed body{min-height:0;padding:20px 20px 4px}
+.embed header{display:none}
+.embed .bar{position:static;margin-top:0}
+@media (max-width:640px){.embed body{padding:16px 14px 4px}}
+/* scoring rules stage (step 4) */
+.rules{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
+.rules-h{margin:0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--source)}
+.rl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.rl li{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;background:var(--muted);font-size:14px;line-height:20px;transition:background .3s,box-shadow .3s}
+.rl .rn{flex:1;min-width:0}
+.rl .rp{flex:none;font-family:var(--mono);font-size:13px;color:var(--text);white-space:nowrap}
+.rl .ck,.rl-total .ck{flex:none;width:132px;display:flex;flex-direction:column;align-items:flex-end;line-height:1.2;transition:opacity .3s,transform .3s}
+.rl .ck b,.rl-total .ck b{font-family:var(--mono);font-size:15px;color:var(--source)}
+.rl .ck small,.rl-total .ck small{font-size:11px;color:var(--text2)}
+.ck .of{font-size:12px;font-weight:400;color:var(--text2)}
+.rl-head{display:flex;gap:8px;padding:0 8px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text2)}
+.rl-head span:first-child{flex:1}.rl-head .acme{width:132px;display:flex;justify-content:flex-end}
+.rl-total{display:flex;align-items:center;gap:8px;padding:8px;border-top:2px solid var(--text);font-size:14px;font-weight:700}
+.rl-total span:first-child{flex:1}
+.rl-total .ck b{font-size:18px;color:var(--error)}
+.rules.run .rl li{background:var(--surface);box-shadow:inset 0 0 0 1px var(--border)}
+.rules.run .rl li .ck{opacity:0;transform:scale(.6)}
+.rules.run .rl li.hit{background:var(--muted);box-shadow:inset 0 0 0 1px var(--source)}
+.rules.run .rl li.hit .ck{opacity:1;transform:none}
+.lvl{position:relative;display:grid;grid-template-columns:30fr 20fr 65fr;gap:3px;height:8px;margin:14px 0 10px}
+.lvl span{border-radius:3px}.lvl .lo{background:var(--approved)}.lvl .me{background:var(--warn)}.lvl .hi{background:var(--error)}
+.lvl .pin{position:absolute;top:50%;width:24px;height:24px;transform:translate(-50%,-50%);border-radius:6px;box-shadow:0 0 0 2px var(--surface),0 2px 6px rgba(41,42,46,.25);line-height:0}
+.lvl .pin svg{display:block;border-radius:6px}
+.lvl-t{display:grid;grid-template-columns:30fr 20fr 65fr;gap:3px;font-size:12px;line-height:16px;color:var(--text2)}
+.lvl-t b{display:block;font-weight:600}.t-lo{color:var(--approved)}.t-me{color:var(--warn)}.t-hi{color:var(--error)}
+@media (max-width:640px){.lvl,.lvl-t{grid-template-columns:1fr 1fr 1fr}.lvl .pin{left:89%!important}.rl li{font-size:13px}}
+/* calculation status line (step 4) */
+.calc{display:flex;align-items:center;gap:8px;margin:8px 0 0;padding:8px 10px;border-left:2px solid var(--source);font-size:14px;line-height:20px;color:var(--text)}
+.calc-ic{flex:none;width:16px;height:16px;color:var(--source);display:flex}
+.calc-ic svg{display:none}
+.calc.run .sp{display:block;animation:calc-spin .9s linear infinite}
+.calc.done .ok{display:block}
+.calc.wait{color:var(--text2);border-left-color:var(--border)}
+.calc.wait .calc-ic{color:var(--border)}.calc.wait .sp{display:block}
+.calc.run .calc-t{background:linear-gradient(90deg,var(--text2) 0%,var(--text2) 40%,var(--source) 50%,var(--text2) 60%,var(--text2) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:calc-shimmer 1.6s linear infinite}
+.calc.done .calc-t{font-weight:600}
+@keyframes calc-spin{to{transform:rotate(360deg)}}
+@keyframes calc-shimmer{from{background-position:100% 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.calc.run .sp,.calc.run .calc-t{animation:none}.calc.run .calc-t{color:var(--text2);background:none}}
+/* n8n node tags */
+.st p.nodetag{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:3px 8px 3px 4px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-family:var(--mono);font-size:12px;line-height:18px;color:var(--text);max-width:100%}
+.nodetag .tm{width:18px;height:18px;padding:2px;margin:0}
+.nodetag .nn{min-width:0;overflow-wrap:anywhere}
+.nodetag .plan{font-family:var(--font);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--warn);border:1px solid var(--warn);border-radius:4px;padding:0 5px;line-height:16px}
+.nodetag .plan.ok{color:#1F7A3D;border-color:#1F7A3D}.nodetag .plan.part{color:#8A5A00;border-color:#8A5A00}.nodetag .plan.no{color:var(--text2);border-color:var(--text2)}
+.st p.nodetag.code{border-color:var(--source);background:#F0F1F2}
+.nodetag .brace{font-weight:600;color:var(--source)}
+/* approval message (step 6) — generic chat card, page palette */
+.slk{border:1px solid var(--border);border-radius:10px;background:var(--surface);overflow:hidden;box-shadow:0 1px 2px rgba(41,42,46,.06)}
+.slk-top{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--border2);background:var(--muted);font-size:12px;font-weight:600;color:var(--text2)}
+.slk-top .tm{width:18px;height:18px;padding:2px;margin:0}
+.slk-msg{display:flex;gap:10px;padding:12px}
+.slk-av{flex:none;width:32px;height:32px;border-radius:6px;background:#EA4B71;display:flex;align-items:center;justify-content:center;padding:6px}
+.slk-av img{width:100%;height:100%;object-fit:contain}
+.slk-body{min-width:0;flex:1;display:flex;flex-direction:column;gap:6px}
+.slk-meta{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:14px}
+.slk-app{font-size:11px;font-weight:600;color:var(--text2);background:var(--muted);border-radius:3px;padding:0 4px}
+.slk-time{font-size:12px;color:var(--text2)}
+.st .slk p{margin:0;color:var(--text)}
+.slk-h{font-size:14px;font-weight:600}
+.st .slk .slk-q{font-size:14px;line-height:1.5;border-left:3px solid var(--border);padding-left:10px;color:var(--text2)}
+.slk-ask{font-size:14px}
+.slk-btns{display:flex;gap:6px;flex-wrap:wrap}
+.slk-btns .b{font-size:13px;font-weight:600;padding:5px 12px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);transition:background .25s,color .25s,border-color .25s,transform .15s}
+.slk-btns .b.ap{border-color:var(--approved);color:var(--approved)}
+.slk-btns .b.ap.pressed{background:var(--approved);color:#fff;transform:scale(.96)}
+.st .slk .slk-res{font-size:13px;font-weight:600;color:var(--approved);transition:opacity .3s}
+.slk.waiting .slk-res{opacity:0}
+/* example Jira tasks (generic issue card, page palette) */
+.tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
+.task{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0;box-shadow:0 1px 2px rgba(41,42,46,.06)}
+.t-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--text2)}
+.t-logo{width:16px;height:16px;object-fit:contain}
+.t-key{font-family:var(--mono);color:var(--source)}
+.t-sep{color:var(--border)}
+.t-type{margin-left:auto;font-size:11px;font-weight:600;border:1px solid var(--border);border-radius:4px;padding:0 6px;color:var(--text2)}
+.t-type.ex{color:var(--warn);border-color:var(--warn)}
+.t-sum{margin:0;font-size:15px;line-height:1.35;font-weight:600;color:var(--text)}
+.t-status{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.t-pill{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:4px;padding:2px 6px}
+.t-pill.todo{background:var(--muted);color:var(--text)}
+.t-lbl{font-family:var(--mono);font-size:11px;color:var(--text2);border:1px solid var(--border);border-radius:4px;padding:1px 6px}
+.t-fields{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:12px}
+.t-fields dt{color:var(--text2)}
+.t-fields dd{margin:0;color:var(--text);display:flex;align-items:center;gap:6px;min-width:0}
+.t-av{width:18px;height:18px;border-radius:50%;background:var(--source);color:#fff;font-size:9px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.t-av.own{background:var(--text2)}
+.t-desc{font-size:12px;line-height:1.5;color:var(--text);background:var(--muted);border-radius:6px;padding:8px}
+.t-foot{font-size:11px;color:var(--text2);border-top:1px solid var(--border2);padding-top:6px;margin-top:auto}
+.t-foot .tm{width:18px;height:18px;padding:2px}
+.task-shot{margin:0;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0;box-shadow:0 1px 2px rgba(41,42,46,.06)}
+.task-shot .shot{display:block;width:100%;height:auto;border:1px solid var(--border2);border-radius:6px}
+.st[data-n="6"].active .task-shot,.st[data-n="6"].active .task{border-color:var(--source)}
+@media (max-width:640px){.tasks{grid-template-columns:1fr}}
+/* compact layout */
+.tile{min-height:0;padding:10px;gap:8px}
+.owner{font-size:12px;padding-top:6px}
+.st{padding-bottom:20px}
+.st h2{font-size:18px;line-height:1.35}
+.st p{margin-bottom:8px}
+.match{padding:12px}.mhead{margin-bottom:8px}
+.chip{padding:8px}
+.unit{padding:10px;gap:8px}
+.score .n{font-size:34px}
+.brief{padding:12px;margin-top:8px}
+.bars{height:40px}
+@media (max-width:640px){.st{padding-bottom:16px}.st h2{font-size:17px}.tile .body,.tile .box{font-size:13px}}
 .flow{list-style:none;margin:0;padding:0;--rail:44px}
 .st{position:relative;display:grid;grid-template-columns:var(--rail) minmax(0,1fr);padding:0 0 28px;transition:opacity .5s}
 .st::before{content:"";position:absolute;left:calc(var(--rail)/2 - 1px);top:34px;bottom:2px;width:2px;background:var(--border);border-radius:1px}
@@ -118,83 +236,168 @@ h1{font-size:var(--fs-36);line-height:1.15;letter-spacing:-.01em}
 .st h2{margin:0 0 4px;font-size:var(--fs-20);line-height:1.3;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .st p{margin:0 0 10px;font-size:var(--fs-16);line-height:1.5;color:var(--text2)}
 .st .in{min-width:0}
-.st.dim{opacity:.5}
-.live{min-height:24px;color:var(--text2)}
-.live b{color:var(--text)}
+.st.dim{opacity:1}
+.st.active h2{color:var(--source)}
+.live-row{display:flex;align-items:flex-start;gap:8px;margin:10px 0 14px}
+.live-av{flex:none;width:30px;height:30px;border-radius:50%;background:#EA4B71;display:flex;align-items:center;justify-content:center;padding:6px;box-shadow:0 1px 2px rgba(41,42,46,.15)}
+.live-av img{width:100%;height:100%;object-fit:contain}
+.live{margin:0;min-height:22px;background:var(--surface);border:1px solid var(--border);border-radius:4px 14px 14px 14px;padding:8px 14px;font-size:15px;line-height:22px;color:var(--text);box-shadow:0 2px 8px rgba(41,42,46,.08)}
+.live b{color:var(--text);font-weight:700}
+.live .tm{vertical-align:-4px}
+.live.run::after{content:"...";display:inline-block;vertical-align:bottom;overflow:hidden;width:0;animation:live-dots 1.2s steps(4) infinite}
+@keyframes live-dots{to{width:1.05em}}
+@media (prefers-reduced-motion:reduce){.live.run::after{animation:none;width:auto}}
 .tm.pk{background:#EA4B71;border:none}
 .tm.pk img{padding:1px}
 .stage-static{display:none}
 .sigs span.tm{width:22px;height:22px;padding:3px;border-radius:5px;border:1px solid var(--border);background:#fff;vertical-align:middle}
 .sigs span.tm.dk{background:#191919;border:none}
 .sigs span.tm.pk{background:#EA4B71;border:none}
+.tm.gong,.sigs span.tm.gong{background:#3E0075;border:none}
+.rl .rn{flex:1;display:flex;flex-direction:column;min-width:0}.rl .rv{display:flex;align-items:center;gap:2px;font-size:12px;line-height:16px;color:var(--text2);font-weight:400;margin-top:1px}.rl .rv .tm{width:16px;height:16px;padding:2px;margin:0 2px 0 4px}
 </style>
 </head>
 <body>
+<script>if (new URLSearchParams(location.search).has("embed")) document.documentElement.classList.add("embed");</script>
 <div class="wrap">
 <header>
 <p class="eyebrow">Case study · Customer Success</p>
 <h1>Churn risk from six sources</h1>
 <p class="sub">Signals from six tools are matched to one account. <span class="tm"><img src="logos/claude-symbol.svg" alt="Claude"></span> drafts a brief, and the CSM reviews it before anything happens.</p>
 </header>
-<div class="progress" id="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="bar"><div class="progress" id="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button class="replay" id="replay" type="button" aria-label="Replay the animation" hidden><svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 48v48a8 8 0 0 1-8 8h-48a8 8 0 0 1 0-16h28.7l-14.6-14.6A80 80 0 1 0 183.6 184a8 8 0 0 1 11.3 11.3A96 96 0 1 1 193.4 62.1L208 76.7V48a8 8 0 0 1 16 0Z"/></svg></button></div>
 
 <ol class="flow">
-<li class="st" data-n="1"><span class="no">1</span><div class="in"><h2>Starts by itself</h2><p>Runs every Monday at 07:00. No one has to start it.</p></div></li>
+<li class="st" data-n="1"><span class="no">1</span><div class="in"><h2>Starts by itself</h2><p class="nodetag"><span class="tm"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l7 17 2.5-7.5L21 11z"/></svg></span><span class="nn">Manual Trigger</span></p><p>Runs every Monday at 07:00. No one has to start it.</p></div></li>
 
-<li class="st" data-n="2"><span class="no">2</span><div class="in"><h2><span class="tm pk"><img src="logos/n8n-symbol.svg" alt="n8n"></span> n8n reads all six sources</h2><p class="live" id="live">Support tickets, usage, renewals, calls, account plans and NPS.</p>
+<li class="st" data-n="2"><span class="no">2</span><div class="in"><h2><span class="tm pk"><img src="logos/n8n-symbol.svg" alt="n8n"></span> n8n reads all six sources</h2><p class="nodetag"><span class="tm"><img src="logos/mcp-symbol.svg" alt="MCP"></span><span class="nn">MCP Client nodes · one per source</span></p><div class="live-row"><span class="live-av" aria-hidden="true"><img src="logos/n8n-symbol.svg" alt=""></span><p class="live" id="live" role="status">Support tickets, usage, renewals, calls, account plans and NPS.</p></div>
 <div class="grid">
-  <div class="tile" id="t0"><div class="head"><span class="logo" data-logo="jira"><img alt="Jira logo"><span class="ini">Ji</span></span><span class="name">Support tickets</span><span class="ctx high" title="High urgency">Escalation</span></div><div class="owner"><span class="av" style="background:none"><svg viewBox="0 0 40 40" width="22" height="22" aria-hidden="true"><rect width="40" height="40" fill="#F7F8F9"/><path d="M6 40c1.5-8 6.5-11 14-11s12.5 3 14 11z" fill="#0F766E"/><path d="M12 17c0-6 3.5-10 8-10s8 4 8 10v9c-1 1.5-3 2-4 1-2-1.5-6-1.5-8 0-1 1-3 .5-4-1z" fill="#2b1d14"/><ellipse cx="20" cy="16" rx="6.5" ry="8" fill="#c68642"/><path d="M13.5 13c2-1.5 4-2.5 6.5-2.5s4.5 1 6.5 2.5c-1-1-3-1.5-6.5-1.5S14.5 12 13.5 13z" fill="#2b1d14"/><circle cx="17.5" cy="16" r=".9" fill="#0e1116"/><circle cx="22.5" cy="16" r=".9" fill="#0e1116"/></svg></span><span>Priya Anand <small>· Support</small></span></div>
-    <div class="body box">ACME-412 · Login fails for admins<br><span style="color:var(--error)">Escalated, open 9 days</span></div></div>
-  <div class="tile" id="t1"><div class="head"><span class="logo" data-logo="pendo"><img alt="Pendo logo"><span class="ini">Pe</span></span><span class="name">Usage data</span><span class="ctx med" title="Medium urgency">Logins</span></div><div class="owner"><span class="av" style="background:none"><svg viewBox="0 0 40 40" width="22" height="22" aria-hidden="true"><rect width="40" height="40" fill="#F7F8F9"/><path d="M6 40c1.5-8 6.5-11 14-11s12.5 3 14 11z" fill="#B45309"/><path d="M12.5 15c0-5 3.5-8 7.5-8s7.5 3 7.5 8c-2-2-5-3-7.5-3s-5.5 1-7.5 3z" fill="#6b4423"/><ellipse cx="20" cy="16" rx="6.5" ry="8" fill="#f1c27d"/><circle cx="17.5" cy="16" r=".9" fill="#0e1116"/><circle cx="22.5" cy="16" r=".9" fill="#0e1116"/></svg></span><span>Tom Levi <small>· Product</small></span></div>
-    <div class="bars"><span style="--h:90%"></span><span style="--h:70%"></span><span style="--h:45%"></span><span style="--h:20%"></span></div>
-    <div class="note">Weekly logins, last 4 weeks</div></div>
-  <div class="tile" id="t2"><div class="head"><span class="logo" data-logo="salesforce"><img alt="Salesforce logo"><span class="ini">Sf</span></span><span class="name">Renewal date</span><span class="ctx med" title="Medium urgency">Renewal</span></div><div class="owner"><span class="av" style="background:none"><svg viewBox="0 0 40 40" width="22" height="22" aria-hidden="true"><rect width="40" height="40" fill="#F7F8F9"/><path d="M6 40c1.5-8 6.5-11 14-11s12.5 3 14 11z" fill="#4A5568"/><circle cx="20" cy="6" r="4" fill="#1a1a1a"/><path d="M13 14c0-4.5 3-7 7-7s7 2.5 7 7c-2-1.5-4.5-2.5-7-2.5S15 12.5 13 14z" fill="#1a1a1a"/><ellipse cx="20" cy="16" rx="6.5" ry="8" fill="#8d5524"/><circle cx="17.5" cy="16" r=".9" fill="#0e1116"/><circle cx="22.5" cy="16" r=".9" fill="#0e1116"/></svg></span><span>Maya Cohen <small>· Sales</small></span></div>
+  <div class="tile" id="t0"><div class="head"><span class="logo" data-logo="jira"><img alt="Jira logo"><span class="ini">Ji</span></span><span class="name">Support tickets</span><span class="ctx high" title="High urgency">Open tickets</span></div><div class="owner"><span>Priya Anand <small>· Support</small></span></div>
+    <div class="body box">8 open tickets<br><span style="color:var(--error)">1 resolved in the last 30 days</span></div></div>
+  <div class="tile" id="t1"><div class="head"><span class="logo" data-logo="pendo"><img alt="Pendo logo"><span class="ini">Pe</span></span><span class="name">Usage data</span><span class="ctx high" title="High urgency">Inactive</span></div><div class="owner"><span>Tom Levi <small>· Product</small></span></div>
+    <div class="bars"><span style="--h:90%"></span><span style="--h:70%"></span><span style="--h:45%"></span><span style="--h:4%"></span></div>
+    <div class="note">Last active 62 days ago · usage declining</div></div>
+  <div class="tile" id="t2"><div class="head"><span class="logo" data-logo="salesforce"><img alt="Salesforce logo"><span class="ini">Sf</span></span><span class="name">Renewal date</span><span class="ctx med" title="Medium urgency">Renewal</span></div><div class="owner"><span>Maya Cohen <small>· Sales</small></span></div>
     <div class="body">Renewal date</div>
     <div style="height:6px;background:var(--border2);border-radius:3px"><span style="display:block;width:80%;height:6px;background:var(--border);border-radius:3px"></span></div>
-    <div class="note">In 60 days</div></div>
-  <div class="tile" id="t3"><div class="head"><span class="logo" data-logo="gong"><img alt="Gong logo"><span class="ini">Gn</span></span><span class="name">Call notes</span><span class="ctx high" title="High urgency">Unsatisfied</span></div><div class="owner"><span class="av" style="background:none"><svg viewBox="0 0 40 40" width="22" height="22" aria-hidden="true"><rect width="40" height="40" fill="#F7F8F9"/><path d="M6 40c1.5-8 6.5-11 14-11s12.5 3 14 11z" fill="#101214"/><circle cx="13" cy="11" r="3.5" fill="#3d2314"/><circle cx="17" cy="7.5" r="4" fill="#3d2314"/><circle cx="23" cy="7.5" r="4" fill="#3d2314"/><circle cx="27" cy="11" r="3.5" fill="#3d2314"/><ellipse cx="20" cy="16" rx="6.5" ry="8" fill="#e0ac69"/><circle cx="17.5" cy="16" r=".9" fill="#0e1116"/><circle cx="22.5" cy="16" r=".9" fill="#0e1116"/></svg></span><span>Lior Ben-David <small>· Customer Success</small></span></div>
-    <div class="box">"…we're also <span class="mark">evaluating alternatives</span> this quarter…"</div></div>
-  <div class="tile" id="t4"><div class="head"><span class="logo" data-logo="drive"><img alt="Google Drive logo"><span class="ini">Dr</span></span><span class="name">Account plan</span><span class="ctx low" title="Low urgency">Contract</span></div><div class="owner"><span class="av" style="background:none"><svg viewBox="0 0 40 40" width="22" height="22" aria-hidden="true"><rect width="40" height="40" fill="#F7F8F9"/><path d="M6 40c1.5-8 6.5-11 14-11s12.5 3 14 11z" fill="#4A5568"/><path d="M13.5 14c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6c-1.5-1-3.5-1.5-6.5-1.5S15 13 13.5 14z" fill="#8a6b3f"/><ellipse cx="20" cy="16" rx="6.5" ry="8" fill="#ffdbac"/><circle cx="17.5" cy="16" r=".9" fill="#0e1116"/><circle cx="22.5" cy="16" r=".9" fill="#0e1116"/></svg></span><span>Dan Oren <small>· IT</small></span></div>
+    <div class="note">In 56 days · 24 Jan 2027</div></div>
+  <div class="tile" id="t3"><div class="head"><span class="logo" data-logo="gong"><img alt="Gong logo"><span class="ini">Gn</span></span><span class="name">Call notes</span><span class="ctx high" title="High urgency">Complaint</span></div><div class="owner"><span>Lior Ben-David <small>· Customer Success</small></span></div>
+    <div class="box">Top complaint: <span class="mark">feature request</span><br><span class="note">10 calls in 30 days · none scheduled this month</span></div></div>
+  <div class="tile" id="t4"><div class="head"><span class="logo" data-logo="drive"><img alt="Google Drive logo"><span class="ini">Dr</span></span><span class="name">Account plan</span><span class="ctx low" title="Low urgency">Contract</span></div><div class="owner"><span>Dan Oren <small>· IT</small></span></div>
     <div class="box"><span style="display:block;height:6px;width:70%;background:var(--border);border-radius:2px;margin-bottom:5px"></span><span style="display:block;height:6px;width:90%;background:var(--border2);border-radius:2px;margin-bottom:5px"></span><span style="display:block;height:6px;width:55%;background:var(--border2);border-radius:2px"></span></div>
     <div class="note">Account plan, last edited in March</div></div>
-  <div class="tile" id="t5"><div class="head"><span class="logo" data-logo="delighted"><img alt="Delighted logo"><span class="ini">De</span></span><span class="name">NPS score</span><span class="ctx high" title="High urgency">NPS</span></div><div class="owner"><span class="av" style="background:none"><svg viewBox="0 0 40 40" width="22" height="22" aria-hidden="true"><rect width="40" height="40" fill="#F7F8F9"/><path d="M6 40c1.5-8 6.5-11 14-11s12.5 3 14 11z" fill="#0F766E"/><path d="M12.5 15c0-5.5 3.5-8.5 7.5-8.5s7.5 3 7.5 8.5c-1.5-2-4-2.5-7.5-2.5S14 13 12.5 15z" fill="#222"/><ellipse cx="20" cy="16" rx="6.5" ry="8" fill="#d19a6b"/><circle cx="17.5" cy="16" r=".9" fill="#0e1116"/><circle cx="22.5" cy="16" r=".9" fill="#0e1116"/></svg></span><span>Eli Katz <small>· Marketing</small></span></div>
-    <div style="display:flex;align-items:center;gap:10px"><span style="font-family:var(--mono);font-size:32px">4</span><span class="note">NPS, out of 10</span></div></div>
+  <div class="tile" id="t5"><div class="head"><span class="logo" data-logo="delighted"><img alt="Delighted logo"><span class="ini">De</span></span><span class="name">NPS score</span><span class="ctx high" title="High urgency">NPS</span></div><div class="owner"><span>Eli Katz <small>· Marketing</small></span></div>
+    <div style="display:flex;align-items:center;gap:10px"><span style="font-family:var(--mono);font-size:32px">−43</span><span class="note">NPS score, −100 to 100</span></div></div>
 </div>
 </div></li>
 
-<li class="st" data-n="3"><span class="no">3</span><div class="in"><h2>Match every record to one customer</h2>
+<li class="st" data-n="3"><span class="no">3</span><div class="in"><h2>Match every record to one customer</h2><p class="nodetag code"><span class="brace" aria-hidden="true">{ }</span><span class="nn">Code node · JavaScript · removes personal details, matches records to customers</span></p>
 <div class="match" id="match">
-  <p class="mhead">Each record is linked to <span class="big">one customer</span> by its email domain or account name</p>
+  <p class="mhead">Each record is linked to <span class="big">one customer</span> by its account ID or email domain</p>
   <div class="chips">
     <div class="chip" style="--d:0s"><span class="cl"><img class="cimg" src="logos/jira-symbol.png" alt="Jira"></span><b>acme.com</b><small>Domain of the customer's email on the ticket</small></div>
     <div class="chip" style="--d:.3s"><span class="cl"><img class="cimg" src="logos/pendo-symbol.png" alt="Pendo"></span><b>admin@acme.com</b><small>Admin user's email in <span class="tm"><img src="logos/pendo-symbol.png" alt="Pendo"></span></small></div>
-    <div class="chip" style="--d:.6s"><span class="cl"><img class="cimg" src="logos/salesforce-symbol.svg" alt="Salesforce"></span><b>Acme Ltd</b><small>Account name in <span class="tm"><img src="logos/salesforce-symbol.svg" alt="Salesforce"></span></small></div>
+    <div class="chip" style="--d:.6s"><span class="cl"><img class="cimg" src="logos/salesforce-symbol.svg" alt="Salesforce"></span><b>ACC-0016</b><small>Account ID in <span class="tm"><img src="logos/salesforce-symbol.svg" alt="Salesforce"></span></small></div>
   </div>
 </div>
 </div></li>
 
-<li class="st" data-n="4"><span class="no">4</span><div class="in" id="scoring"><h2>Score the account with fixed rules</h2>
+<li class="st" data-n="4"><span class="no">4</span><div class="in" id="scoring"><h2>Score the account with fixed rules</h2><p class="nodetag code"><span class="brace" aria-hidden="true">{ }</span><span class="nn">Code node · JavaScript · applies the scoring rules (no AI)</span></p>
+<div class="rules" id="rules">
+  <p class="rules-h">The scoring rules</p>
+  <div class="rl-head"><span>Rule</span><span class="acme" aria-label="Acme Inc"><svg viewBox="0 0 40 40" width="20" height="20" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#292A2E"/><path d="M8 30 L20 9 L32 30 L27 30 L20 18 L13 30 Z" fill="#FFFFFF"/><rect x="16" y="26" width="8" height="3" fill="#F5A524"/></svg></span></div>
+  <ol class="rl">
+    <li><span class="rn">Open support tickets<span class="rv">via <span class="tm"><img src="logos/jira-symbol.png" alt="Jira"></span>Jira</span></span><span class="ck"><b>25<span class="of"> of 25 pts</span></b><small>8 open</small></span></li>
+    <li><span class="rn">No activity for more than 60 days<span class="rv">via <span class="tm"><img src="logos/pendo-symbol.png" alt="Pendo"></span>Pendo</span></span><span class="ck"><b>15<span class="of"> of 15 pts</span></b><small>62 days</small></span></li>
+    <li><span class="rn">Renewal within 90 / 180 days<span class="rv">via <span class="tm"><img src="logos/salesforce-symbol.svg" alt="Salesforce"></span>Salesforce</span></span><span class="ck"><b>20<span class="of"> of 20 pts</span></b><small>56 days</small></span></li>
+    <li><span class="rn">Top complaint<span class="rv">via <span class="tm dk gong"><img src="logos/gong-symbol.svg" alt="Gong"></span>Gong</span></span><span class="ck"><b>17.5<span class="of"> of 35 pts</span></b><small>feature request</small></span></li>
+    <li><span class="rn">Negative NPS score<span class="rv">via <span class="tm dk"><img src="logos/delighted-symbol.svg" alt="Delighted"></span>Delighted</span></span><span class="ck"><b>17.2<span class="of"> of 20 pts</span></b><small>NPS −43</small></span></li>
+  </ol>
+  <div class="rl-total"><span>Churn risk score</span><span class="ck"><b>94.7<span class="of"> of 115 pts</span></b><small>High</small></span></div>
+  <div class="lvl" aria-hidden="true"><span class="lo"></span><span class="me"></span><span class="hi"></span><i class="pin" style="left:82.3%"><svg viewBox="0 0 40 40" width="24" height="24"><rect width="40" height="40" rx="9" fill="#292A2E"/><path d="M8 30 L20 9 L32 30 L27 30 L20 18 L13 30 Z" fill="#FFFFFF"/><rect x="16" y="26" width="8" height="3" fill="#F5A524"/></svg></i></div>
+  <div class="lvl-t"><span><b class="t-lo">Low</b> Score under 30</span><span><b class="t-me">Medium</b> Score 30 to 49</span><span><b class="t-hi">High</b> Score 50+</span></div>
+</div>
+<div class="calc done" id="calc" role="status"><span class="calc-ic" aria-hidden="true"><svg class="sp" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="28 13" stroke-linecap="round"/></svg><svg class="ok" width="16" height="16" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="calc-t" id="calcTxt">Rules applied: score 94.7 · High</span></div>
 <div class="unit">
-    <div class="acct"><span class="logo-mock" aria-label="Acme Ltd logo (mock)"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#292A2E"/><path d="M8 30 L20 9 L32 30 L27 30 L20 18 L13 30 Z" fill="#FFFFFF"/><rect x="16" y="26" width="8" height="3" fill="#F5A524"/></svg></span><div style="flex:1;min-width:0"><b>Acme Ltd</b><small>One customer, matched by domain and checked against the contract</small></div><span class="tier" title="Mock tier, set by annual contract value">Tier 2 · Mid-market</span></div>
-    <div class="score" id="score" style="display:block"><div style="display:flex;align-items:baseline;gap:10px"><span class="n">72</span><span style="font-size:var(--fs-16);color:var(--text2)">Churn risk: <b style="color:var(--error)">High</b>, from fixed rules on five signals</span></div><div class="meter"><span style="width:72%"></span></div><div class="sigs"><span>Logins down · <span class="tm"><img src="logos/pendo-symbol.png" alt="Pendo"></span></span><span>Escalation open · <span class="tm"><img src="logos/jira-symbol.png" alt="Jira"></span></span><span>Renewal in 60 days · <span class="tm"><img src="logos/salesforce-symbol.svg" alt="Salesforce"></span></span><span>Alternatives mentioned · <span class="tm dk"><img src="logos/gong-symbol.svg" alt="Gong"></span></span><span>NPS 4 · <span class="tm dk"><img src="logos/delighted-symbol.svg" alt="Delighted"></span></span></div></div>
+    <div class="acct"><span class="logo-mock" aria-label="Acme Inc logo (mock)"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#292A2E"/><path d="M8 30 L20 9 L32 30 L27 30 L20 18 L13 30 Z" fill="#FFFFFF"/><rect x="16" y="26" width="8" height="3" fill="#F5A524"/></svg></span><div style="flex:1;min-width:0"><b>Acme Inc</b><small>One customer, matched by account ID and email domain</small></div><span class="tier" title="Mock tier, set by annual contract value">Tier 2 · Mid-market</span></div>
+    <div class="score" id="score" style="display:block"><div style="display:flex;align-items:baseline;gap:10px"><span style="display:flex;flex-direction:column;line-height:1"><small style="font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text2);margin-bottom:2px">Churn risk score</small><span class="n">94.7</span></span><span style="font-size:var(--fs-16);color:var(--text2)">Churn risk: <b style="color:var(--error)">High</b>, from fixed rules on five signals</span></div><div class="meter"><span style="width:82%"></span></div><div class="sigs"><span>8 open tickets · <span class="tm"><img src="logos/jira-symbol.png" alt="Jira"></span></span><span>62 days inactive · <span class="tm"><img src="logos/pendo-symbol.png" alt="Pendo"></span></span><span>Renewal in 56 days · <span class="tm"><img src="logos/salesforce-symbol.svg" alt="Salesforce"></span></span><span>Top complaint: feature request · <span class="tm dk gong"><img src="logos/gong-symbol.svg" alt="Gong"></span></span><span>NPS −43 · <span class="tm dk"><img src="logos/delighted-symbol.svg" alt="Delighted"></span></span></div></div>
   </div>
 <div class="note" style="margin-top:8px">A signal that matches no account goes to a review queue and does not change the score.</div></div></li>
 
-<li class="st" data-n="5"><span class="no">5</span><div class="in"><h2><span class="tm"><img src="logos/claude-symbol.svg" alt="Claude"></span> Claude drafts a brief</h2><p>It writes from the signals and the score, and nothing else.</p>
-<div class="brief" id="brief">
-  <span class="tag">AI draft · needs approval in <span class="tm"><img src="logos/slack-symbol.svg" alt="Slack"></span> before anything is sent</span>
-  <p style="font-size:var(--fs-16);line-height:1.6;margin:0">Logins are down, an admin login escalation is open, the renewal is 60 days away, and the customer mentioned alternatives on the last call.</p>
-  <p class="note" style="margin:8px 0 0">Built from the signals and the score above.</p>
-  <span class="pill" id="pill">Waiting for CSM approval</span>
+<li class="st" data-n="5"><span class="no">5</span><div class="in"><h2>Claude explains the risk, the CSM approves in <span class="tm"><img src="logos/slack-symbol.svg" alt="Slack"></span> Slack</h2><p class="nodetag"><span class="tm"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M9 13v2M15 13v2"/><circle cx="12" cy="3.5" r="1"/></svg></span><span class="nn">AI Agent node (Claude)</span><span class="tm"><img src="logos/slack-symbol.svg" alt="Slack"></span><span class="nn">Slack: Send and Wait for Approval</span></p><p><span class="tm"><img src="logos/claude-symbol.svg" alt="Claude"></span> sends the at-risk account's CSM a <span class="tm"><img src="logos/slack-symbol.svg" alt="Slack"></span> message listing why the account was flagged. If the CSM clicks Approve, <span class="tm pk"><img src="logos/n8n-symbol.svg" alt="n8n"></span> creates a task in <span class="tm"><img src="logos/jira-symbol.png" alt="Jira"></span>. If they decline, no task is created.</p>
+<div class="slk" id="slk" aria-label="Approval message in Slack from the test run" style="max-width:820px;display:flex;border-radius:10px;overflow:hidden">
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="padding:8px 12px;border-bottom:1px solid var(--border2);font-size:12px;font-weight:600;color:var(--text2)">Direct message · Churn-risk workflow</div>
+    <div style="padding:8px 12px 10px;display:flex;flex-direction:column;gap:6px">
+      <img src="images/slack-approval-acme-inc-v4.png" alt="Slack message from Churn-risk workflow: Acme Inc, Churn risk High (94.7). Mounting unresolved support issues, prolonged inactivity, and sharply negative sentiment signal a disengaged customer heading toward non-renewal. Findings: 8 open support tickets (Jira, ask Support lead); no activity for 62 days (Pendo, ask Product analytics); usage declining (Pendo, ask Product analytics); renewal in 56 days, 2027-01-24 (Salesforce, ask Account owner); top complaint: feature request (Gong, ask Sales lead); NPS -43 (Delighted, ask CX research). Next step: Schedule an urgent executive call before renewal to address open tickets and feature requests. Approve this brief to create a Jira task? Buttons: Decline, Approve. Reply after approval: Approved. Jira task created for Acme Inc: CS-7 (link)." style="display:block;width:100%;height:auto">
+      <span id="slkAp" hidden></span>
+      <p class="slk-res" id="slkRes" hidden></p>
+    </div>
+  </div>
+</div>
+<div style="margin-top:12px;max-width:820px;display:flex;flex-direction:column;gap:8px">
+  <div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--text2)">
+    <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:10px;height:10px;border-radius:2px;background:#D97757"></i><span><span class="tm"><img src="logos/claude-symbol.svg" alt="Claude"></span> writes: the first line and the next step</span></span>
+    <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:10px;height:10px;border-radius:2px;background:var(--source)"></i><span>Code adds: each finding, its source and who to ask</span></span>
+  </div>
+  <details style="border:1px solid var(--border);border-radius:8px;background:var(--muted)">
+    <summary style="cursor:pointer;padding:8px 12px;font-size:13px;font-weight:600;color:var(--text)">Claude's instructions</summary>
+    <pre style="margin:0;padding:0 12px 12px;white-space:pre-wrap;font-family:var(--mono);font-size:12px;line-height:1.55;color:var(--text)">You help a Customer Success Manager act on an account at risk of leaving. Use only the findings given. Never invent facts or numbers, and never change the score.
+summary: one short sentence on what the findings mean together. Do not repeat the numbers from the findings.
+next_step: one concrete action for the CSM, under 20 words.</pre>
+    <p style="margin:0;padding:0 12px 12px;font-size:12px;color:var(--text2)">Claude must reply in a fixed format (summary, next_step), so the message layout never changes.</p>
+  </details>
 </div>
 </div></li>
 
-<li class="st" data-n="6"><span class="no">6</span><div class="in"><h2>The CSM decides</h2><p>The brief is sent to the account's CSM on <span class="tm"><img src="logos/slack-symbol.svg" alt="Slack"></span>. The CSM approves, edits or rejects it, and nothing goes to <span class="tm"><img src="logos/jira-symbol.png" alt="Jira"></span> or <span class="tm"><img src="logos/slack-symbol.svg" alt="Slack"></span> until they approve.</p></div></li>
+<li class="st" data-n="6"><span class="no">6</span><div class="in"><h2>The CSM gets a task</h2><p class="nodetag"><span class="tm"><img src="logos/jira-symbol.png" alt="Jira"></span><span class="tm"><img src="logos/slack-symbol.svg" alt="Slack"></span><span class="nn">nodes</span></p><div style="display:flex;align-items:center;gap:8px;margin:16px 0 6px"><span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--approved);background:color-mix(in oklch, var(--approved) 12%, white);border-radius:999px;padding:4px 10px 4px 6px"><span aria-hidden="true" style="width:18px;height:18px;border-radius:50%;background:var(--approved);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px">✓</span>If the CSM approves</span><span style="flex:1;height:1px;background:var(--border2)"></span></div>
+<p style="margin:0 0 8px"><span class="tm pk"><img src="logos/n8n-symbol.svg" alt="n8n"></span> creates a <span class="tm"><img src="logos/jira-symbol.png" alt="Jira"></span> task and sends a <span class="tm"><img src="logos/slack-symbol.svg" alt="Slack"></span> notification.</p>
+<div class="tasks">
+  <figure class="task-shot">
+    <div class="t-top"><img class="t-logo" src="logos/jira-symbol.png" alt=""><span class="t-proj">Customer Success</span><span class="t-type">Task</span></div>
+    <img class="shot" src="images/jira-cs-task-acme-inc-v4.png" alt="Jira task CS-7: Churn risk High (94.7): Acme Inc. Ask: contact the customer and agree a recovery plan within 7 days. Close with outcome: plan agreed, no action needed (reason), customer leaving. Brief: Mounting unresolved support issues, prolonged inactivity, and sharply negative sentiment signal a disengaged customer heading toward non-renewal. Findings: 8 open support tickets (Jira, ask Support lead); no activity for 62 days (Pendo, ask Product analytics); usage declining (Pendo, ask Product analytics); renewal in 56 days, 2027-01-24 (Salesforce, ask Account owner); top complaint: feature request (Gong, ask Sales lead); NPS -43 (Delighted, ask CX research). Next step: Schedule an urgent executive call before renewal to address open tickets and feature requests. Score 94.7 (High), account ACC-0016.">
+  </figure>
+</div>
+<div style="display:flex;align-items:center;gap:8px;margin:16px 0 6px"><span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--error);background:color-mix(in oklch, var(--error) 10%, white);border-radius:999px;padding:4px 10px 4px 6px"><span aria-hidden="true" style="width:18px;height:18px;border-radius:50%;background:var(--error);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px">!</span>If something fails</span><span style="flex:1;height:1px;background:var(--border2)"></span></div>
+<p style="margin:0 0 8px"><span class="tm pk"><img src="logos/n8n-symbol.svg" alt="n8n"></span> opens a <span class="tm"><img src="logos/jira-symbol.png" alt="Jira"></span> task in the AI Ops project when:</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px">
+  <span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 10px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--error)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6"/></svg>Record matches no customer</span>
+  <span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 10px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--error)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Source can't be read</span>
+  <span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 10px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--error)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>CSM declines the message</span>
+</div>
+<div class="tasks">
+  <figure class="task-shot">
+    <div class="t-top"><img class="t-logo" src="logos/jira-symbol.png" alt=""><span class="t-proj">AI Ops</span><span class="t-type ex">Failure</span></div>
+    <img class="shot" src="images/jira-aiops-task-crop.png" alt="Jira task: Run 2026-11-30: 2 unmatched records in review queue. Status To Do, priority Highest, label workflow-health, due 7 Dec 2026. Ask: match each record to an account or mark it as not a customer. Neither record changed a score.">
+  </figure>
+</div>
+</div></li>
 
-<li class="st" data-n="7"><span class="no">7</span><div class="in"><h2>Approved work is created</h2><p>After approval, <span class="tm pk"><img src="logos/n8n-symbol.svg" alt="n8n"></span> creates a <span class="tm"><img src="logos/jira-symbol.png" alt="Jira"></span> task and posts a <span class="tm"><img src="logos/slack-symbol.svg" alt="Slack"></span> notice.</p></div></li>
-
-<li class="st" data-n="8"><span class="no">8</span><div class="in"><h2>Every decision is logged</h2><p><span class="tm pk"><img src="logos/n8n-symbol.svg" alt="n8n"></span> adds a row to a <span class="tm"><img src="logos/google-sheets.svg" alt="Google Sheets"></span> log for each account: date, score, level, approval decision and reason.</p></div></li>
+<li class="st" data-n="7"><span class="no">7</span><div class="in"><h2>Every decision is logged</h2><p class="nodetag"><span class="tm"><img src="logos/google-sheets.svg" alt="Google Sheets"></span><span class="nn">Google Sheets: Write log</span></p><p><span class="tm pk"><img src="logos/n8n-symbol.svg" alt="n8n"></span> adds a row to a <span class="tm"><img src="logos/google-sheets.svg" alt="Google Sheets"></span> log for each account: date, score, level, approval decision and reason.</p>
+<div style="margin-top:10px;max-width:560px;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#fff">
+  <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--border2);font-size:12px;font-weight:600;color:var(--text2)"><span class="tm" style="width:18px;height:18px;padding:2px;margin:0"><img src="logos/google-sheets.svg" alt=""></span>Churn-risk log · test run</div>
+  <img src="images/sheets-log-test-run.png?v=2" alt="Google Sheets log with columns date, account_id, account, score, level, decision, reason. Rows: 2026-12-02 ACC-0001 Beta Inc 70.1 High approved; 2026-12-03 ACC-0016 Acme Inc 94.7 High approved." style="display:block;width:100%;height:auto">
+</div></div></li>
 </ol>
+<div style="margin-top:20px;border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:14px">
+  <div style="display:flex;flex-direction:column;gap:4px">
+    <p style="margin:0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--source)">Test run result</p>
+    <p style="margin:0;font-size:14px;line-height:1.5;color:var(--text);text-wrap:pretty">The workflow ran on 50 fictional accounts. Before the run, each account was given the risk level a CSM would expect. The rules then scored every account on their own.</p>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:6px">
+    <span style="font-size:12px;font-weight:600;color:var(--text2)">Levels the rules gave</span>
+    <div style="display:flex;gap:3px">
+      <div style="flex:41;min-width:0;display:flex;flex-direction:column;gap:4px"><span style="height:10px;border-radius:3px;background:var(--error)"></span><span style="font-size:12px;line-height:16px;color:var(--text2);white-space:nowrap"><b style="color:var(--error);font-size:15px">41</b> High</span></div>
+      <div style="flex:6;min-width:0;display:flex;flex-direction:column;gap:4px"><span style="height:10px;border-radius:3px;background:var(--warn)"></span><span style="font-size:12px;line-height:16px;color:var(--text2);white-space:nowrap"><b style="color:var(--warn);font-size:15px">6</b> Med</span></div>
+      <div style="flex:3;min-width:0;display:flex;flex-direction:column;gap:4px"><span style="height:10px;border-radius:3px;background:var(--approved)"></span><span style="font-size:12px;line-height:16px;color:var(--text2);white-space:nowrap"><b style="color:var(--approved);font-size:15px">3</b> Low</span></div>
+    </div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px">
+    <div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:8px;background:var(--muted)"><span style="font-size:22px;font-weight:700;line-height:1.1;color:var(--approved)">26 of 50</span><b style="font-size:14px;color:var(--text)">Matched the expected level</b><span style="font-size:13px;line-height:1.45;color:var(--text2);text-wrap:pretty">The rules and the hand-set level agreed on just over half the accounts.</span></div>
+    <div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:8px;background:var(--muted)"><span style="font-size:22px;font-weight:700;line-height:1.1;color:var(--error)">24 of 50</span><b style="font-size:14px;color:var(--text)">Did not match</b><span style="font-size:13px;line-height:1.45;color:var(--text2);text-wrap:pretty">The rules put 41 of 50 accounts at High. That is too many alerts for a CSM team to act on, so the points and the High cut-off need tuning before real use.</span></div>
+    <div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:8px;background:var(--muted)"><span style="font-size:22px;font-weight:700;line-height:1.1;color:var(--source)">47</span><b style="font-size:14px;color:var(--text)">Messages written by Claude</b><span style="font-size:13px;line-height:1.45;color:var(--text2);text-wrap:pretty">One for every High and Medium account. Acme Inc’s was sent to Slack, approved, and became the Jira task above.</span></div>
+  </div>
+</div>
 </div>
 
 <script>
@@ -223,7 +426,7 @@ const M = {
   pendo: '<span class="tm"><img src="logos/pendo-symbol.png" alt="Pendo"></span>',
   jira: '<span class="tm"><img src="logos/jira-symbol.png" alt="Jira"></span>',
   salesforce: '<span class="tm"><img src="logos/salesforce-symbol.svg" alt="Salesforce"></span>',
-  gong: '<span class="tm dk"><img src="logos/gong-symbol.svg" alt="Gong"></span>',
+  gong: '<span class="tm dk gong"><img src="logos/gong-symbol.svg" alt="Gong"></span>',
   drive: '<span class="tm"><img src="logos/google-drive.svg" alt="Google Drive"></span>',
   delighted: '<span class="tm dk"><img src="logos/delighted-symbol.svg" alt="Delighted"></span>'
 };
@@ -233,7 +436,7 @@ const steps = [...document.querySelectorAll(".st")];
 const LIVE_IDLE = "Support tickets, usage, renewals, calls, account plans and NPS.";
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// n = current step (1-8). Earlier steps are marked done, later ones dim.
+// n = current step (1-7). Earlier steps are marked done, later ones dim.
 function mark(n) {
   steps.forEach((st, k) => {
     st.classList.toggle("active", k + 1 === n);
@@ -242,16 +445,39 @@ function mark(n) {
   });
   document.querySelectorAll("#progress i").forEach((d, k) => d.classList.toggle("done", k < n));
 }
+const ruleRows = [...document.querySelectorAll("#rules .rl li")];
+const CALC_DONE = "Rules applied: score 94.7 · High";
+function calc(state, text) { const c = $("calc"); c.className = "calc " + state; $("calcTxt").textContent = text; }
+function slackIdle(done) { $("slk").classList.toggle("waiting", !done); $("slkAp").classList.toggle("pressed", done); }
+function rulesIdle() { $("rules").classList.remove("run"); ruleRows.forEach(x => x.classList.remove("hit")); calc("done", CALC_DONE); }
+let loopId = null, loopI = 0;
+function stopTileLoop() { clearInterval(loopId); loopId = null; $("live").classList.remove("run"); }
+function startTileLoop() {
+  if (reduce || loopId) return;
+  const step = () => {
+    const i = loopI++ % tiles.length;
+    tiles.forEach(x => { x.classList.remove("on"); x.classList.add("off"); });
+    tiles[i].classList.remove("off"); tiles[i].classList.add("on");
+    $("live").innerHTML = `Reading <b>${tiles[i].querySelector(".name").textContent}</b> from ${sources[i]}`;
+    $("live").classList.add("run");
+  };
+  step(); loopId = setInterval(step, 1500);
+}
 function showEnd() {
+  rulesIdle(); slackIdle(true);
   tiles.forEach(t => t.classList.remove("on", "off"));
   steps.forEach(st => st.classList.remove("active", "dim", "done"));
   document.querySelectorAll("#progress i").forEach(d => d.classList.add("done"));
   $("live").innerHTML = LIVE_IDLE;
 }
 function reset() {
+  stopTileLoop();
+  $("rules").classList.add("run"); ruleRows.forEach(x => x.classList.remove("hit"));
+  calc("wait", "Applying the scoring rules…");
+  slackIdle(false);
   tiles.forEach(t => { t.classList.remove("on"); t.classList.add("off"); });
-  $("pill").textContent = "Waiting for CSM approval"; $("pill").classList.remove("reach");
   $("live").innerHTML = LIVE_IDLE;
+  $("replay").hidden = true;
   mark(1);
 }
 function timeline() {
@@ -262,19 +488,40 @@ function timeline() {
       mark(2);
       tiles.forEach(x => { x.classList.remove("on"); x.classList.add("off"); });
       t.classList.remove("off"); t.classList.add("on");
-      $("live").innerHTML = `Reading <b>${t.querySelector(".name").textContent}</b> from ${sources[i]}`;
+      $("live").innerHTML = `Reading <b>${t.querySelector(".name").textContent}</b> from ${sources[i]}`; $("live").classList.add("run");
     }, base + i * T);
   });
   const e = base + tiles.length * T;
-  setTimeout(() => { tiles.forEach(x => x.classList.remove("on", "off")); $("live").innerHTML = "All six sources read."; mark(3); }, e);
+  setTimeout(() => { tiles.forEach(x => x.classList.remove("on", "off")); $("live").innerHTML = "All six sources read."; $("live").classList.remove("run"); mark(3); }, e);
   setTimeout(() => mark(4), e + 2200);
-  setTimeout(() => mark(5), e + 3800);
-  setTimeout(() => { mark(6); $("pill").textContent = "Approved by CSM"; $("pill").classList.add("reach"); }, e + 6000);
-  setTimeout(() => mark(7), e + 7500);
-  setTimeout(() => mark(8), e + 9000);
-  setTimeout(timeline, e + 11000);
+  ruleRows.forEach((row, k) => setTimeout(() => {
+    row.classList.add("hit");
+    calc("run", "Adding points: " + row.querySelector(".rn").firstChild.textContent + "…");
+  }, e + 2700 + k * 450));
+  setTimeout(() => calc("run", "Totalling points and setting the level…"), e + 2700 + ruleRows.length * 450);
+  setTimeout(() => calc("done", CALC_DONE), e + 2700 + ruleRows.length * 450 + 700);
+  const d = 2200;
+  setTimeout(() => mark(5), e + 3800 + d);
+  setTimeout(() => slackIdle(true), e + 6400 + d);
+  setTimeout(() => mark(6), e + 7400 + d);
+  setTimeout(() => mark(7), e + 8900 + d);
+  setTimeout(() => { showEnd(); startTileLoop(); $("replay").hidden = false; }, e + 10900 + d);
 }
-if (reduce) { showEnd(); } else { timeline(); }
+// Plays once when it scrolls into view, then the source tiles keep cycling; replay button reruns it.
+showEnd(); startTileLoop();
+$("replay").addEventListener("click", timeline);
+if (!reduce) {
+  const io = new IntersectionObserver(es => {
+    if (es.some(x => x.isIntersecting)) { io.disconnect(); timeline(); }
+  }, { threshold: 0.25 });
+  io.observe(document.querySelector(".flow"));
+}
+// When embedded, tell the parent page how tall to make the frame.
+if (window.parent !== window) {
+  const send = () => window.parent.postMessage({ type: "illus-height", h: document.documentElement.scrollHeight }, "*");
+  new ResizeObserver(send).observe(document.body);
+  addEventListener("load", send);
+}
 </script>
 </body>
 </html>

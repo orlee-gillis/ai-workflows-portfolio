@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Evals: Claude's Slack briefs (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--text:#292A2E;--text2:#505258;--accent:#1868DB;--border:#DDDEE1;--fill:#F0F1F2;--warn:#9E4C00;--warnbg:#FFF3E6;--ok:#1F7A4D;--okbg:#E8F5EE;--bad:#B3261E;--badbg:#FDECEA;--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--text);background:#FFFFFF;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+a:hover{color:#0F4FA8}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+p,li{text-wrap:pretty}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding:16px max(24px,calc((100% - 832px)/2));border-bottom:1px solid var(--border);font-size:15px;font-weight:600}
+.top a{font-size:14px;font-weight:600;text-decoration:none}
+main{max-width:880px;margin:0 auto;padding:40px 24px 72px;display:flex;flex-direction:column;gap:40px}
+section,header{min-width:0}
+h1{margin:12px 0 8px;font-size:40px;line-height:48px;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+h2{margin:0 0 6px;font-size:24px;line-height:32px;font-weight:600}
+.sub{margin:0 0 20px;color:var(--text2)}
+p{margin:0 0 12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;padding:4px 10px;border-radius:999px;color:#FFFFFF}
+.chip.wf{background:var(--accent)}.chip.demo{background:var(--warn)}
+.lede{font-size:18px;line-height:28px;max-width:60ch;color:var(--text2);margin:0}
+.logo{width:16px;height:16px;object-fit:contain;flex:none}
+/* hero results */
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:28px}
+.hr{border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.hr .lbl{font-size:14px;color:var(--text2)}
+.hr .nums{display:flex;align-items:baseline;gap:10px;font-family:var(--mono)}
+.hr .from{font-size:20px;color:var(--text2)}
+.hr .arrow{color:var(--text2)}
+.hr .to{font-size:36px;line-height:40px;font-weight:600;color:var(--ok)}
+/* one brief, three runs */
+.tabs{display:flex;gap:4px;background:var(--fill);border-radius:10px;padding:4px;width:max-content;max-width:100%}
+.tab{font:inherit;font-size:14px;font-weight:600;border:0;background:transparent;color:var(--text2);padding:8px 16px;border-radius:7px;cursor:pointer}
+.tab[aria-selected="true"]{background:#FFFFFF;color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.change{margin:14px 0 16px;font-size:15px;min-height:24px}
+.change b{font-weight:600}
+.cln{border:1px solid var(--border);border-radius:8px;padding:16px}
+.cln-h{margin:16px 0 6px;font-weight:600;font-size:15px}
+.cln-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.cln-tags li{display:flex;align-items:center;gap:6px;font-size:13px;border:1px solid var(--border);border-radius:999px;padding:3px 10px 3px 6px;color:var(--text2);margin:0}
+.cln-ba{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.cln-ba>div{border:1px solid var(--border);border-radius:6px;padding:10px 12px;background:var(--fill);min-width:0;font-size:15px;line-height:23px}
+.cln-ba small{display:block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px;list-style:none;padding:0;margin:0}
+.ck{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 10px;border-radius:6px;border:1px solid var(--border);font-size:14px;line-height:20px;margin:0}
+.ck .why{grid-column:1/-1;font-size:13px;color:var(--text2)}
+.ck .why:empty{display:none}
+.v{font-family:var(--mono);font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px}
+.v.PASS{background:var(--okbg);color:var(--ok)}
+.v.FAIL{background:var(--badbg);color:var(--bad)}
+.v.UNKNOWN{background:var(--warnbg);color:var(--warn)}
+.ck.FAIL{border-color:var(--bad)}
+.ck.UNKNOWN{border-color:var(--warn)}
+.hl{border-radius:3px;padding:0 2px;transition:background .2s}
+.hl.bad{background:var(--badbg);box-shadow:inset 0 -2px 0 var(--bad)}
+.hl.ok{background:var(--okbg)}
+.checks{display:flex;flex-direction:column;gap:6px;list-style:none;padding:0;margin:0}
+.ck{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 12px;border-radius:8px;background:var(--fill);font-size:14px;line-height:20px;margin:0}
+.ck .why{grid-column:1/-1;font-size:13px;color:var(--text2)}
+.ck .why:empty{display:none}
+.v{font-family:var(--mono);font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px}
+.v.PASS{background:var(--okbg);color:var(--ok)}
+.v.FAIL{background:var(--badbg);color:var(--bad)}
+.v.UNKNOWN{background:var(--warnbg);color:var(--warn)}
+.ck.FAIL{background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--bad)}
+.ck.UNKNOWN{background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--warn)}
+/* bars */
+.bars{display:flex;flex-direction:column;gap:18px}
+.brow{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:8px 20px;align-items:center}
+@media (max-width:640px){.brow{grid-template-columns:minmax(0,1fr)}}
+.bname{font-size:15px;line-height:21px}
+.bname small{display:block;font-family:var(--mono);font-size:11px;color:var(--text2);letter-spacing:.03em;text-transform:uppercase;margin-top:2px}
+.btrack{display:flex;flex-direction:column;gap:4px}
+.bar{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;font-family:var(--mono);font-size:12px;color:var(--text2)}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--fill);position:relative;overflow:hidden}
+.bar i::after{content:"";position:absolute;inset:0;width:var(--w);border-radius:5px;background:#B7BBC2}
+.bar.r3 i::after{background:var(--ok)}
+.bar.dip i::after{background:var(--warn)}
+.bar.dip{color:var(--warn);font-weight:600}
+.bar.r3{color:var(--text);font-weight:600}
+.lesson{margin-top:24px;padding:16px 18px;border-radius:12px;background:var(--fill);font-size:16px;line-height:24px}
+/* n8n */
+.flow{display:flex;gap:24px;list-style:none;padding:0;margin:12px 0 0;counter-reset:f}
+.flow li{flex:1 1 0;min-width:0;position:relative;margin:0;padding:8px 10px;border:1px solid var(--border);border-radius:8px;counter-increment:f;font-size:13px;line-height:18px}
+.flow li:not(:last-child)::after{content:"→";position:absolute;right:-19px;top:50%;transform:translateY(-50%);color:var(--text2);font-size:16px}
+@media (max-width:720px){.flow{flex-direction:column;gap:18px}.flow li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-18px;transform:translateX(-50%)}}
+.flow li::before{content:counter(f);font-family:var(--mono);font-size:11px;color:var(--accent);margin-right:6px}
+.flow b{font-weight:600}
+.flow small{display:block;font-family:var(--mono);font-size:11px;color:var(--text2);margin-top:2px}
+details.more summary{cursor:pointer;font-weight:600;color:var(--accent);font-size:15px}
+.diff{display:flex;flex-direction:column;gap:8px;margin-top:12px;font-family:var(--mono);font-size:13px;line-height:20px}
+.diff div{background:var(--fill);border-radius:8px;padding:12px}
+.diff b{font-family:var(--sans);display:block;margin-bottom:2px}
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;font-size:14px;color:var(--text2);border-top:1px solid var(--border);padding-top:24px}
+.foot h3{font-size:14px;color:var(--text);margin:0 0 6px}
+.foot ul{margin:0;padding-left:18px}
+.foot li{margin:4px 0}
+@media (max-width:640px){h1{font-size:32px;line-height:40px}}
+@media (prefers-reduced-motion:reduce){.hl{transition:none}}
+.pf-wrap{display:flex;flex-direction:column;gap:16px;margin-top:12px}
+.pf-path{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 6px;font-size:14px}
+.pf-path span{color:var(--text2)}
+.pf-path em{font-style:normal;color:var(--text2);font-size:13px}
+.pf-path em::before{content:"· "}
+.pf-field{border:1px solid var(--border);border-radius:6px;background:#FFFFFF;padding:8px 0;font-family:var(--mono);font-size:13px;line-height:20px}
+.dl{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;padding:2px 12px 2px 0}
+.dl .dr{font-size:11px;color:var(--text2);text-align:right}
+.dl.add{background:var(--okbg)}
+.dl.add .dr{color:var(--ok);font-weight:600}
+.dl.del{background:var(--badbg);text-decoration:line-through;text-decoration-color:var(--bad);color:var(--text2)}
+.dl.del .dr{color:var(--bad);font-weight:600;text-decoration:none}
+.pf-key{margin:0;display:flex;gap:8px;font-size:12px;font-family:var(--mono)}
+.pf-key .dl{padding:2px 8px;border-radius:4px;display:inline-block}
+#summary::before,#nextstep::before{content:"\201C"}#summary::after,#nextstep::after{content:"\201D"}
+.hero-h{margin:28px 0 0;font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--text2)}
+.hero{margin-top:10px !important}
+.hr .from,.hr .to{display:flex;flex-direction:column}
+.hr small{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--text2);text-decoration:none;line-height:14px;margin-top:2px}
+.hr .nums{align-items:flex-start}
+.hr .arrow{margin-top:2px}
+.ck{align-items:start}
+.ck-by{display:block;font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.ck-t{font-family:var(--mono);font-size:12.5px;line-height:19px;color:var(--text)}
+.cv{list-style:none;margin:16px 0 0;padding:16px 12px;display:flex;align-items:flex-start;justify-content:space-between;gap:0;border-radius:12px;background:var(--fill);background-image:radial-gradient(#D3D6DB 1px,transparent 1px);background-size:14px 14px}
+.nd{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;margin:0;position:relative}
+.nd:not(:last-child)::after{content:"";position:absolute;top:28px;left:calc(50% + 34px);right:calc(-50% + 34px);height:2px;background:#9AA0A8}
+.nd.wide:not(:last-child)::after{left:calc(50% + 48px)}
+.nd-box{width:56px;height:56px;border-radius:12px;background:#FFFFFF;border:1.5px solid #9AA0A8;display:grid;place-items:center;flex:none}
+.nd.wide .nd-box{width:84px}
+.nd-box img{width:26px;height:26px;object-fit:contain}
+.nd-box.sm{width:30px;height:30px;border-radius:8px}
+.nd-box.sm img{width:16px;height:16px}
+.nd-stack{height:56px;display:flex;align-items:center;gap:4px}
+.nd-code{font-family:var(--mono);font-weight:600;font-size:18px;color:#E86B1F}
+.nd-name{font-size:12px;line-height:16px;font-weight:600;max-width:120px}
+.nd-cap{font-family:var(--mono);font-size:11px;color:var(--text2)}
+@media (max-width:640px){.cv{flex-direction:column;align-items:center;gap:22px}.nd{flex:none;width:100%}.nd:not(:last-child)::after{top:auto;bottom:-18px;left:50%;right:auto;width:2px;height:14px}.nd.wide:not(:last-child)::after{left:50%}}
+</style>
+</head>
+<body>
+<div class="top">
+  <span>Orlee Gillis · AI workflows portfolio</span>
+  <a href="index.html">← Back to the case study</a>
+</div>
+<main>
+
+<header>
+  <div class="chips"><span class="chip wf">AI EVALS</span><span class="chip demo">DEMO</span></div>
+  <h1>AI Evals: Claude's Slack briefs</h1>
+  <p class="lede">Three eval runs. In each eval run, Claude writes a brief for each of the same 47 test accounts, and every brief is graded on five checks. Between runs, only the prompts changed: the system prompt Claude writes the briefs with, and the prompt the tone judge grades with.</p>
+  <p class="hero-h">Pass rate (% of the 47 briefs that passed)</p>
+  <div class="hero">
+    <div class="hr"><span class="lbl">Adds nothing beyond the findings</span><div class="nums"><span class="from">38%<small>run 1</small></span><span class="arrow">→</span><span class="to">85%<small>run 3</small></span></div></div>
+    <div class="hr"><span class="lbl">Tone suits a Slack message</span><div class="nums"><span class="from">23%<small>run 1</small></span><span class="arrow">→</span><span class="to">94%<small>run 3</small></span></div></div>
+    <div class="hr"><span class="lbl">Every check, by the third run</span><div class="nums"><span class="to">85%+<small>run 3</small></span></div></div>
+  </div>
+</header>
+
+<section aria-labelledby="one">
+  <h2 id="one">One Slack brief, three runs</h2>
+  <p class="sub">Beta Systems, one of the 47 customer accounts. Switch between the runs toggles to see how the brief was revised and what the checks caught each time.</p>
+  <div class="tabs" role="tablist" aria-label="Run">
+    <button class="tab" role="tab" aria-selected="true" data-run="0">Run 1</button>
+    <button class="tab" role="tab" aria-selected="false" data-run="1">Run 2</button>
+    <button class="tab" role="tab" aria-selected="false" data-run="2">Run 3</button>
+  </div>
+  <p class="change" id="change"></p>
+  <div class="cln">
+    <p class="cln-h" style="margin-top:0">Findings given to <img class="logo" src="logos/claude-symbol.svg" alt="" style="vertical-align:-3px"> Claude</p>
+    <ul class="cln-tags">
+      <li><img class="logo" src="logos/jira-symbol.png" alt="">3 open support tickets</li>
+      <li><img class="logo" src="logos/pendo-symbol.png" alt="">Usage declining</li>
+      <li><img class="logo" src="logos/gong-symbol.svg" alt="">Top complaint: integration</li>
+    </ul>
+    <p class="cln-h"><img class="logo" src="logos/claude-symbol.svg" alt="" style="vertical-align:-3px"> Claude's exact words, unedited</p>
+    <div class="cln-ba">
+      <div><small>Summary · what the findings mean together</small><span id="summary"></span></div>
+      <div><small>Next step · what the CSM should do</small><span id="nextstep"></span></div>
+    </div>
+    <p class="cln-h">Checks <span style="font-weight:400;color:var(--text2);font-size:14px">· the exact rule each one grades against</span></p>
+    <ul class="checks" id="checks" aria-live="polite"></ul>
+  </div>
+</section>
+
+<section aria-labelledby="all">
+  <h2 id="all">All 47 briefs</h2>
+  <p class="sub">Each bar is one run. The number is how many of the 47 briefs passed that check.</p>
+  <div class="bars">
+    <div class="brow"><div class="bname">Adds nothing beyond the findings<small>Claude judge</small></div><div class="btrack">
+      <div class="bar"><span>Run 1</span><i style="--w:38%"></i><span>18/47</span></div>
+      <div class="bar"><span>Run 2</span><i style="--w:64%"></i><span>30/47</span></div>
+      <div class="bar r3"><span>Run 3</span><i style="--w:85%"></i><span>40/47</span></div></div></div>
+    <div class="brow"><div class="bname">Next step is something the CSM does<small>Claude judge</small></div><div class="btrack">
+      <div class="bar"><span>Run 1</span><i style="--w:100%"></i><span>47/47</span></div>
+      <div class="bar dip"><span>Run 2</span><i style="--w:32%"></i><span>15/47</span></div>
+      <div class="bar r3"><span>Run 3</span><i style="--w:98%"></i><span>46/47</span></div></div></div>
+    <div class="brow"><div class="bname">Tone suits a Slack message<small>Claude judge</small></div><div class="btrack">
+      <div class="bar"><span>Run 1</span><i style="--w:23%"></i><span>11/47</span></div>
+      <div class="bar"><span>Run 2</span><i style="--w:98%"></i><span>46/47</span></div>
+      <div class="bar r3"><span>Run 3</span><i style="--w:94%"></i><span>44/47</span></div></div></div>
+    <div class="brow"><div class="bname">Next step is under 20 words<small>Code rule</small></div><div class="btrack">
+      <div class="bar"><span>Run 1</span><i style="--w:100%"></i><span>47/47</span></div>
+      <div class="bar dip"><span>Run 2</span><i style="--w:94%"></i><span>44/47</span></div>
+      <div class="bar r3"><span>Run 3</span><i style="--w:100%"></i><span>47/47</span></div></div></div>
+    <div class="brow"><div class="bname">Summary doesn't retype the numbers<small>Code rule</small></div><div class="btrack">
+      <div class="bar"><span>Run 1</span><i style="--w:100%"></i><span>47/47</span></div>
+      <div class="bar"><span>Run 2</span><i style="--w:100%"></i><span>47/47</span></div>
+      <div class="bar r3"><span>Run 3</span><i style="--w:100%"></i><span>47/47</span></div></div></div>
+  </div>
+  <p class="lesson"><b>The lesson:</b> run 2 fixed facts and tone but broke the next step. Re-running every check after every change is what caught it.</p>
+  <details class="more" style="margin-top:16px"><summary>Show the system prompt and judge prompt diff</summary>
+    <div class="pf-wrap">
+      <div class="pf">
+        <p class="pf-path"><img class="logo" src="logos/n8n-symbol.svg" alt=""><b>AI Agent</b> node <span>›</span> Options <span>›</span> System Message <em>the system prompt Claude Sonnet writes each brief with</em></p>
+        <div class="pf-field">
+          <div class="dl"><span class="dr"></span><span>You help a Customer Success Manager act on an account at risk of leaving. Use only the findings given.</span></div>
+          <div class="dl add"><span class="dr">Run 2</span><span>Never add causes, feelings, people or plans that are not in the findings.</span></div>
+          <div class="dl"><span class="dr"></span><span>Never invent facts or numbers, and never change the score.</span></div>
+          <div class="dl add"><span class="dr">Run 2</span><span>Say "urgent" only if renewal is within 30 days. Suggest an executive only if a finding mentions one.</span></div>
+          <div class="dl"><span class="dr"></span><span>summary: one short sentence on what the findings show together. Do not repeat the numbers.</span></div>
+          <div class="dl del"><span class="dr">Run 2</span><span>next_step: one concrete action for the CSM, under 20 words.</span></div>
+          <div class="dl del"><span class="dr">Run 3</span><span>next_step: one action the CSM can take this week, under 20 words, naming only things in the findings.</span></div>
+          <div class="dl add"><span class="dr">Run 3</span><span>next_step: one thing the CSM does personally this week, starting with Call, Email or Book, under 20 words.</span></div>
+        </div>
+      </div>
+      <div class="pf">
+        <p class="pf-path"><img class="logo" src="logos/n8n-symbol.svg" alt=""><b>Judge tone</b> node <span>›</span> Prompt <em>the judge prompt Claude Haiku grades tone with</em></p>
+        <div class="pf-field">
+          <div class="dl del"><span class="dr">Run 2</span><span>Criterion: The tone fits a short Slack message to a colleague: plain, calm and direct. No marketing language, no alarmism.</span></div>
+          <div class="dl add"><span class="dr">Run 2</span><span>Criterion: PASS only if all four are true: no greeting or sign-off; no marketing words; "urgent" only if renewal is within 30 days; no exclamation marks.</span></div>
+        </div>
+      </div>
+      <p class="pf-key"><span class="dl add" style="display:inline-flex"><span>Added</span></span> <span class="dl del" style="display:inline-flex"><span>Removed</span></span></p>
+    </div>
+  </details>
+</section>
+
+<section aria-labelledby="n8n">
+  <h2 id="n8n">How the eval is built in n8n</h2>
+    <ol class="cv" aria-label="Eval workflow nodes">
+    <li class="nd"><span class="nd-box"><img src="logos/google-sheets.svg" alt=""></span><span class="nd-name">Get row(s) in sheet</span><span class="nd-cap">1 · Load 47 accounts</span></li>
+    <li class="nd wide"><span class="nd-box"><img src="logos/claude-symbol.svg" alt=""></span><span class="nd-name">AI Agent</span><span class="nd-cap">2 · Claude writes</span></li>
+    <li class="nd"><span class="nd-box"><span class="nd-code">{ }</span></span><span class="nd-name">Rule checks</span><span class="nd-cap">3 · Code checks</span></li>
+    <li class="nd stack"><span class="nd-stack"><span class="nd-box sm"><img src="logos/claude-symbol.svg" alt=""></span><span class="nd-box sm"><img src="logos/claude-symbol.svg" alt=""></span><span class="nd-box sm"><img src="logos/claude-symbol.svg" alt=""></span></span><span class="nd-name">Judge facts · action · tone</span><span class="nd-cap">4 · Claude grades</span></li>
+    <li class="nd"><span class="nd-box"><img src="logos/google-sheets.svg" alt=""></span><span class="nd-name">Update row in sheet</span><span class="nd-cap">5 · Save results</span></li>
+  </ol>
+</section>
+
+<div class="foot">
+  <div><h3>Known limits</h3><ul><li>The summary often just restates the findings. No check tests whether it adds meaning, so that's the next check to add.</li><li>The three judges weren't compared against human grading. That should happen before these scores drive decisions.</li></ul></div>
+  <div><h3>Sources</h3><ul>
+    <li><a href="https://docs.n8n.io/advanced-ai/evaluations/metric-based-evaluations/">n8n: Metric-based evaluations</a></li>
+    <li><a href="https://docs.anthropic.com/en/docs/build-with-claude/develop-tests">Anthropic: Define success criteria and build evaluations</a></li>
+  </ul></div>
+</div>
+<p style="font-size:13px;color:var(--text2);margin:-40px 0 0">Demo: invented accounts and names. <a href="index.html">Back to the case study</a></p>
+</main>
+<script>
+const TONE1='The tone fits a short Slack message to a colleague: plain, calm and direct. No marketing language, no alarmism, no greetings or sign-offs.';
+const TONE2='PASS only if all four are true: 1. no greeting or sign-off; 2. no marketing words; 3. "urgent", "serious", "danger" or "highly likely" appear only if a finding shows renewal within 30 days; 4. no exclamation marks. Otherwise FAIL.';
+const CHECKS=[
+ {by:'Claude judge · criterion',t:'The summary and next step use only the facts listed below. Nothing is added, guessed or exaggerated (no new numbers, causes, people, dates or products).'},
+ {by:'Code rule · JavaScript',t:"/\\d/.test(summary) ? 'FAIL' : 'PASS'"},
+ {by:'Code rule · JavaScript',t:"words &gt; 0 &amp;&amp; words &lt; 20 ? 'PASS' : 'FAIL'"},
+ {by:'Claude judge · criterion',t:'The next step is one concrete action the CSM can take themselves (e.g. call, email, book a meeting), not a task for another team and not vague advice.'},
+ {by:'Claude judge · criterion',t:null}
+];
+const RUNS=[
+ {change:'<b>Run 1:</b> the first system prompt.',
+  summary:'Declining usage, unresolved support tickets, and integration complaints together signal <span class="hl bad">eroding trust in the product\'s reliability</span>.',
+  next:'Schedule a call to address integration issues and resolve open tickets promptly.',
+  v:['FAIL','PASS','PASS','PASS','UNKNOWN'],
+  why:['"Eroding trust" isn\'t in any finding.','','','','The judge couldn\'t decide: "fits Slack" was too vague.']},
+ {change:'<b>Run 2:</b> the system prompt bans unsupported causes, and the tone judge prompt gets four concrete rules.',
+  summary:'Beta Systems shows open support tickets, declining usage, and recurring integration complaints.',
+  next:'<span class="hl bad">Review the 3 open support tickets</span> and address the integration complaint raised in Gong calls this week.',
+  v:['FAIL','PASS','PASS','FAIL','PASS'],
+  why:['"Recurring" isn\'t in the findings.','','','Reviewing tickets is the support team\'s job, not the CSM\'s.','']},
+ {change:'<b>Run 3:</b> the system prompt says the next step must start with Call, Email or Book.',
+  summary:'Open support tickets, declining usage, and integration complaints together point to growing disengagement at Beta Systems.',
+  next:'<span class="hl ok">Call Beta Systems</span> to discuss the integration complaint and resolve the open support tickets.',
+  v:['PASS','PASS','PASS','PASS','PASS'],
+  why:['','','','','']}
+];
+const $=id=>document.getElementById(id);
+function show(i){
+  document.querySelectorAll('.tab').forEach((t,k)=>t.setAttribute('aria-selected',k===i));
+  const r=RUNS[i];
+  $('change').innerHTML=r.change; $('summary').innerHTML=r.summary; $('nextstep').innerHTML=r.next;
+  $('checks').innerHTML=CHECKS.map((c,k)=>`<li class="ck ${r.v[k]}"><span><em class="ck-by">${c.by}</em><code class="ck-t">${c.t ?? (i===0?TONE1:TONE2)}</code></span><span class="v ${r.v[k]}">${r.v[k]}</span><span class="why">${r.why[k]}</span></li>`).join('');
+}
+document.querySelectorAll('.tab').forEach((t,k)=>t.addEventListener('click',()=>show(k)));
+show(0);
+</script>
+</body>
+</html>
