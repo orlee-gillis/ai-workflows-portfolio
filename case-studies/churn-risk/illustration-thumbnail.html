@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Churn-risk sources animation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fs-12:12px;--fs-16:16px;--bg:#FFFFFF;--surface:#FFFFFF;--muted:#F0F1F2;--border:#DDDEE1;--border2:#F0F1F2;--text:#292A2E;--text2:#505258;--source:#1868DB;--font:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+[fill="#0F766E"]{fill:#1868DB}
+[fill="#B45309"]{fill:#9E4C00}
+[fill="#4A5568"]{fill:#505258}
+[fill="#101214"]{fill:#292A2E}
+[fill="#F7F8F9"]{fill:#F0F1F2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);padding:12px;min-height:100vh}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{background:var(--surface);border:1px solid var(--border2);border-radius:8px;padding:8px;min-height:120px;display:flex;flex-direction:column;gap:6px;transition:border-color .5s,background .5s,opacity .5s,transform .5s;opacity:.55;transform:scale(.97)}
+.tile.on{border-color:var(--source);background:var(--surface);opacity:1;transform:translateY(-2px);box-shadow:0 6px 16px rgba(24,104,219,.18)}
+.head{display:flex;align-items:center;gap:6px;font-size:var(--fs-12)}
+.logo{width:20px;height:20px;border-radius:4px;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:contain}
+.logo[data-logo="gong"]{background:#3E0075}
+.logo[data-logo="delighted"]{background:#474645}
+.name{font-size:var(--fs-12);font-weight:600;flex:1}
+.ctx{font-size:11px;color:#FFFFFF;background:var(--text2);border-radius:999px;padding:2px 6px;white-space:nowrap;letter-spacing:.01em}
+.ctx.high{background:#AE2E24}
+.ctx.med{background:#9E4C00}
+.ctx.low{background:#5B7F24}
+.owner{display:none}
+.body{font-size:var(--fs-12);color:var(--text2);line-height:1.4}
+.box{background:var(--muted);border-radius:4px;padding:4px;font-size:11px}
+.bars{display:flex;align-items:flex-end;gap:4px;height:36px}
+.bars span{flex:1;background:var(--border);border-radius:2px;height:var(--h)}
+.note{font-size:11px;color:var(--text2)}
+.mark{background:rgba(24,104,219,.16);border-radius:2px;padding:0 2px}
+</style>
+</head>
+<body>
+<div class="grid">
+  <div class="tile off" id="t0"><div class="head"><span class="logo" data-logo="jira"><img alt="Jira" src="logos/jira-symbol.png"></span><span class="name">Support tickets</span><span class="ctx high">Escalation</span></div><div class="body box">ACME-412 · Login fails</div></div>
+  <div class="tile off" id="t1"><div class="head"><span class="logo" data-logo="pendo"><img alt="Pendo" src="logos/pendo-symbol.png"></span><span class="name">Usage data</span><span class="ctx med">Logins</span></div><div class="bars"><span style="--h:90%"></span><span style="--h:70%"></span><span style="--h:45%"></span><span style="--h:20%"></span></div></div>
+  <div class="tile off" id="t2"><div class="head"><span class="logo" data-logo="salesforce"><img alt="Salesforce" src="logos/salesforce-symbol.svg"></span><span class="name">Renewal date</span><span class="ctx med">Renewal</span></div><div class="note">In 60 days</div></div>
+  <div class="tile off" id="t3"><div class="head"><span class="logo" data-logo="gong"><img alt="Gong" src="logos/gong-symbol.svg"></span><span class="name">Call notes</span><span class="ctx high">Unsatisfied</span></div><div class="box">"…evaluating <span class="mark">alternatives</span>…"</div></div>
+  <div class="tile off" id="t4"><div class="head"><span class="logo" data-logo="drive"><img alt="Drive" src="logos/google-drive.svg"></span><span class="name">Account plan</span><span class="ctx low">Contract</span></div><div class="note">Last edited March</div></div>
+  <div class="tile off" id="t5"><div class="head"><span class="logo" data-logo="delighted"><img alt="Delighted" src="logos/delighted-symbol.svg"></span><span class="name">NPS score</span><span class="ctx high">NPS</span></div><div class="note">NPS: 4 of 10</div></div>
+</div>
+<script>
+let step = 0;
+const tiles = [0,1,2,3,4,5];
+function animate() {
+  tiles.forEach(i => document.getElementById('t'+i).classList.remove('on'));
+  if (step < tiles.length) {
+    document.getElementById('t'+step).classList.add('on');
+    step++;
+    setTimeout(animate, 300);
+  } else {
+    step = 0;
+    setTimeout(animate, 1500);
+  }
+}
+animate();
+</script>
+</body>
+</html>
