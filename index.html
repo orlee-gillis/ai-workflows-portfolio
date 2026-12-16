@@ -24,11 +24,11 @@ h1{margin:0;font-size:48px;line-height:56px;font-weight:600}
 .seg button[aria-pressed="true"]{background:#1868DB;color:#FFFFFF}
 .group{display:flex;flex-direction:column;gap:16px;align-items:center}
 .group[hidden]{display:none}
-.card{display:flex;align-items:center;gap:32px;max-width:960px;width:100%;padding:24px;box-sizing:border-box;border:1px solid #DDDEE1;border-radius:12px;text-decoration:none;color:#292A2E;background:#FFFFFF}
+.card{display:flex;flex-direction:column;align-items:stretch;gap:20px;max-width:960px;width:100%;padding:24px;box-sizing:border-box;border:1px solid #DDDEE1;border-radius:12px;text-decoration:none;color:#292A2E;background:#FFFFFF}
 .card.dashed{border:2px dashed #8C8F97;background:#F0F1F2}
-.card-img{flex:0 0 400px;min-width:0;max-width:100%}
+.card-img{flex:none;width:100%;min-width:0}
 .card-img .ph{width:100%;aspect-ratio:16/9;border:1px solid #DDDEE1;border-radius:8px;background:#F0F1F2}
-.card-img iframe{width:100%;aspect-ratio:16/9;display:block}
+.card-img iframe{width:100%;height:225px;display:block;pointer-events:none}
 .card.dashed .card-img .ph{background:#FFFFFF}
 .card-text{display:flex;flex-direction:column;gap:12px;flex:1 1 0;min-width:0}
 .chip{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.06em;padding:4px 10px;border-radius:999px;color:#FFFFFF}
@@ -45,53 +45,38 @@ h1{margin:0;font-size:48px;line-height:56px;font-weight:600}
 .illus h2{font-size:18px;font-weight:600;margin:0 0 8px}
 .illus p{color:#505258;margin:0 0 16px}
 iframe{width:100%;height:900px;border:0}
-@media (max-width:760px){.hero,.cases,.illus{padding-left:24px;padding-right:24px}.top{padding:20px 24px}h1{font-size:36px;line-height:44px}.card-img{flex-basis:100%}}
+@media (max-width:760px){.hero,.cases,.illus{padding-left:24px;padding-right:24px}.top{padding:20px 24px}h1{font-size:36px;line-height:44px}.card{flex-direction:column;align-items:stretch;gap:20px}.card-img{flex:none;width:100%}.card-img iframe{aspect-ratio:auto;height:220px}}
 </style>
 </head>
 <body>
 <div class="top">Orlee Gillis · AI workflows portfolio</div>
 <div class="hero">
   <div class="hero-text">
-    <span class="eyebrow">Automated productivity case studies</span>
-    <h1>AI-native workflows that raise productivity within budget</h1>
-    <p class="lead">Each case study shows a manual process, the automated flow that replaced it, and the productivity gained within budget. Demo figures are labelled as demo.</p>
+    <h1>AI workflow case studies</h1>
+    <p class="lead">Two AI workflows. One helps customer success prevent churn by flagging at-risk accounts before the renewal call. The other helps product documentation: it audits, rewrites and publishes docs, with checks on every change before it goes live. Each case study explains the problem, what was built and what the test showed. Figures marked as demo use invented data.</p>
   </div>
-  <div class="ph hero-ph" aria-label="Animation placeholder"></div>
 </div>
 <div class="cases">
-  <h2>Case studies</h2>
-  <div class="toggle">
-    <div class="seg" role="group" aria-label="Filter case studies">
-      <button type="button" id="btn-low" aria-pressed="true">Low-code</button>
-      <button type="button" id="btn-code" aria-pressed="false">Custom code</button>
-    </div>
-  </div>
-  <div id="grp-low" class="group">
+  <div class="group">
     <a class="card" href="case-studies/churn-risk/">
-      <div class="card-img"><iframe src="case-studies/churn-risk/illustration-thumbnail.html" title="Churn-risk sources animation" style="border:0;border-radius:8px;overflow:hidden"></iframe></div>
       <div class="card-text">
-        <span class="chip wf">AI WORKFLOW</span>
-        <span class="tag">TBD</span>
-        <span class="card-title">Churn-risk early warning: six sources, one customer</span>
-        <span class="card-sub">Warning signs sit in six tools. The workflow matches them to one account, scores the risk, and drafts a brief for a person to review.</span>
+        <span class="chip wf">CASE STUDY</span>
+        <span class="card-title">Churn-risk early warning in n8n: six sources, one customer</span>
+        <div class="card-img"><iframe src="case-studies/churn-risk/illustration-thumbnail.html" title="Churn-risk sources animation" style="border:0;border-radius:8px;overflow:hidden"></iframe></div>
+        <span class="card-sub">This n8n workflow helps prevent churn by flagging at-risk accounts before renewal. Warning signs sit in six tools, so the team usually hears about a risk at the renewal call. It gathers the signals for each account, scores the risk with fixed rules, and has Claude draft a brief for a customer success manager to approve.</span>
         <span class="skills" aria-label="Tools and skills applied in this case study"><span class="skill">n8n</span><span class="skill">LLM</span><span class="skill">Prompt design</span><span class="skill">HTTP integration</span><span class="skill">Entity resolution</span><span class="skill">Human in the loop</span><span class="skill">Evals</span></span>
         <span class="cta">Read the case study →</span>
       </div>
     </a>
-    <a class="card dashed" href="case-studies/cloud-alert/">
-      <div class="card-img"><div class="ph" role="img" aria-label="Image placeholder"></div></div>
+
+    <a class="card" href="https://orlee-gillis.github.io/ridgeline-docs/what-changed">
       <div class="card-text">
-        <span class="chip ag">AGENTIC AI</span>
-        <span class="card-title muted">Cloud alert investigation agent</span>
-        <span class="card-sub">Investigates a cloud alert one step at a time. It checks the identity, its recent activity, and any approved change, then closes the alert, looks at a related resource, or escalates. It stops after a set number of steps. Any containment action waits for an analyst's approval.</span>
-      </div>
-    </a>
-    <a class="card dashed" href="case-studies/governance/">
-      <div class="card-img"><div class="ph" role="img" aria-label="Image placeholder"></div></div>
-      <div class="card-text">
-        <span class="chip wf">AI WORKFLOW</span>
-        <span class="card-title muted">AI use governance review</span>
-        <span class="card-sub">Coming soon.</span>
+        <span class="chip wf">CASE STUDY</span>
+        <span class="card-title">Product documentation: an AI audit and automated checks</span>
+        <div class="card-img"><img src="images/ridgeline-workflow-diagram.svg" alt="Ridgeline docs workflow: legacy pages, audit, improved pages, AI drafting, gates, skills evaluation" style="width:100%;height:225px;object-fit:contain;background:#FFFFFF;border:1px solid #DDDEE1;border-radius:8px;display:block"></div>
+        <span class="card-sub">Ridgeline is a fictional cloud security product. Two of its pages were audited with Claude Skills and checked against a writer's own audit, and the rewrite fixed what both found. Automated checks now run on every change, but they cannot catch every issue: the AI review only leaves comments, and a person still decides what to change.</span>
+        <span class="skills" aria-label="Tools used in this case study"><span class="skill">Claude Skills</span><span class="skill">Claude API</span><span class="skill">Vale</span><span class="skill">Lychee</span><span class="skill">markdownlint</span><span class="skill">Docusaurus</span><span class="skill">GitHub Actions</span></span>
+        <span class="cta">Read the case study →</span>
       </div>
     </a>
     <a class="card dashed" href="case-studies/ai-design-system/">
@@ -103,29 +88,6 @@ iframe{width:100%;height:900px;border:0}
       </div>
     </a>
   </div>
-  <div id="grp-code" class="group" hidden>
-    <div class="card dashed">
-      <div class="card-img"><div class="ph" role="img" aria-label="Image placeholder"></div></div>
-      <div class="card-text">
-        <span class="chip ag">AGENTIC AI</span>
-      </div>
-    </div>
-  </div>
 </div>
-<script>
-(function () {
-  var low = document.getElementById('btn-low'), code = document.getElementById('btn-code');
-  var gLow = document.getElementById('grp-low'), gCode = document.getElementById('grp-code');
-  function show(which) {
-    var isLow = which === 'low';
-    low.setAttribute('aria-pressed', String(isLow));
-    code.setAttribute('aria-pressed', String(!isLow));
-    gLow.hidden = !isLow;
-    gCode.hidden = isLow;
-  }
-  low.addEventListener('click', function () { show('low'); });
-  code.addEventListener('click', function () { show('code'); });
-})();
-</script>
 </body>
 </html>
