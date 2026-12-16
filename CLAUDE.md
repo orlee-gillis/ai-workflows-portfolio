@@ -10,7 +10,8 @@ There is no build step and no package manager. Each page is a plain `.html` file
 
 ## Layout
 
-- `drafts/`: pages not ready for visitors, so they are not published from the site root. This holds the home page (`drafts/portfolio-home.html`), the about page, the design-system previews, and the governance and cloud-alert case studies. Move a page back to the root when it is ready.
+- `index.html`: the home page, titled Work samples. It lists the churn-risk case study and the docs link checker script. Add a card only when a sample is built.
+- `drafts/`: pages not ready for visitors, so they are not published from the site root. This holds the about page, the design-system previews, and the governance and cloud-alert case studies. Move a page back to the root when it is ready.
 - `case-studies/churn-risk/`: the only published case study (`index.html` and `ai-evals.html`).
 - `case-studies/churn-risk/illustration.html`: the animated 8-step churn-risk walkthrough. It loads its images from `case-studies/churn-risk/logos/`. Keep that folder next to the page.
 
