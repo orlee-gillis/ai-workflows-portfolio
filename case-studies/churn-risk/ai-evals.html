@@ -142,6 +142,18 @@ details.more summary{cursor:pointer;font-weight:600;color:var(--accent);font-siz
 .nd-name{font-size:12px;line-height:16px;font-weight:600;max-width:120px}
 .nd-cap{font-family:var(--mono);font-size:11px;color:var(--text2)}
 @media (max-width:640px){.cv{flex-direction:column;align-items:center;gap:22px}.nd{flex:none;width:100%}.nd:not(:last-child)::after{top:auto;bottom:-18px;left:50%;right:auto;width:2px;height:14px}.nd.wide:not(:last-child)::after{left:50%}}
+/* toc */
+.toc{display:none}
+section[id],div[id]{scroll-margin-top:24px}
+@media (min-width:1260px){
+  .toc{display:block;position:fixed;top:96px;left:max(24px,calc((100vw - 880px)/2 - 216px));width:184px;font-size:14px;line-height:20px}
+  .toc-h{margin:0 0 8px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--text2)}
+  .toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--border)}
+  .toc li{margin:0}
+  .toc ol a{display:block;padding:5px 0 5px 12px;margin-left:-1px;border-left:2px solid transparent;color:var(--text2);text-decoration:none}
+  .toc ol a:hover{color:var(--text)}
+  .toc ol a.on{color:var(--text);font-weight:600;border-left-color:var(--accent)}
+  .toc-ev{display:inline-block;margin-top:16px;font-weight:600;text-decoration:none}
 </style>
 </head>
 <body>
@@ -149,12 +161,21 @@ details.more summary{cursor:pointer;font-weight:600;color:var(--accent);font-siz
   <span>Orlee Gillis · AI workflows portfolio</span>
   <a href="index.html">← Back to the case study</a>
 </div>
+<nav class="toc" aria-label="On this page">
+  <p class="toc-h">On this page</p>
+  <ol>
+    <li><a href="#one">One Slack brief, three runs</a></li>
+    <li><a href="#all">All 47 briefs</a></li>
+    <li><a href="#n8n">How the eval is built in n8n</a></li>
+  </ol>
+  <a class="toc-ev" href="index.html">← Back to the case study</a>
+</nav>
 <main>
 
 <header>
   <div class="chips"><span class="chip wf">AI EVALS</span><span class="chip demo">DEMO</span></div>
   <h1>AI Evals: Claude's Slack briefs</h1>
-  <p class="lede">Three eval runs. In each eval run, Claude writes a brief for each of the same 47 test accounts, and every brief is graded on five checks. Between runs, only the prompts changed: the system prompt Claude writes the briefs with, and the prompt the tone judge grades with.</p>
+  <p class="lede">Three eval runs of the churn-risk <span style="display:inline-block;width:18px;height:18px;padding:2px;border-radius:4px;background:#EA4B71;vertical-align:-3px;box-sizing:border-box"><img src="logos/n8n-symbol.svg" alt="" style="width:100%;height:100%;object-fit:contain;display:block"></span>n8n workflow. In each run, Claude writes a brief for each of the same 47 test accounts, and every brief is graded on five checks. Between runs, only the prompts changed: the system prompt Claude writes the briefs with, and the prompt the tone judge grades with.</p>
   <p class="hero-h">Pass rate (% of the 47 briefs that passed)</p>
   <div class="hero">
     <div class="hr"><span class="lbl">Adds nothing beyond the findings</span><div class="nums"><span class="from">38%<small>run 1</small></span><span class="arrow">→</span><span class="to">85%<small>run 3</small></span></div></div>
