@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An AI design system: show who did what (draft)</title>
+<style>
+body{margin:0;font-family:"IBM Plex Sans",system-ui,sans-serif;color:#292A2E;background:#FFFFFF;line-height:1.5}
+a{color:#1868DB}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 64px;border-bottom:1px solid #DDDEE1;font-size:16px;font-weight:600}
+.top a{font-size:14px;font-weight:600;text-decoration:none}
+main{max-width:880px;margin:0 auto;padding:56px 24px 72px;display:flex;flex-direction:column;gap:32px}
+.chip{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;padding:4px 10px;border-radius:999px;color:#FFFFFF;background:#292A2E}
+h1{margin:16px 0 0;font-size:40px;line-height:48px;font-weight:600}
+h2{margin:0 0 8px;font-size:24px;line-height:32px;font-weight:600}
+p{margin:0 0 12px}
+.muted{color:#505258}
+.note{border:2px dashed #8C8F97;border-radius:12px;padding:16px 24px;background:#F0F1F2;color:#505258}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.pill{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:999px;padding:4px 10px}
+.pill.high{background:#AE2E24}.pill.low{background:#5B7F24}
+.status{display:inline-block;font-size:12px;color:#7A5200;background:#FFF4CC;border:1px solid #E0A800;border-radius:999px;padding:4px 10px}
+.status.ok{color:#fff;background:#5B7F24;border-color:#5B7F24}
+.draft{border:1px solid #DDDEE1;border-left:3px solid #9E4C00;border-radius:0 12px 12px 0;padding:14px;max-width:460px}
+.draft .tag{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#9E4C00;font-weight:600}
+.assume{display:inline-block;border:2px dashed #8C8F97;border-radius:8px;padding:6px 12px;color:#505258;font-size:14px}
+ol{margin:0;padding-left:24px}li{margin-bottom:8px}
+@media (max-width:760px){.top{padding:20px 24px}h1{font-size:36px;line-height:44px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <span>Orlee Gillis · AI workflows portfolio</span>
+  <a href="../../">← Back to the portfolio</a>
+</div>
+<main>
+<header>
+  <div><span class="chip">DESIGN SYSTEM</span></div>
+  <h1>An AI design system: show who did what</h1>
+  <p class="muted">Most design systems say how a button looks. This one also says how a page shows what a machine did and what a person decided.</p>
+</header>
+<div class="note"><strong>Draft, 2026-12-06.</strong> The rules below are in use on the churn-risk page. The extra provenance labels are proposed and not built. Ridgeline data is fictional.</div>
+
+<section>
+  <h2>The problem</h2>
+  <p>In an AI workflow, a reader needs to tell four things apart: data read from a system, a score from fixed rules, text written by an AI, and a decision made by a person. If a page makes them all look the same, the reader cannot tell what to trust or who is responsible.</p>
+</section>
+
+<section>
+  <h2>Five rules</h2>
+  <ol>
+    <li><strong>Say who did it.</strong> Source, scored, drafted, approved. The page names which.</li>
+    <li><strong>Keep the person visible.</strong> An AI draft shows its approval status until a person approves it.</li>
+    <li><strong>Show gaps, don't hide them.</strong> Missing or assumed data is named and drawn outlined, not filled like a result.</li>
+    <li><strong>Motion explains a process.</strong> With reduced motion on, the reader still gets the final state.</li>
+    <li><strong>Label what is not real.</strong> Demo figures and assumptions are marked next to the number.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>What it looks like</h2>
+  <p class="muted">These are the real components, copied from the site's design system.</p>
+  <div class="row" style="margin-bottom:16px"><span class="pill high">Escalation</span><span class="pill low">Contract</span><span class="status">Waiting for CSM approval</span><span class="status ok">Approved by CSM</span><span class="assume">ASSUMPTION: 45-day baseline</span></div>
+  <div class="draft"><div class="tag">Drafted by AI</div><p style="margin:6px 0 0">Example text: the account has two open escalations and a renewal soon. A person reviews this before it is used.</p></div>
+</section>
+
+<section>
+  <h2>What is built and what is proposed</h2>
+  <p><strong>Built:</strong> tokens (colour, type, spacing, radius), four preview pages, and the rules above, applied to the churn-risk case study.</p>
+  <p><strong>Proposed, not built:</strong> four provenance badges (source, scored, drafted, approved), a coloured strip down the edge of each content block, an "edited" marker for AI text a person changed, and a four-step approval bar. Contrast has been checked only for the colour pairs listed in <code>DESIGN.md</code>.</p>
+</section>
+
+<section>
+  <h2>Why it matters for the role</h2>
+  <p>A design rule can also work as a control. "An AI draft shows its approval status until a person approves it" is a style rule, but it is also a safeguard: a reader cannot mistake a draft for a decision. Naming gaps and marking assumptions does the same for numbers, because an invented figure cannot pass as a result. When these rules are written down once, every page follows them without a new debate, and a reviewer can check a page against five rules instead of judging it by feel. That is the link to AI governance work: rules about who may approve what are easier to keep when the page itself makes them visible.</p>
+</section>
+</main>
+</body>
+</html>
