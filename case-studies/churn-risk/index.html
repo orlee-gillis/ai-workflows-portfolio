@@ -284,8 +284,19 @@ section[id],div[id]{scroll-margin-top:24px}
   <div class="chips"><span class="chip wf">AI WORKFLOW</span><a class="chip demo" href="#demo-note">DEMO</a></div>
   <h1>Churn-risk early warning:<br>six data sources, one customer</h1>
   <p class="muted lede">A weekly <span class="tmi pk" aria-hidden="true"><img src="logos/n8n-symbol.svg" alt=""></span>n8n workflow that brings warning signs for each customer into one place, scores them with fixed rules, and drafts a brief for a person to approve.<sup><a href="#demo-note" aria-label="See the demo note">*</a></sup></p>
-  <p class="muted updated">Last updated 2 Dec 2026.</p>
+  <p class="muted updated"><strong>Work in progress.</strong> Last updated 16 Dec 2026. The test ran on invented data; the live connections are not built yet.</p>
 </header>
+
+<section class="done" id="summary">
+  <h2>The business case in brief</h2>
+  <ul>
+    <li><strong>The problem:</strong> warning signs that a customer may leave are spread across six tools, so the team usually hears about a risk at the renewal call. Acting takes a median of 45 days (an assumed baseline, not a measurement). The goal is 7 days or fewer.</li>
+    <li><strong>What the workflow does:</strong> each week it gathers the signals for every account, scores them with fixed rules that anyone can read, and drafts a short brief for the customer success manager (CSM).</li>
+    <li><strong>Who decides:</strong> the CSM approves, edits or rejects every brief. The workflow never contacts a customer on its own.</li>
+    <li><strong>What is proven so far:</strong> the scoring ran on 50 invented accounts, and Claude drafted 47 briefs for the High and Medium ones. Nothing has yet been tested on real customers, and the revenue estimate below is an assumption.</li>
+    <li><strong>What is still to do:</strong> connect the live data sources, test on real accounts, and record the model's cost per run.</li>
+  </ul>
+</section>
 
 <section class="done problem" id="problem">
   <h2>The problem</h2>
@@ -369,7 +380,7 @@ section[id],div[id]{scroll-margin-top:24px}
 </header>
   <ol class="steps">
     <li class="step"><div class="num-badge">1</div><div><h3>Start the run</h3><p>By hand in the test. In use, every Monday at 07:00.</p><p class="node">Manual Trigger</p></div></li>
-    <li class="step"><div class="num-badge">2</div><div><h3>Pull signals from six tools</h3><p>One read-only connection per tool. Pendo was read live; the other five used test data.</p><p class="node"><span class="tmi" aria-hidden="true"><img src="logos/mcp-symbol.svg" alt=""></span>MCP Client nodes</p><details class="rq"><summary><span class="rq-q" aria-hidden="true">Q</span><span class="rq-t">Where would the data come from?</span></summary><div class="rq-body">
+    <li class="step"><div class="num-badge">2</div><div><h3>Pull signals from six tools</h3><p>One read-only connection per tool. All six sources ran on test data in the demo; the live connections are designed but not yet built.</p><p class="node"><span class="tmi" aria-hidden="true"><img src="logos/mcp-symbol.svg" alt=""></span>MCP Client nodes</p><details class="rq"><summary><span class="rq-q" aria-hidden="true">Q</span><span class="rq-t">Where would the data come from?</span></summary><div class="rq-body">
 <div class="note"><strong>Illustrative, not run.</strong> These calls show the method. The endpoints come from each vendor's public documentation. The request details have not been tested against a live account, and no connection exists yet.</div>
 
       <p class="muted"><span class="tmi dk" aria-hidden="true"><img src="logos/delighted-symbol.svg" alt=""></span>Delighted (NPS scores): list survey responses with the API key as the Basic auth username.</p>
