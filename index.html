@@ -24,11 +24,11 @@ h1{margin:0;font-size:48px;line-height:56px;font-weight:600}
 .seg button[aria-pressed="true"]{background:#1868DB;color:#FFFFFF}
 .group{display:flex;flex-direction:column;gap:16px;align-items:center}
 .group[hidden]{display:none}
-.card{display:flex;align-items:center;gap:32px;max-width:960px;width:100%;padding:24px;box-sizing:border-box;border:1px solid #DDDEE1;border-radius:12px;text-decoration:none;color:#292A2E;background:#FFFFFF}
+.card{display:flex;flex-direction:column;align-items:stretch;gap:20px;max-width:960px;width:100%;padding:24px;box-sizing:border-box;border:1px solid #DDDEE1;border-radius:12px;text-decoration:none;color:#292A2E;background:#FFFFFF}
 .card.dashed{border:2px dashed #8C8F97;background:#F0F1F2}
-.card-img{flex:0 0 400px;min-width:0;max-width:100%}
+.card-img{flex:none;width:100%;min-width:0}
 .card-img .ph{width:100%;aspect-ratio:16/9;border:1px solid #DDDEE1;border-radius:8px;background:#F0F1F2}
-.card-img iframe{width:100%;aspect-ratio:16/9;display:block}
+.card-img iframe{width:100%;height:225px;display:block;pointer-events:none}
 .card.dashed .card-img .ph{background:#FFFFFF}
 .card-text{display:flex;flex-direction:column;gap:12px;flex:1 1 0;min-width:0}
 .chip{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.06em;padding:4px 10px;border-radius:999px;color:#FFFFFF}
@@ -52,20 +52,19 @@ iframe{width:100%;height:900px;border:0}
 <div class="top">Orlee Gillis · AI workflows portfolio</div>
 <div class="hero">
   <div class="hero-text">
-    <span class="eyebrow">Portfolio</span>
-    <h1>AI workflows and scripts, each started from a business problem</h1>
-    <p class="lead">Each sample shows the problem, what was built and what it measured. Demo figures are labelled as demo.</p>
+    <span class="eyebrow">Case studies</span>
+    <h1>AI workflows, each started from a business problem</h1>
+    <p class="lead">Each case study shows the business problem, what was built and what the test showed. Demo figures are labelled as demo.</p>
   </div>
 </div>
 <div class="cases">
-  <h2>Work samples</h2>
   <div class="group">
     <a class="card" href="case-studies/churn-risk/">
       <div class="card-img"><iframe src="case-studies/churn-risk/illustration-thumbnail.html" title="Churn-risk sources animation" style="border:0;border-radius:8px;overflow:hidden"></iframe></div>
       <div class="card-text">
         <span class="chip wf">CASE STUDY</span>
-        <span class="card-title">Churn-risk early warning: six sources, one customer</span>
-        <span class="card-sub">Warning signs sit in six tools. The workflow matches them to one account, scores the risk, and drafts a brief for a person to review.</span>
+        <span class="card-title">Churn-risk early warning in n8n: six sources, one customer</span>
+        <span class="card-sub">An n8n workflow gathers warning signs from six tools, matches them to one account, scores the risk, and has Claude draft a brief for a customer success manager to review.</span>
         <span class="skills" aria-label="Tools and skills applied in this case study"><span class="skill">n8n</span><span class="skill">LLM</span><span class="skill">Prompt design</span><span class="skill">HTTP integration</span><span class="skill">Entity resolution</span><span class="skill">Human in the loop</span><span class="skill">Evals</span></span>
         <span class="cta">Read the case study →</span>
       </div>
