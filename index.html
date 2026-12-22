@@ -5,81 +5,110 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI workflows portfolio</title>
 <style>
-body{margin:0;font-family:"IBM Plex Sans",system-ui,sans-serif;color:#292A2E;background:#FFFFFF}
-a{color:#1868DB}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif;color:#1A1D23;background:#FFFFFF;line-height:1.7}
+a{color:#0054CC;text-decoration:none}
+a:hover{text-decoration:underline}
 button{font-family:inherit}
-.top{display:flex;align-items:center;padding:20px 64px;border-bottom:1px solid #DDDEE1;font-size:16px;font-weight:600}
-.hero{display:flex;align-items:center;gap:48px;padding:72px 64px 56px;flex-wrap:wrap}
-.hero-text{display:flex;flex-direction:column;gap:16px;flex:1 1 560px;min-width:0}
-.eyebrow{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1868DB}
-h1{margin:0;font-size:48px;line-height:56px;font-weight:600}
-.lead{margin:0;font-size:18px;line-height:28px;color:#505258}
-.ph{box-sizing:border-box;border-radius:12px;background:#F0F1F2;border:2px dashed #8C8F97}
-.hero-ph{flex:0 1 480px;width:100%;aspect-ratio:4/3}
-.cases{display:flex;flex-direction:column;gap:24px;padding:0 64px 72px}
-.cases h2{margin:0;font-size:20px;font-weight:600;text-align:center}
-.toggle{display:flex;justify-content:center}
-.seg{display:inline-flex;padding:4px;gap:4px;border:1px solid #8C8F97;border-radius:999px;background:#FFFFFF}
-.seg button{border:0;border-radius:999px;padding:12px 28px;min-height:44px;font-size:16px;font-weight:600;cursor:pointer;background:#FFFFFF;color:#292A2E}
-.seg button[aria-pressed="true"]{background:#1868DB;color:#FFFFFF}
-.group{display:flex;flex-direction:column;gap:16px;align-items:center}
-.group[hidden]{display:none}
-.card{display:flex;flex-direction:column;align-items:stretch;gap:20px;max-width:960px;width:100%;padding:24px;box-sizing:border-box;border:1px solid #DDDEE1;border-radius:12px;text-decoration:none;color:#292A2E;background:#FFFFFF}
-.card.dashed{border:2px dashed #8C8F97;background:#F0F1F2}
-.card-img{flex:none;width:100%;min-width:0}
-.card-img .ph{width:100%;aspect-ratio:16/9;border:1px solid #DDDEE1;border-radius:8px;background:#F0F1F2}
-.card-img iframe{width:100%;height:225px;display:block;pointer-events:none}
-.card.dashed .card-img .ph{background:#FFFFFF}
-.card-text{display:flex;flex-direction:column;gap:12px;flex:1 1 0;min-width:0}
-.chip{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.06em;padding:4px 10px;border-radius:999px;color:#FFFFFF}
-.chip.wf{background:#1868DB}
-.chip.ag{background:#292A2E}
-.tag{font-size:12px;font-weight:700;color:#505258}
-.card-title{font-size:24px;font-weight:600;line-height:32px}
-.card-title.muted{color:#505258}
-.card-sub{font-size:16px;line-height:24px;color:#505258}
-.cta{font-size:14px;font-weight:600;color:#1868DB}
-.skills{display:flex;flex-wrap:wrap;gap:8px}
-.skill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid #DDDEE1;color:#292A2E;background:#F0F1F2}
-.illus{padding:0 64px 72px}
-.illus h2{font-size:18px;font-weight:600;margin:0 0 8px}
-.illus p{color:#505258;margin:0 0 16px}
-iframe{width:100%;height:900px;border:0}
-@media (max-width:760px){.hero,.cases,.illus{padding-left:24px;padding-right:24px}.top{padding:20px 24px}h1{font-size:36px;line-height:44px}.card{flex-direction:column;align-items:stretch;gap:20px}.card-img{flex:none;width:100%}.card-img iframe{aspect-ratio:auto;height:220px}}
+
+/* Navigation */
+.top{display:flex;align-items:center;justify-content:space-between;padding:20px 48px;border-bottom:1px solid #DDDEE1;font-weight:600}
+.top-brand{font-size:16px}
+.top-nav{display:flex;gap:32px;font-size:14px}
+.top-nav a{color:#6B7280}
+.top-nav a:hover{color:#1A1D23}
+
+/* Hero */
+.hero{padding:64px 48px;max-width:900px;margin:0 auto}
+h1{font-size:48px;font-weight:700;line-height:1.1;margin-bottom:16px;letter-spacing:-0.01em}
+.lead{font-size:18px;color:#6B7280;line-height:1.6;margin-bottom:48px}
+
+/* Cases grid */
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;padding:0 48px 64px;max-width:1200px;margin:0 auto}
+
+/* Card */
+.card{display:flex;flex-direction:column;gap:20px;padding:24px;border:1px solid #DDDEE1;border-radius:12px;text-decoration:none;color:#1A1D23;background:#FFFFFF;transition:border-color 0.2s}
+.card:hover{border-color:#0054CC}
+.card-img{width:100%;aspect-ratio:16/9;border-radius:8px;background:#F3F4F6;border:1px solid #DDDEE1;overflow:hidden}
+.card-img iframe{width:100%;height:100%;display:block;pointer-events:none}
+.card-img img{width:100%;height:100%;object-fit:contain;padding:16px}
+
+.chip{display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.06em;padding:4px 8px;border-radius:4px;color:#FFFFFF}
+.chip-draft{background:#E8923D;color:#1A1D23}
+.chip-live{background:#0054CC}
+
+.card-text{display:flex;flex-direction:column;gap:12px}
+.card-title{font-size:20px;font-weight:600;line-height:1.3}
+.card-sub{font-size:14px;color:#6B7280;line-height:1.5}
+.card-cta{font-size:14px;font-weight:600;color:#0054CC}
+
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.skill{font-size:12px;font-weight:600;padding:4px 8px;border-radius:999px;border:1px solid #DDDEE1;color:#6B7280;background:#F3F4F6}
+
+@media (max-width:768px){
+  .top{padding:16px 24px;flex-direction:column;gap:12px;align-items:flex-start}
+  .top-nav{gap:16px}
+  .hero{padding:32px 24px}
+  h1{font-size:36px}
+  .cases{padding:0 24px 48px;grid-template-columns:1fr;gap:24px}
+  .card{padding:20px}
+}
 </style>
 </head>
 <body>
-<div class="top">Orlee Gillis · AI workflows portfolio</div>
+<div class="top">
+  <div class="top-brand">Orlee Gillis · AI workflows portfolio</div>
+  <div class="top-nav">
+    <a href="#home">Home</a>
+    <a href="case-studies/churn-risk/">Case studies</a>
+    <a href="#about">About</a>
+  </div>
+</div>
 <div class="hero">
-  <div class="hero-text">
-    <h1>AI workflow case studies</h1>
-    <p class="lead">Two AI workflows. One helps customer success prevent churn by flagging at-risk accounts before the renewal call. The other helps product documentation: it audits, rewrites and publishes docs, with checks on every change before it goes live. Each case study explains the problem, what was built and what the test showed. Figures marked as demo use invented data.</p>
-  </div>
+  <h1>Three workflows. Human decisions at every step.</h1>
+  <p class="lead">These case studies show AI workflows for customer success, product operations, and security—each designed so a person approves every change before it happens. All data is fictional.</p>
 </div>
-<div class="cases">
-  <div class="group">
-    <a class="card" href="case-studies/churn-risk/">
-      <div class="card-text">
-        <span class="chip wf">CASE STUDY</span>
-        <span class="card-title">Churn-risk early warning in n8n: six sources, one customer</span>
-        <div class="card-img"><iframe src="case-studies/churn-risk/illustration-thumbnail.html" title="Churn-risk sources animation" style="border:0;border-radius:8px;overflow:hidden"></iframe></div>
-        <span class="card-sub">This n8n workflow helps prevent churn by flagging at-risk accounts before renewal. Warning signs sit in six tools, so the team usually hears about a risk at the renewal call. It gathers the signals for each account, scores the risk with fixed rules, and has Claude draft a brief for a customer success manager to approve.</span>
-        <span class="skills" aria-label="Tools and skills applied in this case study"><span class="skill">n8n</span><span class="skill">LLM</span><span class="skill">Prompt design</span><span class="skill">HTTP integration</span><span class="skill">Entity resolution</span><span class="skill">Human in the loop</span><span class="skill">Evals</span></span>
-        <span class="cta">Read the case study →</span>
-      </div>
-    </a>
 
-    <a class="card" href="https://orlee-gillis.github.io/ridgeline-docs/what-changed">
-      <div class="card-text">
-        <span class="chip wf">CASE STUDY</span>
-        <span class="card-title">Product documentation: an AI audit and automated checks</span>
-        <div class="card-img"><img src="images/ridgeline-workflow-diagram.svg" alt="Ridgeline docs workflow: legacy pages, audit, improved pages, AI drafting, gates, skills evaluation" style="width:100%;height:225px;object-fit:contain;background:#FFFFFF;border:1px solid #DDDEE1;border-radius:8px;display:block"></div>
-        <span class="card-sub">Ridgeline is a fictional cloud security product. Two of its pages were audited with Claude Skills and checked against a writer's own audit, and the rewrite fixed what both found. Automated checks now run on every change, but they cannot catch every issue: the AI review only leaves comments, and a person still decides what to change.</span>
-        <span class="skills" aria-label="Tools used in this case study"><span class="skill">Claude Skills</span><span class="skill">Claude API</span><span class="skill">Vale</span><span class="skill">Lychee</span><span class="skill">markdownlint</span><span class="skill">Docusaurus</span><span class="skill">GitHub Actions</span></span>
-        <span class="cta">Read the case study →</span>
-      </div>
-    </a>
-  </div>
+<div class="cases">
+  <!-- Case Study 1: Churn Risk -->
+  <a class="card" href="case-studies/churn-risk/">
+    <div class="card-img"><iframe src="case-studies/churn-risk/illustration-thumbnail.html" title="Churn-risk sources animation" style="border:0;border-radius:8px;overflow:hidden"></iframe></div>
+    <div class="card-text">
+      <span class="chip chip-live">CASE STUDY</span>
+      <span class="card-title">Churn-risk early warning</span>
+      <span class="card-sub">An n8n workflow for Customer Success that gathers warning signs from six tools, scores the risk, and has Claude draft a brief for the CSM to approve before sending it.</span>
+      <div class="skills"><span class="skill">n8n</span><span class="skill">Claude API</span><span class="skill">Human approval</span><span class="skill">HTTP integration</span></div>
+    </div>
+    <span class="card-cta">Read the case study →</span>
+  </a>
+
+  <!-- Case Study 2: Quarterly Roadmap -->
+  <a class="card" href="case-studies/quarterly-roadmap/">
+    <div class="card-img" style="background:#F3F4F6;display:flex;align-items:center;justify-content:center;color:#9CA3AF;font-size:14px;">Coming soon: Quarterly roadmap workflow</div>
+    <div class="card-text">
+      <span class="chip chip-draft">DESIGN</span>
+      <span class="card-title">Quarterly roadmap prioritization</span>
+      <span class="card-sub">An n8n workflow for Product that gathers feature requests and intake signals, routes them through CTO review and scoring, and surfaces recommendations for the quarterly planning meeting.</span>
+      <div class="skills"><span class="skill">n8n</span><span class="skill">Claude API</span><span class="skill">Scoring engine</span><span class="skill">Workflow routing</span></div>
+    </div>
+    <span class="card-cta">View the design →</span>
+  </a>
+
+  <!-- Case Study 3: AI Governance -->
+  <a class="card" href="case-studies/ai-governance/">
+    <div class="card-img" style="background:#F3F4F6;display:flex;align-items:center;justify-content:center;color:#9CA3AF;font-size:14px;">Coming soon: AI governance workflow</div>
+    <div class="card-text">
+      <span class="chip chip-draft">DESIGN</span>
+      <span class="card-title">AI use governance review</span>
+      <span class="card-sub">An n8n workflow for Security that audits proposed AI use in systems, checks against governance rules and legal requirements, and routes findings to the right team for decision.</span>
+      <div class="skills"><span class="skill">n8n</span><span class="skill">Governance matrix</span><span class="skill">Risk routing</span><span class="skill">Compliance</span></div>
+    </div>
+    <span class="card-cta">View the design →</span>
+  </a>
 </div>
+<footer style="padding:48px;text-align:center;border-top:1px solid #DDDEE1;color:#6B7280;font-size:14px;">
+  <p style="margin-bottom:8px;">Orlee Gillis — AI Operations & Transformation</p>
+  <p><a href="mailto:orleeyahalom@gmail.com" style="color:#6B7280;">Email</a> · <a href="https://www.linkedin.com/in/orleegillis/" style="color:#6B7280;">LinkedIn</a></p>
+</footer>
 </body>
 </html>
