@@ -12,38 +12,39 @@ a:hover{text-decoration:underline}
 button{font-family:inherit}
 
 /* Navigation */
-.top{display:flex;align-items:center;justify-content:space-between;padding:20px 48px;border-bottom:1px solid #DDDEE1;font-weight:600}
-.top-brand{font-size:16px}
-.top-nav{display:flex;gap:32px;font-size:14px}
-.top-nav a{color:#6B7280}
-.top-nav a:hover{color:#1A1D23}
+.top{display:flex;align-items:center;justify-content:space-between;padding:20px 48px;border-bottom:2px solid #F3F4F6;font-weight:600;background:#FAFBFC}
+.top-brand{font-size:16px;background:linear-gradient(90deg, #0054CC 0%, #1F8B63 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.top-nav{display:flex;gap:32px;font-size:14px;font-weight:500}
+.top-nav a{color:#6B7280;transition:color 0.2s}
+.top-nav a:hover{color:#0054CC;font-weight:600}
 
 /* Hero */
 .hero{padding:64px 48px;max-width:900px;margin:0 auto}
-h1{font-size:48px;font-weight:700;line-height:1.1;margin-bottom:16px;letter-spacing:-0.01em}
-.lead{font-size:18px;color:#6B7280;line-height:1.6;margin-bottom:48px}
+h1{font-size:56px;font-weight:700;line-height:1.1;margin-bottom:20px;letter-spacing:-0.015em;background:linear-gradient(135deg, #0054CC 0%, #1F8B63 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.lead{font-size:18px;color:#6B7280;line-height:1.6;margin-bottom:48px;max-width:70ch}
 
 /* Cases grid */
 .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;padding:0 48px 64px;max-width:1200px;margin:0 auto}
 
 /* Card */
-.card{display:flex;flex-direction:column;gap:20px;padding:24px;border:1px solid #DDDEE1;border-radius:12px;text-decoration:none;color:#1A1D23;background:#FFFFFF;transition:border-color 0.2s}
-.card:hover{border-color:#0054CC}
-.card-img{width:100%;aspect-ratio:16/9;border-radius:8px;background:#F3F4F6;border:1px solid #DDDEE1;overflow:hidden}
+.card{display:flex;flex-direction:column;gap:20px;padding:24px;border:1px solid #DDDEE1;border-radius:12px;text-decoration:none;color:#1A1D23;background:#FFFFFF;transition:all 0.3s;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+.card:hover{border-color:#0054CC;box-shadow:0 12px 24px rgba(0,84,204,0.12);transform:translateY(-4px)}
+.card-img{width:100%;aspect-ratio:16/9;border-radius:8px;background:#F3F4F6;border:2px solid #DDDEE1;overflow:hidden;position:relative}
 .card-img iframe{width:100%;height:100%;display:block;pointer-events:none}
 .card-img img{width:100%;height:100%;object-fit:contain;padding:16px}
 
-.chip{display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.06em;padding:4px 8px;border-radius:4px;color:#FFFFFF}
-.chip-draft{background:#E8923D;color:#1A1D23}
-.chip-live{background:#0054CC}
+.chip{display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.08em;padding:6px 12px;border-radius:999px;color:#FFFFFF;text-transform:uppercase}
+.chip-draft{background:#E8923D;color:#1A1D23;box-shadow:0 2px 8px rgba(232,146,61,0.2)}
+.chip-live{background:#0054CC;box-shadow:0 2px 8px rgba(0,84,204,0.2)}
 
 .card-text{display:flex;flex-direction:column;gap:12px}
-.card-title{font-size:20px;font-weight:600;line-height:1.3}
-.card-sub{font-size:14px;color:#6B7280;line-height:1.5}
-.card-cta{font-size:14px;font-weight:600;color:#0054CC}
+.card-title{font-size:22px;font-weight:700;line-height:1.3;color:#1A1D23}
+.card-sub{font-size:14px;color:#6B7280;line-height:1.6}
+.card-cta{font-size:14px;font-weight:700;color:#0054CC;display:flex;align-items:center;gap:4px}
+.card-cta::after{content:"→"}
 
-.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.skill{font-size:12px;font-weight:600;padding:4px 8px;border-radius:999px;border:1px solid #DDDEE1;color:#6B7280;background:#F3F4F6}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.skill{font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg, #F0F4FF 0%, #FFF5E8 100%);border:1px solid #E0E7FF;color:#0054CC}
 
 @media (max-width:768px){
   .top{padding:16px 24px;flex-direction:column;gap:12px;align-items:flex-start}
@@ -84,7 +85,7 @@ h1{font-size:48px;font-weight:700;line-height:1.1;margin-bottom:16px;letter-spac
 
   <!-- Case Study 2: Quarterly Roadmap -->
   <a class="card" href="case-studies/quarterly-roadmap/">
-    <div class="card-img" style="background:#F3F4F6;display:flex;align-items:center;justify-content:center;color:#9CA3AF;font-size:14px;">Coming soon: Quarterly roadmap workflow</div>
+    <div class="card-img" style="background:linear-gradient(135deg, #E8923D 0%, #E8923D 100%);display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-size:14px;font-weight:600;">📋 Quarterly roadmap</div>
     <div class="card-text">
       <span class="chip chip-draft">DESIGN</span>
       <span class="card-title">Quarterly roadmap prioritization</span>
@@ -96,7 +97,7 @@ h1{font-size:48px;font-weight:700;line-height:1.1;margin-bottom:16px;letter-spac
 
   <!-- Case Study 3: AI Governance -->
   <a class="card" href="case-studies/ai-governance/">
-    <div class="card-img" style="background:#F3F4F6;display:flex;align-items:center;justify-content:center;color:#9CA3AF;font-size:14px;">Coming soon: AI governance workflow</div>
+    <div class="card-img" style="background:linear-gradient(135deg, #1F8B63 0%, #1F8B63 100%);display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-size:14px;font-weight:600;">🔒 AI governance</div>
     <div class="card-text">
       <span class="chip chip-draft">DESIGN</span>
       <span class="card-title">AI use governance review</span>
