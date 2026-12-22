@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[CASE STUDY TITLE] — AI workflow case study (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --text: #1A1D23;
+  --text2: #6B7280;
+  --accent: #0054CC;
+  --draft: #E8923D;
+  --approved: #1F8B63;
+  --error: #D92C20;
+  --border: #DDDEE1;
+  --fill: #F3F4F6;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--text);
+  background: #FFFFFF;
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Navigation */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 48px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.top a { color: var(--text2); }
+.top a:hover { color: var(--text); }
+
+/* Main content */
+main {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 48px 24px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+section, header { min-width: 0; }
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+p { margin: 0 0 12px; }
+
+.muted { color: var(--text2); }
+
+/* Intro section */
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.chip {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: white;
+}
+
+.chip.case { background: var(--accent); }
+.chip.draft { background: var(--draft); color: var(--text); }
+.chip.approved { background: var(--approved); }
+.chip.demo { background: var(--error); }
+
+.lede {
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 65ch;
+  margin-bottom: 24px;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 24px;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  font-size: 14px;
+}
+
+.meta-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.meta-value {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Attribution block */
+.attribution {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-left: 4px solid var(--draft);
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+.tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--fill);
+  color: var(--text);
+}
+
+.tag.draft { background: var(--draft); color: var(--text); }
+.tag.source { background: var(--accent); color: white; }
+.tag.approved { background: var(--approved); color: white; }
+
+/* Lists */
+ul, ol {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+li { margin: 6px 0; }
+
+/* Results / Decision blocks */
+.decide {
+  background: var(--fill);
+  border-radius: 8px;
+  padding: 24px;
+  margin: 20px 0;
+  border: 1px solid var(--border);
+}
+
+.decide h3 { margin-top: 0; }
+
+.decide ul { margin-bottom: 0; }
+
+/* Limits section */
+.limits ul {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 24px;
+  padding-left: 0;
+  list-style: none;
+}
+
+.limits li {
+  padding-left: 20px;
+  position: relative;
+  margin: 0;
+}
+
+.limits li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+/* Callout / note */
+.note {
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 20px 0;
+  background: white;
+}
+
+.note strong { color: var(--accent); }
+
+/* Demo / fictional note */
+.demo-note {
+  border: 1px solid var(--draft);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 20px 0;
+}
+
+.demo-note p {
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+
+.demo-note p:last-child { margin-bottom: 0; }
+
+.demo-note strong { color: var(--draft); }
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin: 20px 0;
+}
+
+th, td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+  border-bottom-color: var(--text2);
+}
+
+/* Skill tags */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.skill {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text2);
+  background: var(--fill);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .top { padding: 16px 24px; flex-direction: column; align-items: flex-start; }
+  main { padding: 32px 20px 56px; gap: 32px; }
+  h1 { font-size: 32px; }
+  .lede { font-size: 16px; }
+  .meta { grid-template-columns: 1fr; gap: 12px; }
+  .limits ul { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div>Orlee Gillis · AI workflows portfolio</div>
+  <a href="/">← Back to case studies</a>
+</div>
+
+<main>
+
+<!-- INTRO SECTION -->
+<header>
+  <div class="chips">
+    <span class="chip case">CASE STUDY</span>
+    <span class="chip draft">DESIGN</span><!-- Use either 'case' or 'draft' depending on status -->
+  </div>
+  <h1>[CASE STUDY TITLE]</h1>
+  <p class="lede">[Lead paragraph: 2-3 sentences explaining the problem, what was built, or what was designed. Include scope if applicable.]</p>
+
+  <div class="meta">
+    <div>
+      <div class="meta-label">Status</div>
+      <div class="meta-value">[Live / Designed only / In progress]</div>
+    </div>
+    <div>
+      <div class="meta-label">When</div>
+      <div class="meta-value">[Date or timeframe, e.g. "November 2026"]</div>
+    </div>
+  </div>
+</header>
+
+<!-- BUSINESS CASE / PROBLEM SECTION -->
+<section>
+  <h2>The problem</h2>
+  <p>[1-2 sentences: what was the business problem or opportunity?]</p>
+  <ul>
+    <li>[Key challenge 1]</li>
+    <li>[Key challenge 2]</li>
+    <li>[Key challenge 3]</li>
+  </ul>
+</section>
+
+<!-- WHAT WAS DONE / SOLUTION SECTION -->
+<section>
+  <h2>What was done</h2>
+  <p>[Overview of the solution: how it works in plain language]</p>
+
+  <!-- If AI drafted content, use an attribution block -->
+  <div class="attribution">
+    <div class="tags">
+      <span class="tag draft">Drafted by AI</span>
+      <span class="tag source">Source: [Where the info came from, e.g. 'Design doc', 'Session 7', 'User research']</span>
+    </div>
+    <p style="margin: 0;"><strong>[Workflow name or brief]:</strong> [Explanation of the workflow or solution approach]</p>
+  </div>
+
+  <!-- Optional: Add skills used -->
+  <p><strong>Tools and skills:</strong></p>
+  <div class="skills">
+    <span class="skill">Tool/Skill 1</span>
+    <span class="skill">Tool/Skill 2</span>
+    <span class="skill">Tool/Skill 3</span>
+  </div>
+</section>
+
+<!-- DETAILED STEPS / WORKFLOW SECTION -->
+<section>
+  <h2>How it works</h2>
+  <p>[Detailed explanation of the workflow, design, or steps]</p>
+
+  <h3>Step 1: [Step name]</h3>
+  <p>[What happens, what tools are used, what data moves]</p>
+
+  <h3>Step 2: [Step name]</h3>
+  <p>[Continue describing each step]</p>
+
+  <h3>Where a person decides</h3>
+  <div class="decide">
+    <h3 style="margin-top: 0;">Approval point</h3>
+    <p>[Who approves, what they check, what happens if they say no]</p>
+    <ul>
+      <li>[Approval criterion 1]</li>
+      <li>[Approval criterion 2]</li>
+    </ul>
+  </div>
+</section>
+
+<!-- RESULTS / IMPACT SECTION -->
+<section>
+  <h2>Results and impact</h2>
+
+  <!-- Optional: Use an attribution block for measured results -->
+  <div class="attribution">
+    <div class="tags">
+      <span class="tag source">Source: Test results</span>
+      <span class="tag approved">Measured (not estimated)</span>
+    </div>
+    <p style="margin: 0;"><strong>[Metric 1]:</strong> [Value] ([What this means])</p>
+    <p style="margin: 0;"><strong>[Metric 2]:</strong> [Value] ([What this means])</p>
+  </div>
+
+  <p>[Explanation of the impact and what the results show]</p>
+
+  <table>
+    <tr>
+      <th>Dimension</th>
+      <th>Finding</th>
+    </tr>
+    <tr>
+      <td>[Dimension 1]</td>
+      <td>[Result or observation]</td>
+    </tr>
+    <tr>
+      <td>[Dimension 2]</td>
+      <td>[Result or observation]</td>
+    </tr>
+  </table>
+</section>
+
+<!-- LIMITS / QUESTIONS SECTION -->
+<section>
+  <h2>Limits and open questions</h2>
+  <p>[What this workflow does NOT do, what wasn't tested, or what remains uncertain]</p>
+  <div class="limits">
+    <ul>
+      <li>[Limitation 1 — be specific, not vague]</li>
+      <li>[Limitation 2]</li>
+      <li>[Open question 1]</li>
+      <li>[Open question 2]</li>
+    </ul>
+  </div>
+</section>
+
+<!-- DEMO NOTE / ATTRIBUTION -->
+<section>
+  <div class="demo-note">
+    <p><strong>Fictional data:</strong> This case study uses invented data to show how the workflow works. In a real deployment, the numbers and names would be real.</p>
+    <p><strong>Attribution:</strong> This workflow was designed by [your name], with input from [relevant sources or team members]. [Any other acknowledgments, e.g., "Tested against 20 real accounts" or "Informed by Session 7 research."]</p>
+  </div>
+</section>
+
+</main>
+
+</body>
+</html>

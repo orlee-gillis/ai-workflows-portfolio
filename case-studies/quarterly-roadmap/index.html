@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quarterly roadmap workflow — Design case study (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --text: #1A1D23;
+  --text2: #6B7280;
+  --accent: #0054CC;
+  --draft: #E8923D;
+  --approved: #1F8B63;
+  --error: #D92C20;
+  --border: #DDDEE1;
+  --fill: #F3F4F6;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--text);
+  background: #FFFFFF;
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 48px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.top a { color: var(--text2); }
+.top a:hover { color: var(--text); }
+
+main {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 48px 24px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+section, header { min-width: 0; }
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+p { margin: 0 0 12px; }
+
+.muted { color: var(--text2); }
+
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.chip {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: white;
+}
+
+.chip.case { background: var(--accent); }
+.chip.draft { background: var(--draft); color: var(--text); }
+
+.lede {
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 65ch;
+  margin-bottom: 24px;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 24px;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  font-size: 14px;
+}
+
+.meta-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.meta-value {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.attribution {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--draft);
+  border-radius: 8px;
+  background: white;
+  margin: 20px 0;
+}
+
+.tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--fill);
+  color: var(--text);
+}
+
+.tag.draft { background: var(--draft); color: var(--text); }
+.tag.source { background: var(--accent); color: white; }
+.tag.approved { background: var(--approved); color: white; }
+
+ul, ol {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+li { margin: 6px 0; }
+
+.decide {
+  background: var(--fill);
+  border-radius: 8px;
+  padding: 24px;
+  margin: 20px 0;
+  border: 1px solid var(--border);
+}
+
+.decide h3 { margin-top: 0; }
+.decide ul { margin-bottom: 0; }
+
+.limits ul {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 24px;
+  padding-left: 0;
+  list-style: none;
+}
+
+.limits li {
+  padding-left: 20px;
+  position: relative;
+  margin: 0;
+}
+
+.limits li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.note {
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 20px 0;
+  background: white;
+}
+
+.note strong { color: var(--accent); }
+
+.demo-note {
+  border: 1px solid var(--draft);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 20px 0;
+}
+
+.demo-note p {
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+
+.demo-note p:last-child { margin-bottom: 0; }
+
+.demo-note strong { color: var(--draft); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin: 20px 0;
+}
+
+th, td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+  border-bottom-color: var(--text2);
+}
+
+@media (max-width: 768px) {
+  .top { padding: 16px 24px; flex-direction: column; align-items: flex-start; }
+  main { padding: 32px 20px 56px; gap: 32px; }
+  h1 { font-size: 32px; }
+  .lede { font-size: 16px; }
+  .meta { grid-template-columns: 1fr; gap: 12px; }
+  .limits ul { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div>Orlee Gillis · AI workflows portfolio</div>
+  <a href="/">← Back to case studies</a>
+</div>
+
+<main>
+
+<header>
+  <div class="chips">
+    <span class="chip draft">DESIGN</span>
+  </div>
+  <h1>Quarterly roadmap workflow</h1>
+  <p class="lede">An n8n workflow that gathers feature requests from multiple sources, scores them against effort and risk, and surfaces recommendations for the CTO to approve. Each roadmap item links to its business case, so decisions stay visible and repeatable.</p>
+
+  <div class="meta">
+    <div>
+      <div class="meta-label">Status</div>
+      <div class="meta-value">Designed only</div>
+    </div>
+    <div>
+      <div class="meta-label">Stakeholder</div>
+      <div class="meta-value">CTO (planning, approval)</div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <h2>The problem</h2>
+  <p>How does a product organisation choose next quarter's roadmap and give the CTO a clear reason for why each item is in or out?</p>
+  <p>Today's approach:</p>
+  <ul>
+    <li>Feature requests arrive through multiple channels (Salesforce, support tickets, NPS surveys)</li>
+    <li>No single view of which customers asked for what</li>
+    <li>Prioritisation is manual, often based on who spoke up loudest</li>
+    <li>Business case reasoning is scattered or missing</li>
+    <li>Roadmap decisions are hard to defend or reproduce</li>
+  </ul>
+</section>
+
+<section>
+  <h2>What was designed</h2>
+  <p>A workflow (not an agent) that pulls data from four sources, groups feature requests into themes, scores each theme on value and effort, and drafts a plain-language rationale for each ranked item. A person approves every step.</p>
+
+  <div class="attribution">
+    <div class="tags">
+      <span class="tag draft">Designed by AI</span>
+      <span class="tag source">Source: Session 7 (AI Operations diagnosis)</span>
+    </div>
+    <p style="margin: 0;"><strong>Why a workflow, not an agent:</strong> Every step and its order are fixed. The ranking is a rule, so anyone can rerun it and get the same answer. The only AI step is drafting text, and a person approves it before anything is published.</p>
+  </div>
+</section>
+
+<section>
+  <h2>How it works: 7 steps</h2>
+
+  <h3>Step 1: Pull data from each source</h3>
+  <p>n8n retrieves on a schedule (weekly for near-real-time visibility):</p>
+  <ul>
+    <li><strong>Salesforce CRM</strong> → customer requests and revenue data</li>
+    <li><strong>Zendesk support</strong> → ticket volume and themes</li>
+    <li><strong>Amplitude feedback</strong> → NPS scores and customer feedback</li>
+    <li><strong>AWS data warehouse</strong> → aggregated metrics and historical trends</li>
+  </ul>
+
+  <h3>Step 2: Group requests into themes</h3>
+  <p>Fixed rule-based grouping or AI clustering (decided based on data quality). Output: a table of themes with customer count per theme.</p>
+
+  <h3>Step 3: Score each theme</h3>
+  <p>Fixed scoring rule (from Session 7 method):</p>
+  <ul>
+    <li><strong>Value:</strong> customer count + revenue impact + strategic alignment</li>
+    <li><strong>Effort:</strong> engineering estimate (from previous sprints or guess)</li>
+    <li><strong>Risk:</strong> dependency complexity + tech debt impact</li>
+  </ul>
+  <p>Output: a ranked list from highest to lowest value-to-effort ratio.</p>
+
+  <h3>Step 4: Draft rationale (AI)</h3>
+  <div class="decide">
+    <h3 style="margin-top: 0;">Where AI enters</h3>
+    <p>Claude Haiku 5.5 drafts plain-language justification for each ranked item, drawing on the linked data (customer names, revenue, strategic notes).</p>
+    <p><strong>Guardrails:</strong> Every draft is marked "Drafted by AI". A person always reviews and can reject it.</p>
+  </div>
+
+  <h3>Step 5: Product owner review and approval</h3>
+  <p>The product owner can:</p>
+  <ul>
+    <li>Accept or reject the ranking</li>
+    <li>Reorder items or cut ones from the roadmap</li>
+    <li>Reject AI rationales and have them redrafted or rewritten</li>
+  </ul>
+
+  <h3>Step 6: CTO review for feasibility</h3>
+  <p>The CTO checks:</p>
+  <ul>
+    <li>Engineering feasibility and dependencies</li>
+    <li>Platform cost (compute, infrastructure)</li>
+    <li>Signs off on the plan</li>
+  </ul>
+
+  <h3>Step 7: Publish the roadmap pack</h3>
+  <p>Once both approvals are in, n8n publishes to S3:</p>
+  <ul>
+    <li>Roadmap with every item linked to its data sources</li>
+    <li>Business case summary (impact numbers, effort, rationale)</li>
+    <li>Dashboard snapshot showing all source metrics</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Architecture and infrastructure</h2>
+
+  <div class="attribution">
+    <div class="tags">
+      <span class="tag source">AWS-based, mixed auth, self-hosted n8n</span>
+    </div>
+  </div>
+
+  <table>
+    <tr>
+      <th>Component</th>
+      <th>Purpose</th>
+      <th>Notes</th>
+    </tr>
+    <tr>
+      <td><strong>n8n (EC2 t3.medium)</strong></td>
+      <td>Orchestrates workflow steps, runs on a schedule</td>
+      <td>Private subnet, accessed via VPN or AWS Session Manager; costs ~$0.047/hour</td>
+    </tr>
+    <tr>
+      <td><strong>RDS PostgreSQL</strong></td>
+      <td>Stores workflow state, intermediate results, theme/scoring tables</td>
+      <td>Same VPC as n8n for low-latency access</td>
+    </tr>
+    <tr>
+      <td><strong>AWS Secrets Manager</strong></td>
+      <td>Stores API keys and database credentials</td>
+      <td>Rotated outside the workflow; n8n retrieves at runtime</td>
+    </tr>
+    <tr>
+      <td><strong>S3</strong></td>
+      <td>Publishes final roadmap pack</td>
+      <td>Read-only link shared with CTO</td>
+    </tr>
+  </table>
+
+  <h3>Data access and permissions</h3>
+  <p>Each source has a read-only n8n role, and access is least-privilege:</p>
+  <ul>
+    <li><strong>Salesforce:</strong> API key (Secrets Manager) for customer requests and revenue</li>
+    <li><strong>Zendesk:</strong> API key, read-only token (no write or delete)</li>
+    <li><strong>Amplitude:</strong> API key, event-level read access only</li>
+    <li><strong>Redshift:</strong> IAM role (no credentials in workflow)</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Cost and budget</h2>
+
+  <div class="attribution">
+    <div class="tags">
+      <span class="tag source">Sample values, quarterly cycle, Haiku 5.5 chosen for cost</span>
+    </div>
+  </div>
+
+  <table>
+    <tr>
+      <th>Category</th>
+      <th>50 items</th>
+      <th>200 items</th>
+      <th>500 items</th>
+    </tr>
+    <tr>
+      <td><strong>Model (Haiku 5.5)</strong></td>
+      <td>~$0.05</td>
+      <td>~$0.20</td>
+      <td>~$0.50</td>
+    </tr>
+    <tr>
+      <td><strong>Infrastructure (AWS)</strong></td>
+      <td>~$50</td>
+      <td>~$50</td>
+      <td>~$50</td>
+    </tr>
+    <tr>
+      <td><strong>Staff (approvals)</strong></td>
+      <td>~$200</td>
+      <td>~$300</td>
+      <td>~$400</td>
+    </tr>
+    <tr style="background: var(--fill); font-weight: 600;">
+      <td><strong>Total per cycle</strong></td>
+      <td>~$250</td>
+      <td>~$350</td>
+      <td>~$450</td>
+    </tr>
+  </table>
+
+  <p><strong>Model choice:</strong> Haiku 5.5 for drafting rationales (~38× cheaper than Opus 5.5 from RAG testing). Sonnet 5.5 available as fallback if Haiku quality is not acceptable.</p>
+  <p><strong>Token cap per cycle:</strong> 2M tokens (Haiku path) or 500k if fallback needed. If the cap is reached, the workflow stops and reports to ops.</p>
+</section>
+
+<section>
+  <h2>Risks and open questions</h2>
+  <div class="limits">
+    <ul>
+      <li>Session 7 scoring method not yet applied to this idea (needs validation)</li>
+      <li>Data quality of feature-request themes depends on input data consistency</li>
+      <li>Dashboard platform (Amplitude, Looker, custom) still to be chosen</li>
+      <li>Conflict resolution: who has final say when product owner and CTO disagree?</li>
+      <li>Theme clustering: should this be rule-based or AI-based? (affects reproducibility)</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="demo-note">
+    <p><strong>Fictional data:</strong> This design uses sample feature requests and cost numbers from a fictional company. All numbers and company names are invented for illustration.</p>
+    <p><strong>Built and designed only:</strong> This workflow is designed but not built. It would require infrastructure setup (n8n, RDS, IAM roles), API integrations, and testing before deployment. An optional prototype with real sample data can be built after the 8 Jan gate if there is capacity.</p>
+  </div>
+</section>
+
+</main>
+
+</body>
+</html>
