@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI use governance workflow — Design case study (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --text: #1A1D23;
+  --text2: #6B7280;
+  --accent: #0054CC;
+  --draft: #E8923D;
+  --approved: #1F8B63;
+  --error: #D92C20;
+  --border: #DDDEE1;
+  --fill: #F3F4F6;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--text);
+  background: #FFFFFF;
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 48px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.top a { color: var(--text2); }
+.top a:hover { color: var(--text); }
+
+main {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 48px 24px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+section, header { min-width: 0; }
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+p { margin: 0 0 12px; }
+
+.muted { color: var(--text2); }
+
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.chip {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: white;
+}
+
+.chip.case { background: var(--accent); }
+.chip.draft { background: var(--draft); color: var(--text); }
+
+.lede {
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 65ch;
+  margin-bottom: 24px;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 24px;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  font-size: 14px;
+}
+
+.meta-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.meta-value {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.attribution {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--draft);
+  border-radius: 8px;
+  background: white;
+  margin: 20px 0;
+}
+
+.tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--fill);
+  color: var(--text);
+}
+
+.tag.draft { background: var(--draft); color: var(--text); }
+.tag.source { background: var(--accent); color: white; }
+.tag.approved { background: var(--approved); color: white; }
+.tag.error { background: var(--error); color: white; }
+
+ul, ol {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+li { margin: 6px 0; }
+
+.decide {
+  background: var(--fill);
+  border-radius: 8px;
+  padding: 24px;
+  margin: 20px 0;
+  border: 1px solid var(--border);
+}
+
+.decide h3 { margin-top: 0; }
+.decide ul { margin-bottom: 0; }
+
+.limits ul {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 24px;
+  padding-left: 0;
+  list-style: none;
+}
+
+.limits li {
+  padding-left: 20px;
+  position: relative;
+  margin: 0;
+}
+
+.limits li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.note {
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 20px 0;
+  background: white;
+}
+
+.note strong { color: var(--accent); }
+
+.demo-note {
+  border: 1px solid var(--draft);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 20px 0;
+}
+
+.demo-note p {
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+
+.demo-note p:last-child { margin-bottom: 0; }
+
+.demo-note strong { color: var(--draft); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin: 20px 0;
+}
+
+th, td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+  border-bottom-color: var(--text2);
+}
+
+@media (max-width: 768px) {
+  .top { padding: 16px 24px; flex-direction: column; align-items: flex-start; }
+  main { padding: 32px 20px 56px; gap: 32px; }
+  h1 { font-size: 32px; }
+  .lede { font-size: 16px; }
+  .meta { grid-template-columns: 1fr; gap: 12px; }
+  .limits ul { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div>Orlee Gillis · AI workflows portfolio</div>
+  <a href="/">← Back to case studies</a>
+</div>
+
+<main>
+
+<header>
+  <div class="chips">
+    <span class="chip draft">DESIGN</span>
+  </div>
+  <h1>AI use governance workflow</h1>
+  <p class="lede">An n8n workflow that reviews AI use requests against governance rules, assigns a risk tier, routes to the right approver, and logs every decision. Governance rules come from ISO 42001 (AI management systems) and are aligned with legal requirements (EU AI Act, Israel Privacy Law). Hybrid approach: auto-approve low-risk requests, human review for medium/high-risk, auto-reject violations.</p>
+
+  <div class="meta">
+    <div>
+      <div class="meta-label">Status</div>
+      <div class="meta-value">Designed only</div>
+    </div>
+    <div>
+      <div class="meta-label">Stakeholder</div>
+      <div class="meta-value">Security/Compliance (governance, risk)</div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <h2>The problem</h2>
+  <p>Teams use AI tools without governance. No approval process, no risk check, no audit trail. Exposure:</p>
+  <ul>
+    <li><strong>Legal:</strong> EU AI Act fines up to €35M or 7% of global revenue; Israel Privacy Law expanded enforcement (August 2025)</li>
+    <li><strong>Data:</strong> PII leaks, sensitive financial or health data exposed</li>
+    <li><strong>Compliance:</strong> No documented oversight, no approval trail, no way to prove governance if audited</li>
+  </ul>
+  <p>The question: How does an organization review and approve AI use requests safely at scale (100–10,000 requests/month) without blocking innovation?</p>
+</section>
+
+<section>
+  <h2>What was designed</h2>
+  <p>A 5-step workflow that reviews AI use requests (what tool, what data, who uses it), calculates a risk tier, routes to the right approver, and logs the decision.</p>
+
+  <div class="attribution">
+    <div class="tags">
+      <span class="tag draft">Designed from ISO 42001</span>
+      <span class="tag source">Source: Session 9 threat model (T1–T17)</span>
+    </div>
+    <p style="margin: 0;"><strong>Why a workflow, not an agent:</strong> Every step is fixed. Risk is calculated by rules. The only decision is human judgment in the review step, and every approval is logged.</p>
+  </div>
+
+  <p><strong>Four risk tiers, four paths:</strong></p>
+  <ul>
+    <li><strong>Low risk:</strong> Approved use + public data only → Auto-approve (immediate)</li>
+    <li><strong>Medium risk:</strong> Conditional use or novel use with standard data → Compliance Officer review (24h SLA)</li>
+    <li><strong>High risk:</strong> High-risk category (employment, credit, law enforcement, etc.) OR sensitive data OR unproven model → Security + Compliance review (4h SLA)</li>
+    <li><strong>Blocked:</strong> Banned use or data privacy violation → Auto-reject (immediate)</li>
+  </ul>
+</section>
+
+<section>
+  <h2>How it works: 5 steps</h2>
+
+  <h3>Step 1: Intake</h3>
+  <p>A requester submits an AI use request via REST API or form with:</p>
+  <ul>
+    <li>Use case (what they want to do with AI)</li>
+    <li>Model choice (which LLM)</li>
+    <li>Data sources (what company data will be used)</li>
+    <li>Intended users (who will act on the result)</li>
+  </ul>
+  <p>The system validates all fields and looks up the model in the Approved LLM list and data sources in the Information classification system.</p>
+
+  <h3>Step 2: Assessment</h3>
+  <p>The system evaluates the request against governance rules:</p>
+  <ul>
+    <li><strong>High-risk category?</strong> (Employment decisions, credit assessment, law enforcement, etc.) → at least High risk</li>
+    <li><strong>Data sensitivity?</strong> (PII, sensitive financial, health data) → at least Medium risk</li>
+    <li><strong>Model proven?</strong> (Tested and known, or experimental/unknown) → affects risk tier</li>
+    <li><strong>Use case approved?</strong> (Approved, conditional, or banned) → determines minimum risk</li>
+  </ul>
+
+  <div class="decide">
+    <h3 style="margin-top: 0;">Example: Data analyst request</h3>
+    <p>Request: "Use Claude 3.5 Sonnet to summarize customer purchase trends for the quarterly business review."</p>
+    <ul>
+      <li>Model: Claude 3.5 Sonnet (approved ✓)</li>
+      <li>Data: Customer purchase history (PII + sensitive financial) → Medium or High</li>
+      <li>Use case: "Summarize trends" (conditional approval, needs Compliance review)</li>
+      <li><strong>Result:</strong> Medium risk → 24h Compliance Officer review</li>
+    </ul>
+  </div>
+
+  <h3>Step 3: Routing</h3>
+  <p>Based on risk tier, the request is routed:</p>
+  <ul>
+    <li><strong>Low:</strong> Auto-approved, logged immediately</li>
+    <li><strong>Medium:</strong> Assigned to Compliance Officer (24h SLA)</li>
+    <li><strong>High:</strong> Assigned to Security Lead + Compliance Officer (4h SLA)</li>
+    <li><strong>Blocked:</strong> Auto-rejected with reason, appeal process available</li>
+  </ul>
+
+  <h3>Step 4: Review</h3>
+  <p>For Medium and High risk, the assigned approver(s) review and decide:</p>
+  <ul>
+    <li><strong>Approve:</strong> Request is approved as-is</li>
+    <li><strong>Approve conditionally:</strong> Request approved with constraints (e.g., anonymize data first, audit logs required)</li>
+    <li><strong>Reject:</strong> Request is rejected; requester can appeal or modify and resubmit</li>
+  </ul>
+
+  <h3>Step 5: Audit and notify</h3>
+  <p>The decision is logged to an immutable audit table with:</p>
+  <ul>
+    <li>Request ID, decision, reasoning, approver name, timestamp</li>
+    <li>Requester is notified (approval, rejection, or conditional terms)</li>
+    <li>Monthly report generated showing approval rates, SLAs met, trends</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Data sources and access control</h2>
+
+  <div class="attribution">
+    <div class="tags">
+      <span class="tag source">Read-only access; no data leaves company infrastructure</span>
+    </div>
+  </div>
+
+  <table>
+    <tr>
+      <th>Data Source</th>
+      <th>What it provides</th>
+      <th>Access method</th>
+    </tr>
+    <tr>
+      <td><strong>Approved LLM list</strong></td>
+      <td>Vendor/model names, capability assessment (proven/tested/experimental/beta), known risks</td>
+      <td>Read-only database (RDS), cached daily</td>
+    </tr>
+    <tr>
+      <td><strong>Information classification system</strong></td>
+      <td>Company data tagged with sensitivity (PII, sensitive financial, proprietary, public)</td>
+      <td>Read-only; source of truth for data classification</td>
+    </tr>
+    <tr>
+      <td><strong>Company AI use policy</strong></td>
+      <td>Approved, conditional, and banned use cases</td>
+      <td>Read-only; version-controlled with audit trail</td>
+    </tr>
+    <tr>
+      <td><strong>User/team directory</strong></td>
+      <td>Maps requesters to teams and approvers to individuals</td>
+      <td>Read-only; synced from LDAP daily</td>
+    </tr>
+    <tr>
+      <td><strong>Audit log</strong></td>
+      <td>All governance decisions (approved/rejected/conditional) with rationale</td>
+      <td>Append-only; used for appeal review and trend analysis</td>
+    </tr>
+    <tr>
+      <td><strong>Threat model (Session 9)</strong></td>
+      <td>Governance rules (high-risk categories, data sensitivity, model capability criteria)</td>
+      <td>Read-only; linked, not copied</td>
+    </tr>
+  </table>
+
+  <p><strong>Security principle:</strong> No personal data or request content is sent to external services. Only request metadata is used for assessment. Data stays in company infrastructure (RDS, S3, LDAP). All access is logged (AWS CloudTrail, database audit logs).</p>
+</section>
+
+<section>
+  <h2>Why hybrid (not all-automated, not all-manual)</h2>
+
+  <table>
+    <tr>
+      <th>Approach</th>
+      <th>Speed</th>
+      <th>Safety</th>
+      <th>Scales?</th>
+      <th>Verdict</th>
+    </tr>
+    <tr>
+      <td><strong>All-automated</strong></td>
+      <td>Fast</td>
+      <td>Low (misses nuance)</td>
+      <td>Yes, but risky</td>
+      <td>❌ Too risky for high-risk cases</td>
+    </tr>
+    <tr>
+      <td><strong>All-manual</strong></td>
+      <td>Slow</td>
+      <td>High</td>
+      <td>No (bottleneck)</td>
+      <td>❌ Doesn't scale; approvers overwhelmed</td>
+    </tr>
+    <tr style="background: var(--fill); font-weight: 600;">
+      <td><strong>Hybrid (chosen)</strong></td>
+      <td>Medium</td>
+      <td>High</td>
+      <td>Yes</td>
+      <td>✓ Balances scale + safety + control</td>
+    </tr>
+  </table>
+
+  <p><strong>How hybrid works:</strong> Automation handles 70–80% (low-risk requests → auto-approve). Humans focus on the 20–30% that need judgment (medium/high risk). This satisfies ISO 42001 and EU AI Act requirements for documented human oversight on high-risk decisions, while keeping speed and scale.</p>
+</section>
+
+<section>
+  <h2>Risks and open questions</h2>
+  <div class="limits">
+    <ul>
+      <li>Data classification accuracy: depends on company data catalog quality</li>
+      <li>Conflict resolution: who has final say when approvers disagree?</li>
+      <li>Appeal process: how much detail must be shown to appellants vs. kept confidential?</li>
+      <li>Approved LLM list maintenance: frequency and decision criteria for adding/removing models</li>
+      <li>Latency for high-risk (4h SLA): what happens if no approver is available?</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="demo-note">
+    <p><strong>Fictional data:</strong> This design uses sample feature requests, risk scenarios, and approver names from a fictional company. All numbers and company names are invented for illustration.</p>
+    <p><strong>Built and designed only:</strong> This workflow is designed but not built. It would require infrastructure setup (n8n, RDS, IAM roles), integrations with LDAP/HR systems, and testing against real governance policies and legal requirements before deployment. An optional prototype can be built after the 8 Jan gate if there is capacity.</p>
+  </div>
+</section>
+
+</main>
+
+</body>
+</html>
