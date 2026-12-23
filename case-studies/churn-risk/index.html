@@ -489,6 +489,25 @@ section[id],div[id]{scroll-margin-top:24px}
 </section>
 
 </main>
+
+<footer style="border-top:1px solid var(--border);padding:48px 24px;max-width:880px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:32px;color:var(--text2);font-size:14px;">
+  <div>
+    <h3 style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--text);margin:0 0 12px;">Case Studies</h3>
+    <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;">
+      <li><a href="/" style="color:var(--text2);">← Back to all case studies</a></li>
+      <li><a href="/case-studies/quarterly-roadmap/" style="color:var(--text2);">Quarterly roadmap</a></li>
+      <li><a href="/case-studies/ai-governance/" style="color:var(--text2);">AI governance tool</a></li>
+    </ul>
+  </div>
+  <div>
+    <h3 style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--text);margin:0 0 12px;">About</h3>
+    <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;">
+      <li><a href="mailto:orleeyahalom@gmail.com" style="color:var(--text2);">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/orleegillis/" style="color:var(--text2);">LinkedIn</a></li>
+    </ul>
+  </div>
+</footer>
+
 <script>
 (()=>{const links=[...document.querySelectorAll('.toc ol a')];const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('on'));map.get(e.target.id)?.classList.add('on');}})},{rootMargin:'-20% 0px -70% 0px'});
