@@ -3,65 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Churn-risk sources animation</title>
+<title>Churn-risk workflow in n8n (animated thumbnail)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--fs-12:12px;--fs-16:16px;--bg:#FFFFFF;--surface:#FFFFFF;--muted:#F0F1F2;--border:#DDDEE1;--border2:#F0F1F2;--text:#292A2E;--text2:#505258;--source:#1868DB;--font:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
-[fill="#0F766E"]{fill:#1868DB}
-[fill="#B45309"]{fill:#9E4C00}
-[fill="#4A5568"]{fill:#505258}
-[fill="#101214"]{fill:#292A2E}
-[fill="#F7F8F9"]{fill:#F0F1F2}
+:root{--bg:#FFFFFF;--muted:#F0F1F2;--border:#DDDEE1;--text:#292A2E;--text2:#505258;--accent:#1868DB;--font:"IBM Plex Sans",system-ui,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);padding:12px;height:100%;overflow:hidden}
-html{height:100%;overflow:hidden}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.tile{background:var(--surface);border:1px solid var(--border2);border-radius:8px;padding:8px;min-height:120px;display:flex;flex-direction:column;gap:6px;transition:border-color .5s,background .5s,opacity .5s,transform .5s;opacity:.55;transform:scale(.97)}
-.tile.on{border-color:var(--source);background:var(--surface);opacity:1;transform:translateY(-2px);box-shadow:0 6px 16px rgba(24,104,219,.18)}
-.head{display:flex;align-items:center;gap:6px;font-size:var(--fs-12)}
-.logo{width:20px;height:20px;border-radius:4px;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
-.logo img{width:100%;height:100%;object-fit:contain}
-.logo[data-logo="gong"]{background:#3E0075}
-.logo[data-logo="delighted"]{background:#474645}
-.name{font-size:var(--fs-12);font-weight:600;flex:1}
-.ctx{font-size:11px;color:#FFFFFF;background:var(--text2);border-radius:999px;padding:2px 6px;white-space:nowrap;letter-spacing:.01em}
-.ctx.high{background:#AE2E24}
-.ctx.med{background:#9E4C00}
-.ctx.low{background:#5B7F24}
-.owner{display:none}
-.body{font-size:var(--fs-12);color:var(--text2);line-height:1.4}
-.box{background:var(--muted);border-radius:4px;padding:4px;font-size:11px}
-.bars{display:flex;align-items:flex-end;gap:4px;height:36px}
-.bars span{flex:1;background:var(--border);border-radius:2px;height:var(--h)}
-.note{font-size:11px;color:var(--text2)}
-.mark{background:rgba(24,104,219,.16);border-radius:2px;padding:0 2px}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);font-family:var(--font);color:var(--text)}
+/* Design canvas is 600 x 338 (16:9); the card scales it down. */
+.stage{position:relative;width:600px;height:338px;transform-origin:0 0}
+
+/* Source tiles (left column) */
+.src{position:absolute;left:12px;width:206px;height:44px;background:#fff;border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;gap:8px;padding:0 10px;opacity:.5;transition:opacity .4s,border-color .4s,box-shadow .4s}
+.src.on{opacity:1;border-color:var(--accent);box-shadow:0 4px 12px rgba(24,104,219,.18)}
+.src img{width:20px;height:20px;object-fit:contain;flex:none}
+.src .nm{font-size:16px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.src .tag{font-size:12px;font-weight:600;color:#fff;background:var(--text2);border-radius:999px;padding:2px 7px;white-space:nowrap}
+.src .tag.high{background:#AE2E24}
+.src .tag.med{background:#9E4C00}
+.src .tag.low{background:#5B7F24}
+
+/* Arrows */
+.arr{position:absolute;height:2px;background:var(--text2);opacity:.35;transition:opacity .4s}
+.arr.on{opacity:1}
+.arr::after{content:"";position:absolute;right:-1px;top:-4px;border-left:6px solid var(--text2);border-top:5px solid transparent;border-bottom:5px solid transparent}
+
+/* n8n: the dominant node */
+.n8n{position:absolute;left:248px;top:12px;width:186px;height:314px;background:var(--accent);border-radius:14px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;opacity:.55;transform:scale(.97);transition:opacity .4s,transform .4s,box-shadow .4s}
+.n8n.on{opacity:1;transform:scale(1);box-shadow:0 10px 26px rgba(24,104,219,.35)}
+.n8n .logo{width:84px;height:84px;border-radius:50%;background:#EA4B71;display:flex;align-items:center;justify-content:center}
+.n8n .logo img{width:60px;height:auto;object-fit:contain}
+.n8n .title{font-size:30px;font-weight:700;letter-spacing:-.01em}
+.n8n .sub{font-size:16px;text-align:center;line-height:1.3;opacity:.92}
+.n8n .score{margin-top:4px;width:100%;background:rgba(255,255,255,.22);border-radius:999px;height:10px;overflow:hidden}
+.n8n .score span{display:block;height:100%;width:0;background:#fff;border-radius:999px;transition:width .8s}
+.n8n.on .score span{width:82%}
+
+/* Output cards (right column) */
+.out{position:absolute;left:462px;width:126px;height:136px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;opacity:.5;transition:opacity .4s,border-color .4s,box-shadow .4s}
+.out.on{opacity:1;border-color:var(--accent);box-shadow:0 4px 12px rgba(24,104,219,.18)}
+.out .k{font-size:12px;font-weight:700;color:var(--text2);letter-spacing:.04em;text-transform:uppercase}
+.out .v{font-size:16px;font-weight:600;line-height:1.25}
+.out .d{font-size:13px;color:var(--text2);line-height:1.3}
+#draft{top:12px}
+#approve{top:188px;border-style:dashed}
+.arr-v{position:absolute;left:526px;width:2px;background:var(--text2);opacity:.35;transition:opacity .4s}
+.arr-v.on{opacity:1}
+.arr-v::after{content:"";position:absolute;left:-4px;bottom:-1px;border-top:6px solid var(--text2);border-left:5px solid transparent;border-right:5px solid transparent}
+
+@media (prefers-reduced-motion: reduce){
+  .src,.arr,.n8n,.out,.arr-v,.n8n .score span{transition:none}
+}
 </style>
 </head>
 <body>
-<div class="grid">
-  <div class="tile off" id="t0"><div class="head"><span class="logo" data-logo="jira"><img alt="Jira" src="logos/jira-symbol.png"></span><span class="name">Support tickets</span><span class="ctx high">Escalation</span></div><div class="body box">ACME-412 · Login fails</div></div>
-  <div class="tile off" id="t1"><div class="head"><span class="logo" data-logo="pendo"><img alt="Pendo" src="logos/pendo-symbol.png"></span><span class="name">Usage data</span><span class="ctx med">Logins</span></div><div class="bars"><span style="--h:90%"></span><span style="--h:70%"></span><span style="--h:45%"></span><span style="--h:20%"></span></div></div>
-  <div class="tile off" id="t2"><div class="head"><span class="logo" data-logo="salesforce"><img alt="Salesforce" src="logos/salesforce-symbol.svg"></span><span class="name">Renewal date</span><span class="ctx med">Renewal</span></div><div class="note">In 60 days</div></div>
-  <div class="tile off" id="t3"><div class="head"><span class="logo" data-logo="gong"><img alt="Gong" src="logos/gong-symbol.svg"></span><span class="name">Call notes</span><span class="ctx high">Unsatisfied</span></div><div class="box">"…evaluating <span class="mark">alternatives</span>…"</div></div>
-  <div class="tile off" id="t4"><div class="head"><span class="logo" data-logo="drive"><img alt="Drive" src="logos/google-drive.svg"></span><span class="name">Account plan</span><span class="ctx low">Contract</span></div><div class="note">Last edited March</div></div>
-  <div class="tile off" id="t5"><div class="head"><span class="logo" data-logo="delighted"><img alt="Delighted" src="logos/delighted-symbol.svg"></span><span class="name">NPS score</span><span class="ctx high">NPS</span></div><div class="note">NPS: 4 of 10</div></div>
+<div class="stage" id="stage">
+
+  <div class="src" id="s0"><img alt="Jira" src="logos/jira-symbol.png"><span class="nm">Tickets</span><span class="tag high">Escalation</span></div>
+  <div class="src" id="s1" style="top:62px"><img alt="Pendo" src="logos/pendo-symbol.png"><span class="nm">Usage</span><span class="tag med">Logins</span></div>
+  <div class="src" id="s2" style="top:112px"><img alt="Salesforce" src="logos/salesforce-symbol.svg"><span class="nm">Renewal</span><span class="tag med">Renewal</span></div>
+  <div class="src" id="s3" style="top:162px"><img alt="Gong" src="logos/gong-symbol.svg"><span class="nm">Call notes</span><span class="tag high">Unhappy</span></div>
+  <div class="src" id="s4" style="top:212px"><img alt="Google Drive" src="logos/google-drive.svg"><span class="nm">Account</span><span class="tag low">Contract</span></div>
+  <div class="src" id="s5" style="top:262px"><img alt="Delighted" src="logos/delighted-symbol.svg"><span class="nm">NPS score</span><span class="tag high">NPS 4</span></div>
+
+  <div class="arr" id="a0" style="left:222px;top:150px;width:22px"></div>
+
+  <div class="n8n" id="n8n">
+    <div class="logo"><img alt="n8n" src="logos/n8n-symbol.svg"></div>
+    <div class="title">n8n</div>
+    <div class="sub">Gathers six signals and scores churn risk</div>
+    <div class="score"><span></span></div>
+  </div>
+
+  <div class="arr" id="a1" style="left:434px;top:80px;width:28px"></div>
+  <div class="out" id="draft"><span class="k">Claude</span><span class="v">Drafts a brief</span><span class="d">Plain-language summary for the CSM</span></div>
+  <div class="arr-v" id="a2" style="top:148px;height:40px"></div>
+  <div class="out" id="approve"><span class="k">Person</span><span class="v">CSM approves</span><span class="d">Nothing is sent without a yes</span></div>
 </div>
+
 <script>
-let step = 0;
-const tiles = [0,1,2,3,4,5];
-function animate() {
-  tiles.forEach(i => document.getElementById('t'+i).classList.remove('on'));
-  if (step < tiles.length) {
-    document.getElementById('t'+step).classList.add('on');
-    step++;
-    setTimeout(animate, 300);
-  } else {
-    step = 0;
-    setTimeout(animate, 1500);
-  }
+const stage = document.getElementById('stage');
+function fit(){ const s = Math.min(window.innerWidth / 600, window.innerHeight / 338); stage.style.transform = 'scale(' + s + ')'; }
+fit(); window.addEventListener('resize', fit);
+
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const srcs = [0,1,2,3,4,5].map(i => document.getElementById('s' + i));
+const n8n = document.getElementById('n8n');
+const steps = [...srcs, document.getElementById('a0'), n8n, document.getElementById('a1'), document.getElementById('draft'), document.getElementById('a2'), document.getElementById('approve')];
+const arrows = ['a0','a1','a2'].map(id => document.getElementById(id));
+
+function showAll(){ srcs.forEach(e => e.classList.add('on')); n8n.classList.add('on'); arrows.forEach(a => a.classList.add('on')); document.getElementById('draft').classList.add('on'); document.getElementById('approve').classList.add('on'); }
+function reset(){ steps.forEach(e => e.classList.remove('on')); arrows.forEach(a => a.classList.remove('on')); }
+
+if (reduce) { showAll(); } else {
+  let i = 0;
+  (function tick(){
+    reset();
+    for (let k = 0; k < steps.length && k < i; k++) steps[k].classList.add('on');
+    if (i >= steps.length) { i = 0; setTimeout(tick, 1600); return; }
+    i++;
+    setTimeout(tick, 320);
+  })();
 }
-animate();
 </script>
 </body>
 </html>
