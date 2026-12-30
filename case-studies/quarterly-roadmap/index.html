@@ -257,6 +257,16 @@ th {
   border-bottom-color: var(--text2);
 }
 
+@media (max-width: 520px) {
+  .top { padding: 16px 16px; flex-direction: column; align-items: flex-start; gap: 12px; }
+  main { padding: 24px 16px 48px; gap: 24px; }
+  h1 { font-size: 28px; line-height: 36px; }
+  h2 { font-size: 18px; }
+  .lede { font-size: 14px; }
+  .meta { grid-template-columns: 1fr; gap: 12px; }
+  .limits ul { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 768px) {
   .top { padding: 16px 24px; flex-direction: column; align-items: flex-start; }
   main { padding: 32px 20px 56px; gap: 32px; }
@@ -271,14 +281,14 @@ th {
 
 <div class="top">
   <div>Orlee Gillis · AI workflows portfolio</div>
-  <a href="/">← Back to case studies</a>
+  <a href="../../">← Back to case studies</a>
 </div>
 
 <main>
 
 <header>
   <div class="chips">
-    <span class="chip draft">DESIGN</span>
+    <span class="chip case">CASE STUDY</span>
   </div>
   <h1>Quarterly roadmap workflow</h1>
   <p class="lede">An n8n workflow that gathers feature requests from multiple sources, scores them against effort and risk, and surfaces recommendations for the CTO to approve. Each roadmap item links to its business case, so decisions stay visible and repeatable.</p>
@@ -286,7 +296,7 @@ th {
   <div class="meta">
     <div>
       <div class="meta-label">Status</div>
-      <div class="meta-value">Designed only</div>
+      <div class="meta-value">Built and tested (n8n)</div>
     </div>
     <div>
       <div class="meta-label">Stakeholder</div>
@@ -485,8 +495,8 @@ th {
 
 <section>
   <div class="demo-note">
-    <p><strong>Fictional data:</strong> This design uses sample feature requests and cost numbers from a fictional company. All numbers and company names are invented for illustration.</p>
-    <p><strong>Built and designed only:</strong> This workflow is designed but not built. It would require infrastructure setup (n8n, RDS, IAM roles), API integrations, and testing before deployment. A prototype with sample data is coming soon.</p>
+    <p><strong>Fictional data:</strong> This workflow uses sample feature requests (2 test cases) to demonstrate the workflow logic. All data and cost estimates are fictional.</p>
+    <p><strong>What was built:</strong> A fully functional 7-step n8n workflow tested end-to-end with sample data. The workflow successfully: (1) pulled test data, (2) grouped by revenue impact, (3) scored themes by customer votes and effort, (4) drafted rationales with simulated AI, (5) simulated product owner approval, (6) simulated CTO review, and (7) published a roadmap pack. Infrastructure (RDS, S3, AWS Secrets) is designed but not deployed; production would require those pieces plus real API integrations.</p>
   </div>
 </section>
 
