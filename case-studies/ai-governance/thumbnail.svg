@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Preview of the AI use governance workflow design: five steps from intake to audit and notification">
+  <rect width="640" height="360" fill="#FFFFFF"/>
+  <rect x="24" y="22" width="232" height="22" rx="11" fill="#E8F0FD"/>
+  <text x="36" y="37" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#1868DB" letter-spacing="0.5">DESIGN PREVIEW</text>
+  <text x="24" y="72" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#292A2E">AI use governance workflow</text>
+  <text x="24" y="92" font-family="system-ui, sans-serif" font-size="13" fill="#505258">The plan, not the final result. Five steps, one human decision.</text>
+
+  <g font-family="system-ui, sans-serif" font-size="13" fill="#292A2E">
+    <rect x="24" y="150" width="104" height="92" rx="8" fill="#F0F1F2" stroke="#DDDEE1"/>
+    <text x="36" y="170" font-size="11" font-weight="700" fill="#505258">STEP 1</text>
+    <text x="36" y="192">Intake</text><text x="36" y="208">request</text>
+
+    <rect x="148" y="150" width="104" height="92" rx="8" fill="#F0F1F2" stroke="#DDDEE1"/>
+    <text x="160" y="170" font-size="11" font-weight="700" fill="#505258">STEP 2</text>
+    <text x="160" y="192">Risk</text><text x="160" y="208">assessment</text>
+
+    <rect x="272" y="150" width="104" height="92" rx="8" fill="#F0F1F2" stroke="#DDDEE1"/>
+    <text x="284" y="170" font-size="11" font-weight="700" fill="#505258">STEP 3</text>
+    <text x="284" y="192">Route to the</text><text x="284" y="208">right team</text>
+
+    <rect x="396" y="150" width="104" height="92" rx="8" fill="#FFFFFF" stroke="#1868DB" stroke-width="2"/>
+    <text x="408" y="170" font-size="11" font-weight="700" fill="#1868DB">STEP 4</text>
+    <text x="408" y="192">Human review</text><text x="408" y="208">and decides</text>
+
+    <rect x="520" y="150" width="96" height="92" rx="8" fill="#F0F1F2" stroke="#DDDEE1"/>
+    <text x="532" y="170" font-size="11" font-weight="700" fill="#505258">STEP 5</text>
+    <text x="532" y="192">Audit and</text><text x="532" y="208">notify</text>
+  </g>
+
+  <g fill="none" stroke="#505258" stroke-width="1.5">
+    <path d="M128 196 H148 M252 196 H272 M376 196 H396 M500 196 H520"/>
+  </g>
+
+  <text x="24" y="330" font-family="system-ui, sans-serif" font-size="12" fill="#505258">Demo data. Results and measured impact appear in the full case study.</text>
+</svg>
