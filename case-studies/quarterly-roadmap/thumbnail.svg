@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Preview of the quarterly roadmap workflow design: seven steps from data pull to published roadmap">
   <rect width="640" height="360" fill="#FFFFFF"/>
   <rect x="24" y="22" width="232" height="22" rx="11" fill="#E8F0FD"/>
-  <text x="36" y="37" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#1868DB" letter-spacing="0.5">DESIGN PREVIEW</text>
+  <text x="36" y="37" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#1868DB" letter-spacing="0.5">AI WORKFLOW PROTOTYPE</text>
   <text x="24" y="72" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#292A2E">Quarterly roadmap workflow</text>
   <text x="24" y="92" font-family="system-ui, sans-serif" font-size="13" fill="#505258">The plan, not the final result. Seven steps, two human approvals.</text>
 
