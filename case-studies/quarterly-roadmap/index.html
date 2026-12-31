@@ -32,6 +32,9 @@ a.chip:hover{color:#FFFFFF;text-decoration:underline}
 .lede{font-size:18px;line-height:28px;max-width:62ch}
 sup{line-height:0}
 .lede sup a{text-decoration:none;font-weight:600;padding:0 2px}
+.tmi{flex:none;width:20px;height:20px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;padding:2px;background:#FFFFFF;vertical-align:-2px;margin:0 4px}
+.tmi.pk{margin:0 4px 0 0}
+.tmi img{width:100%;height:100%;object-fit:contain;display:block}
 .updated{font-family:var(--mono);font-size:13px;margin:0}
 .intro{display:flex;flex-direction:column;gap:20px}
 .done{border-top:1px solid var(--border);padding-top:16px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:8px 24px}
@@ -78,7 +81,7 @@ th{font-size:12px;font-weight:600;color:var(--text2);border-bottom-color:var(--t
     <span class="chip demo">DEMO</span>
   </div>
   <h1>Quarterly roadmap workflow</h1>
-  <p class="lede">An n8n workflow that gathers feature requests from multiple sources, scores them against effort and risk, and surfaces recommendations for the CTO to approve. Each roadmap item links to its business case, so decisions stay visible and repeatable.</p>
+  <p class="lede">A weekly <span class="tmi pk" aria-hidden="true"><img src="logos/n8n-symbol.svg" alt=""></span>n8n workflow that gathers feature requests from multiple sources, scores them against effort and risk, and surfaces recommendations for the CTO to approve. Each roadmap item links to its business case, so decisions stay visible and repeatable.</p>
 
   <div class="done">
     <div>
