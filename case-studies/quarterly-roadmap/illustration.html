@@ -45,105 +45,128 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);pad
 .tm img{width:100%;height:100%;object-fit:contain}
 @media (max-width:640px){.grid{grid-template-columns:1fr 1fr}.embed body{padding:16px 14px 4px}}
 @media (prefers-reduced-motion:reduce){.tile,.msg{transition:none}}
+/* Timeline flow */
+header{margin-bottom:12px}
+.eyebrow{margin:0 0 8px;font-size:var(--fs-12);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--source)}
+h1{font-size:var(--fs-36);line-height:1.15;letter-spacing:-.01em;margin:0 0 4px}
+.sub{font-size:var(--fs-16);color:var(--text2);margin:0 0 20px}
+.flow{list-style:none;margin:0;padding:0;--rail:44px}
+.st{position:relative;display:grid;grid-template-columns:var(--rail) minmax(0,1fr);padding:0 0 28px;transition:opacity .5s}
+.st::before{content:"";position:absolute;left:calc(var(--rail)/2 - 1px);top:34px;bottom:2px;width:2px;background:var(--border);border-radius:1px}
+.st:last-child::before{display:none}
+.st.done::before{background:var(--source)}
+.no{width:28px;height:28px;margin-top:2px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;background:var(--muted);color:var(--text2);border:1px solid var(--border);position:relative;z-index:1;transition:background .4s,color .4s,border-color .4s}
+.st.done .no{background:var(--source);border-color:var(--source);color:#fff}
+.in h2{margin:0 0 8px;font-size:var(--fs-20);line-height:1.3;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--text)}
+.in p{margin:0 0 10px;font-size:var(--fs-16);line-height:1.5;color:var(--text2)}
+.in p:last-child{margin-bottom:0}
+.nodetag{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;padding:3px 8px 3px 4px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-family:var(--mono);font-size:12px;line-height:18px;color:var(--text)}
+.nodetag .tm{width:18px;height:18px;padding:2px;margin:0}
+.nodetag .nn{min-width:0;overflow-wrap:anywhere}
+.nodetag.code{border-color:var(--source);background:#F0F1F2}
+.brace{font-weight:600;color:var(--source)}
 </style>
 </head>
-<body class="embed">
+<body>
+<script>if (new URLSearchParams(location.search).has("embed")) document.documentElement.classList.add("embed");</script>
+<div class="wrap">
+<header>
+<p class="eyebrow">Workflow · Product & Engineering</p>
+<h1>Quarterly roadmap</h1>
+<p class="sub">Feature requests flow from three sources through scoring, drafting, and approvals to a ranked quarterly roadmap the CTO signs off on.</p>
+</header>
+<div class="bar"><div class="progress" id="progress"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i></div><button class="replay" id="replay" type="button" aria-label="Replay" hidden>↻</button></div>
 
-<main class="wrap">
+<ol class="flow">
 
-<div class="bar"><div class="progress"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i></div><button class="replay" title="Replay" onclick="location.reload()">↻</button></div>
-
-<section>
-  <div class="step"><span class="stepno">1</span>n8n gathers data from three sources</div>
-  <div class="grid">
-    <div class="tile on">
-      <div class="head">
-        <div class="logo"><img src="logos/salesforce-symbol.svg" alt="Salesforce"></div>
-        <div class="name">Salesforce</div>
-      </div>
-      <div class="body">CRM · customer names, revenue</div>
+<li class="st done" data-n="1"><span class="no">1</span><div class="in"><h2>n8n gathers data from three sources</h2><p class="nodetag"><span class="tm"><img src="logos/n8n-symbol.svg" alt="n8n"></span><span class="nn">n8n workflow · API client nodes</span></p>
+<div class="grid" style="margin-top:16px">
+  <div class="tile on">
+    <div class="head">
+      <div class="logo"><img src="logos/salesforce-symbol.svg" alt="Salesforce"></div>
+      <div class="name">Salesforce</div>
     </div>
-    <div class="tile on">
-      <div class="head">
-        <div class="logo"><img src="logos/zendesk-symbol.svg" alt="Zendesk"></div>
-        <div class="name">Zendesk</div>
-      </div>
-      <div class="body">Support · ticket volume and themes</div>
+    <div class="body">CRM · customer names, revenue</div>
+  </div>
+  <div class="tile on">
+    <div class="head">
+      <div class="logo"><img src="logos/zendesk-symbol.svg" alt="Zendesk"></div>
+      <div class="name">Zendesk</div>
     </div>
-    <div class="tile on">
-      <div class="head">
-        <div class="logo"><img src="logos/amplitude-symbol.svg" alt="Amplitude"></div>
-        <div class="name">Amplitude</div>
-      </div>
-      <div class="body">NPS · customer satisfaction scores</div>
+    <div class="body">Support · ticket volume and themes</div>
+  </div>
+  <div class="tile on">
+    <div class="head">
+      <div class="logo"><img src="logos/amplitude-symbol.svg" alt="Amplitude"></div>
+      <div class="name">Amplitude</div>
+    </div>
+    <div class="body">NPS · customer satisfaction scores</div>
+  </div>
+</div>
+</div></li>
+
+<li class="st done" data-n="2"><span class="no">2</span><div class="in"><h2>Group requests into themes</h2><p class="nodetag code"><span class="brace">{ }</span><span class="nn">Code node · JavaScript · clusters by feature category</span></p>
+<p style="margin:10px 0 0;font-size:var(--fs-16);color:var(--text2)">Rule-based clustering by feature category and customer segment. Output: table of themes with customer count per theme.</p>
+<p style="margin:10px 0 0;font-size:14px;color:var(--text2)"><strong>Example themes:</strong> "Mobile offline support", "Webhook reliability", "Cost dashboards"</p>
+</div></li>
+
+<li class="st done" data-n="3"><span class="no">3</span><div class="in"><h2>Score each theme with fixed rules</h2><p class="nodetag code"><span class="brace">{ }</span><span class="nn">Code node · JavaScript · applies scoring formula</span></p>
+<p style="margin:10px 0 0;font-size:var(--fs-16);color:var(--text2)"><strong>Score = (Customer Count + Revenue Impact + Strategic Alignment) ÷ Engineering Effort</strong></p>
+<p style="margin:10px 0 0;font-size:14px;color:var(--text2)">Output: Ranked list from highest to lowest value-to-effort ratio, no AI.</p>
+</div></li>
+
+<li class="st done" data-n="4"><span class="no">4</span><div class="in"><h2><span class="tm"><img src="logos/claude-symbol.svg" alt="Claude"></span>Claude drafts rationales for each item</h2><p class="nodetag"><span class="tm"><img src="logos/claude-symbol.svg" alt="Claude"></span><span class="nn">AI Agent node (Claude)</span></p>
+<p style="margin:10px 0 0;font-size:var(--fs-16);color:var(--text2)"><span class="tm"><img src="logos/claude-symbol.svg" alt="Claude"></span> drafts one short rationale per ranked item, linking to customer names and revenue figures. The rationale is marked "Drafted by AI" and must be approved before publication.</p>
+<div class="msg" style="margin-top:14px">
+  <div class="msg-top"><span class="tm"><img src="logos/claude-symbol.svg" alt="Claude"></span>Claude</div>
+  <div class="msg-body">
+    <div class="msg-av">C</div>
+    <div class="msg-content">
+      <div class="msg-h">Top 3 roadmap items</div>
+      <div class="msg-txt"><strong>1. Mobile dashboard:</strong> 5 customers asking, $200k revenue at risk, highest strategic priority. Effort: medium.</div>
+      <div class="msg-txt"><strong>2. API rate limits:</strong> 3 customers, $80k revenue, blocks integrations. Effort: low.</div>
+      <div class="msg-txt"><strong>3. Compliance audit:</strong> 2 customers, $50k revenue, security goal. Effort: high.</div>
     </div>
   </div>
-</section>
+</div>
+</div></li>
 
-<section>
-  <div class="step"><span class="stepno">2</span>Group requests into themes</div>
-  <p style="font-size:14px;color:var(--text2);margin:12px 0">Rule-based clustering by feature category and customer segment.</p>
-</section>
-
-<section>
-  <div class="step"><span class="stepno">3</span>Score each theme with fixed rules</div>
-  <p style="font-size:14px;color:var(--text2);margin:12px 0"><strong>Score = (Customer Count × Revenue Impact × Strategic Alignment) ÷ Engineering Effort</strong></p>
-  <p style="font-size:14px;color:var(--text2);margin:12px 0">Output: Ranked list from highest to lowest value-to-effort ratio.</p>
-</section>
-
-<section>
-  <div class="step"><span class="stepno">4</span><span class="tm"><img src="logos/claude-symbol.svg" alt="Claude"></span>Claude drafts rationales</div>
-  <div class="msg">
-    <div class="msg-top"><span style="display:inline-flex;align-items:center;gap:4px"><span class="tm"><img src="logos/claude-symbol.svg" alt="Claude"></span>Claude</span></div>
-    <div class="msg-body">
-      <div class="msg-av">C</div>
-      <div class="msg-content">
-        <div class="msg-h">Top 3 roadmap items</div>
-        <div class="msg-txt"><strong>1. Mobile dashboard:</strong> 5 customers asking, $200k revenue at risk, highest strategic priority.</div>
-        <div class="msg-txt"><strong>2. API rate limits:</strong> 3 customers, $80k revenue impact. Blocks integrations.</div>
-        <div class="msg-txt"><strong>3. Compliance audit:</strong> 2 customers, $50k revenue. Security goal.</div>
-      </div>
+<li class="st done" data-n="5"><span class="no">5</span><div class="in"><h2>Product owner approves ranking and rationales</h2><p style="margin:10px 0 0;font-size:var(--fs-16);color:var(--text2)">The product owner can accept, reorder, or reject each item and its rationale. Nothing is published without approval.</p>
+<div class="msg" style="margin-top:14px">
+  <div class="msg-top"><span class="tm"><img src="logos/salesforce-symbol.svg" alt="Salesforce"></span>Product Owner</div>
+  <div class="msg-body">
+    <div class="msg-av">PO</div>
+    <div class="msg-content">
+      <div class="msg-h">Approved with edits</div>
+      <div class="msg-txt">Mobile dashboard moved to Q2. API limits and compliance approved for Q1.</div>
     </div>
   </div>
-</section>
+</div>
+</div></li>
 
-<section>
-  <div class="step"><span class="stepno">5</span>Product owner approves</div>
-  <div class="msg">
-    <div class="msg-top"><span class="tm"><img src="logos/salesforce-symbol.svg" alt="Salesforce"></span>Product Owner</div>
-    <div class="msg-body">
-      <div class="msg-av">PO</div>
-      <div class="msg-content">
-        <div class="msg-h">Approved with edits</div>
-        <div class="msg-txt">Mobile dashboard moved to Q2. API limits and compliance approved for Q1.</div>
-      </div>
+<li class="st done" data-n="6"><span class="no">6</span><div class="in"><h2>CTO checks feasibility and signs off</h2><p style="margin:10px 0 0;font-size:var(--fs-16);color:var(--text2)">The CTO verifies that no items have blocking dependencies and that the sequencing makes technical sense. After CTO approval, the roadmap is ready to publish.</p>
+<div class="msg" style="margin-top:14px">
+  <div class="msg-top"><span class="tm"><img src="logos/aws-symbol.svg" alt="AWS"></span>CTO</div>
+  <div class="msg-body">
+    <div class="msg-av">CTO</div>
+    <div class="msg-content">
+      <div class="msg-h">Feasibility signed off</div>
+      <div class="msg-txt">All items have no blocking dependencies. Compliance work unblocks mobile dashboard for Q2.</div>
     </div>
   </div>
-</section>
+</div>
+</div></li>
 
-<section>
-  <div class="step"><span class="stepno">6</span>CTO checks feasibility</div>
-  <div class="msg">
-    <div class="msg-top"><span class="tm"><img src="logos/aws-symbol.svg" alt="AWS"></span>CTO</div>
-    <div class="msg-body">
-      <div class="msg-av">CTO</div>
-      <div class="msg-content">
-        <div class="msg-h">Feasibility signed off</div>
-        <div class="msg-txt">All items have no blocking dependencies. Compliance unblocks mobile work.</div>
-      </div>
-    </div>
-  </div>
-</section>
+<li class="st done" data-n="7"><span class="no">7</span><div class="in"><h2><span class="tm"><img src="logos/n8n-symbol.svg" alt="n8n"></span>Publish to S3</h2><p style="margin:10px 0 0;font-size:var(--fs-16);color:var(--text2)"><span class="tm"><img src="logos/n8n-symbol.svg" alt="n8n"></span> publishes the final roadmap pack: ranked items, full business cases, and dashboard snapshot with all source metrics. A read-only link is shared with the organization.</p>
+<div style="border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:12px;margin-top:14px;display:flex;align-items:center;gap:10px;font-size:14px">
+  <div style="flex:none;width:22px;height:22px;border-radius:4px;background:var(--approved);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px">✓</div>
+  <div><strong style="color:var(--text)">Quarterly roadmap published</strong><br><span style="font-size:12px;color:var(--text2)">3 items ranked with rationales, all approvals complete.</span></div>
+</div>
+</div></li>
 
-<section>
-  <div class="step"><span class="stepno">7</span>Publish to S3</div>
-  <div style="border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:14px;margin:16px 0;display:flex;align-items:center;gap:10px">
-    <div style="flex:none;width:24px;height:24px;border-radius:4px;background:var(--approved);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">✓</div>
-    <div><strong style="color:var(--text)">Quarterly roadmap published</strong><br><span style="font-size:14px;color:var(--text2)">3 items ranked, all approvals complete.</span></div>
-  </div>
-</section>
+</ol>
 
-</main>
+</div>
 
 <script>
 function animate() {
