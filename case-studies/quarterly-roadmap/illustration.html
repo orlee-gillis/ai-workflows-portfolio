@@ -3,97 +3,162 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quarterly roadmap: 7-step walkthrough</title>
+<title>Quarterly roadmap illustration (animated)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--text:#292A2E;--text2:#505258;--accent:#1868DB;--border:#DDDEE1;--fill:#F0F1F2;--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+:root{--fs-12:12px;--fs-16:16px;--fs-20:20px;--fs-28:28px;--fs-36:36px}
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--muted:#F0F1F2;--border:#DDDEE1;--text:#292A2E;--text2:#505258;--source:#1868DB;--warn:#9E4C00;--approved:#5B7F24;--error:#AE2E24;--font:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
 *{box-sizing:border-box}
-body{margin:0;font-family:var(--sans);color:var(--text);background:#FFFFFF;line-height:1.5;-webkit-text-size-adjust:100%}
-a{color:var(--accent)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;border-bottom:1px solid var(--border);font-size:14px;font-weight:600}
-main{max-width:900px;margin:0 auto;padding:40px 24px 72px;display:flex;flex-direction:column;gap:40px}
-h1{margin:0 0 8px;font-size:40px;font-weight:600;letter-spacing:-.01em}
-.lede{font-size:16px;color:var(--text2);margin:0 0 32px}
-.step-container{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-bottom:48px}
-.step-container:nth-child(even){direction:rtl}
-.step-container:nth-child(even)>*{direction:ltr}
-.step-visual{background:var(--fill);border:1px solid var(--border);border-radius:12px;padding:40px;min-height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
-.step-visual svg{width:100%;height:auto;max-height:200px;margin-bottom:16px}
-.step-number{font-size:48px;font-weight:700;color:var(--accent);margin-bottom:8px}
-.step-title{font-size:20px;font-weight:600;margin-bottom:12px}
-.step-desc{font-size:14px;color:var(--text2);line-height:1.6}
-.step-content h3{margin:0 0 12px;font-size:16px}
-.step-content p{margin:0 0 12px}
-.step-content ul{margin:0 0 12px;padding-left:20px}
-.step-content li{margin:6px 0}
-@media (max-width:768px){.step-container{grid-template-columns:1fr;gap:24px}.step-container:nth-child(even){direction:ltr}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);padding:24px;min-height:100vh}
+.wrap{max-width:880px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.tile{background:var(--surface);border:1px solid #E5E5E5;border-radius:12px;padding:14px;min-height:120px;display:flex;flex-direction:column;gap:10px;transition:border-color .5s,background .5s,opacity .5s,transform .5s,box-shadow .5s}
+.tile.off{background:var(--muted);color:var(--text2);opacity:.55;transform:scale(.97)}
+.tile.on{border-color:var(--source);background:var(--surface);opacity:1;transform:translateY(-3px);box-shadow:0 10px 24px rgba(24,104,219,.22);position:relative;z-index:2}
+.head{display:flex;align-items:center;gap:8px}
+.logo{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden;background:#fff;border:1px solid var(--border)}
+.logo img{width:100%;height:100%;object-fit:contain}
+.name{font-size:var(--fs-16);font-weight:700}
+.body{font-size:var(--fs-16);color:var(--text);line-height:1.4}
+.step{font-size:var(--fs-16);line-height:22px;font-weight:600;color:var(--text);background:var(--muted);border-left:3px solid var(--source);border-radius:0 8px 8px 0;padding:12px 14px;margin:20px 0;min-height:42px}
+.stepno{display:inline-block;font-size:var(--fs-16);font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--source);margin-right:8px}
+.msg{border:1px solid var(--border);border-radius:10px;background:var(--surface);overflow:hidden;box-shadow:0 1px 2px rgba(41,42,46,.06);margin:16px 0}
+.msg-top{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid #F0F1F2;background:var(--muted);font-size:12px;font-weight:600;color:var(--text2)}
+.msg-body{display:flex;gap:12px;padding:14px}
+.msg-av{flex:none;width:32px;height:32px;border-radius:6px;background:var(--source);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px}
+.msg-content{min-width:0;flex:1;display:flex;flex-direction:column;gap:6px}
+.msg-h{font-size:14px;font-weight:600;color:var(--text)}
+.msg-txt{font-size:14px;line-height:1.5;color:var(--text2)}
+.msg-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.msg-b{font-size:13px;font-weight:600;padding:5px 12px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);cursor:pointer}
+.msg-b.ap{border-color:var(--approved);color:var(--approved)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:12px;padding:10px 0;margin:8px 0}
+.progress{display:flex;gap:6px;flex:1}
+.progress i{flex:1;height:6px;border-radius:3px;background:var(--border)}
+.progress i.done{background:var(--source)}
+.replay{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--bg);color:var(--source);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;padding:0}
+.replay:hover{border-color:var(--source);background:var(--muted)}
+.embed body{padding:20px 20px 4px}
+.embed .bar{position:static;margin-top:0}
+.tm{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:4px;background:#fff;border:1px solid var(--border);vertical-align:middle;margin:0 2px;padding:2px;box-sizing:border-box}
+.tm img{width:100%;height:100%;object-fit:contain}
+@media (max-width:640px){.grid{grid-template-columns:1fr 1fr}.embed body{padding:16px 14px 4px}}
+@media (prefers-reduced-motion:reduce){.tile,.msg{transition:none}}
 </style>
 </head>
-<body>
+<body class="embed">
 
-<div class="top">
-  <div>Orlee Gillis · AI workflows portfolio</div>
-  <a href="./">← Back to case study</a>
-</div>
+<main class="wrap">
 
-<main>
+<div class="bar"><div class="progress"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i></div><button class="replay" title="Replay" onclick="location.reload()">↻</button></div>
 
-<header>
-  <h1>Quarterly roadmap: 7-step walkthrough</h1>
-  <p class="lede">How the workflow gathers data, scores priorities, and surfaces the quarterly roadmap to the CTO for approval.</p>
-</header>
+<section>
+  <div class="step"><span class="stepno">1</span>n8n gathers data from three sources</div>
+  <div class="grid">
+    <div class="tile on">
+      <div class="head">
+        <div class="logo"><img src="logos/salesforce-symbol.svg" alt="Salesforce"></div>
+        <div class="name">Salesforce</div>
+      </div>
+      <div class="body">CRM · customer names, revenue</div>
+    </div>
+    <div class="tile on">
+      <div class="head">
+        <div class="logo"><img src="logos/zendesk-symbol.svg" alt="Zendesk"></div>
+        <div class="name">Zendesk</div>
+      </div>
+      <div class="body">Support · ticket volume and themes</div>
+    </div>
+    <div class="tile on">
+      <div class="head">
+        <div class="logo"><img src="logos/amplitude-symbol.svg" alt="Amplitude"></div>
+        <div class="name">Amplitude</div>
+      </div>
+      <div class="body">NPS · customer satisfaction scores</div>
+    </div>
+  </div>
+</section>
 
-<div class="step-container">
-  <div class="step-visual">
-    <div class="step-number">1</div>
-    <div class="step-title">Pull data</div>
-    <div class="step-desc">Weekly schedule kicks off</div>
-  </div>
-  <div class="step-content">
-    <h3>Step 1: Pull data from sources</h3>
-    <p>n8n retrieves the week's feature requests from four channels:</p>
-    <ul>
-      <li><strong>Salesforce CRM</strong> → new customer requests + revenue</li>
-      <li><strong>Zendesk support</strong> → ticket volume + themes</li>
-      <li><strong>Amplitude feedback</strong> → NPS scores + sentiment</li>
-      <li><strong>Redshift warehouse</strong> → historical trends</li>
-    </ul>
-    <p>All retrieved with read-only API keys stored in AWS Secrets Manager.</p>
-  </div>
-</div>
+<section>
+  <div class="step"><span class="stepno">2</span>Group requests into themes</div>
+  <p style="font-size:14px;color:var(--text2);margin:12px 0">Rule-based clustering by feature category and customer segment.</p>
+</section>
 
-<div class="step-container">
-  <div class="step-visual">
-    <div class="step-number">2</div>
-    <div class="step-title">Group</div>
-    <div class="step-desc">Cluster requests into themes</div>
-  </div>
-  <div class="step-content">
-    <h3>Step 2: Group requests into themes</h3>
-    <p>Fixed rule-based grouping or AI clustering (decided based on data quality).</p>
-    <p><strong>Output:</strong> A table of themes with customer count per theme.</p>
-    <p>Example themes: "Mobile offline support", "Webhook reliability", "Cost dashboards"</p>
-  </div>
-</div>
+<section>
+  <div class="step"><span class="stepno">3</span>Score each theme with fixed rules</div>
+  <p style="font-size:14px;color:var(--text2);margin:12px 0"><strong>Score = (Customer Count × Revenue Impact × Strategic Alignment) ÷ Engineering Effort</strong></p>
+  <p style="font-size:14px;color:var(--text2);margin:12px 0">Output: Ranked list from highest to lowest value-to-effort ratio.</p>
+</section>
 
-<div class="step-container">
-  <div class="step-visual">
-    <div class="step-number">3</div>
-    <div class="step-title">Score</div>
-    <div class="step-desc">Value-to-effort ratio</div>
+<section>
+  <div class="step"><span class="stepno">4</span><span class="tm"><img src="logos/claude-symbol.svg" alt="Claude"></span>Claude drafts rationales</div>
+  <div class="msg">
+    <div class="msg-top"><span style="display:inline-flex;align-items:center;gap:4px"><span class="tm"><img src="logos/claude-symbol.svg" alt="Claude"></span>Claude</span></div>
+    <div class="msg-body">
+      <div class="msg-av">C</div>
+      <div class="msg-content">
+        <div class="msg-h">Top 3 roadmap items</div>
+        <div class="msg-txt"><strong>1. Mobile dashboard:</strong> 5 customers asking, $200k revenue at risk, highest strategic priority.</div>
+        <div class="msg-txt"><strong>2. API rate limits:</strong> 3 customers, $80k revenue impact. Blocks integrations.</div>
+        <div class="msg-txt"><strong>3. Compliance audit:</strong> 2 customers, $50k revenue. Security goal.</div>
+      </div>
+    </div>
   </div>
-  <div class="step-content">
-    <h3>Step 3: Score each theme</h3>
-    <p>Fixed scoring rule (from Session 7 method):</p>
-    <ul>
-      <li><strong>Value:</strong> customer count + revenue impact + strategic alignment</li>
-      <li><strong>Effort:</strong> engineering estimate (from previous sprints)</li>
-      <li><strong>Risk:</strong> dependency complexity + tech debt impact</li>
-    </ul>
-    <p><strong>Output:</strong> Ranked list from highest to lowest value-to-effort ratio.</p>
+</section>
+
+<section>
+  <div class="step"><span class="stepno">5</span>Product owner approves</div>
+  <div class="msg">
+    <div class="msg-top"><span class="tm"><img src="logos/salesforce-symbol.svg" alt="Salesforce"></span>Product Owner</div>
+    <div class="msg-body">
+      <div class="msg-av">PO</div>
+      <div class="msg-content">
+        <div class="msg-h">Approved with edits</div>
+        <div class="msg-txt">Mobile dashboard moved to Q2. API limits and compliance approved for Q1.</div>
+      </div>
+    </div>
   </div>
-</div>
+</section>
+
+<section>
+  <div class="step"><span class="stepno">6</span>CTO checks feasibility</div>
+  <div class="msg">
+    <div class="msg-top"><span class="tm"><img src="logos/aws-symbol.svg" alt="AWS"></span>CTO</div>
+    <div class="msg-body">
+      <div class="msg-av">CTO</div>
+      <div class="msg-content">
+        <div class="msg-h">Feasibility signed off</div>
+        <div class="msg-txt">All items have no blocking dependencies. Compliance unblocks mobile work.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="step"><span class="stepno">7</span>Publish to S3</div>
+  <div style="border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:14px;margin:16px 0;display:flex;align-items:center;gap:10px">
+    <div style="flex:none;width:24px;height:24px;border-radius:4px;background:var(--approved);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">✓</div>
+    <div><strong style="color:var(--text)">Quarterly roadmap published</strong><br><span style="font-size:14px;color:var(--text2)">3 items ranked, all approvals complete.</span></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+function animate() {
+  const tiles = document.querySelectorAll('.tile');
+  tiles.forEach((tile, i) => {
+    setTimeout(() => {
+      tile.classList.add('on');
+    }, i * 150);
+  });
+}
+window.addEventListener('load', animate);
+</script>
+
+</body>
+</html>
 
 <div class="step-container">
   <div class="step-visual">
