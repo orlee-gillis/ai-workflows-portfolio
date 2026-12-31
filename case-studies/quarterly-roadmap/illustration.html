@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quarterly roadmap: 7-step walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--text:#292A2E;--text2:#505258;--accent:#1868DB;--border:#DDDEE1;--fill:#F0F1F2;--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--text);background:#FFFFFF;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;border-bottom:1px solid var(--border);font-size:14px;font-weight:600}
+main{max-width:900px;margin:0 auto;padding:40px 24px 72px;display:flex;flex-direction:column;gap:40px}
+h1{margin:0 0 8px;font-size:40px;font-weight:600;letter-spacing:-.01em}
+.lede{font-size:16px;color:var(--text2);margin:0 0 32px}
+.step-container{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-bottom:48px}
+.step-container:nth-child(even){direction:rtl}
+.step-container:nth-child(even)>*{direction:ltr}
+.step-visual{background:var(--fill);border:1px solid var(--border);border-radius:12px;padding:40px;min-height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.step-visual svg{width:100%;height:auto;max-height:200px;margin-bottom:16px}
+.step-number{font-size:48px;font-weight:700;color:var(--accent);margin-bottom:8px}
+.step-title{font-size:20px;font-weight:600;margin-bottom:12px}
+.step-desc{font-size:14px;color:var(--text2);line-height:1.6}
+.step-content h3{margin:0 0 12px;font-size:16px}
+.step-content p{margin:0 0 12px}
+.step-content ul{margin:0 0 12px;padding-left:20px}
+.step-content li{margin:6px 0}
+@media (max-width:768px){.step-container{grid-template-columns:1fr;gap:24px}.step-container:nth-child(even){direction:ltr}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div>Orlee Gillis · AI workflows portfolio</div>
+  <a href="./">← Back to case study</a>
+</div>
+
+<main>
+
+<header>
+  <h1>Quarterly roadmap: 7-step walkthrough</h1>
+  <p class="lede">How the workflow gathers data, scores priorities, and surfaces the quarterly roadmap to the CTO for approval.</p>
+</header>
+
+<div class="step-container">
+  <div class="step-visual">
+    <div class="step-number">1</div>
+    <div class="step-title">Pull data</div>
+    <div class="step-desc">Weekly schedule kicks off</div>
+  </div>
+  <div class="step-content">
+    <h3>Step 1: Pull data from sources</h3>
+    <p>n8n retrieves the week's feature requests from four channels:</p>
+    <ul>
+      <li><strong>Salesforce CRM</strong> → new customer requests + revenue</li>
+      <li><strong>Zendesk support</strong> → ticket volume + themes</li>
+      <li><strong>Amplitude feedback</strong> → NPS scores + sentiment</li>
+      <li><strong>Redshift warehouse</strong> → historical trends</li>
+    </ul>
+    <p>All retrieved with read-only API keys stored in AWS Secrets Manager.</p>
+  </div>
+</div>
+
+<div class="step-container">
+  <div class="step-visual">
+    <div class="step-number">2</div>
+    <div class="step-title">Group</div>
+    <div class="step-desc">Cluster requests into themes</div>
+  </div>
+  <div class="step-content">
+    <h3>Step 2: Group requests into themes</h3>
+    <p>Fixed rule-based grouping or AI clustering (decided based on data quality).</p>
+    <p><strong>Output:</strong> A table of themes with customer count per theme.</p>
+    <p>Example themes: "Mobile offline support", "Webhook reliability", "Cost dashboards"</p>
+  </div>
+</div>
+
+<div class="step-container">
+  <div class="step-visual">
+    <div class="step-number">3</div>
+    <div class="step-title">Score</div>
+    <div class="step-desc">Value-to-effort ratio</div>
+  </div>
+  <div class="step-content">
+    <h3>Step 3: Score each theme</h3>
+    <p>Fixed scoring rule (from Session 7 method):</p>
+    <ul>
+      <li><strong>Value:</strong> customer count + revenue impact + strategic alignment</li>
+      <li><strong>Effort:</strong> engineering estimate (from previous sprints)</li>
+      <li><strong>Risk:</strong> dependency complexity + tech debt impact</li>
+    </ul>
+    <p><strong>Output:</strong> Ranked list from highest to lowest value-to-effort ratio.</p>
+  </div>
+</div>
+
+<div class="step-container">
+  <div class="step-visual">
+    <div class="step-number">4</div>
+    <div class="step-title">AI Draft</div>
+    <div class="step-desc">Claude writes rationale</div>
+  </div>
+  <div class="step-content">
+    <h3>Step 4: Draft rationale (AI)</h3>
+    <p><strong>Where AI enters:</strong> Claude Haiku 5.5 drafts plain-language justification for each ranked item, drawing on the linked data (customer names, revenue, strategic notes).</p>
+    <p><strong>Guardrail:</strong> Every draft is marked "Drafted by AI". A person always reviews and can reject it.</p>
+    <p>Example output: "Mobile offline support ranks #1 (8.2 value/effort). 12 customers requested it, including our largest contract worth $500k/yr. 3-week sprint estimate. Tech debt: minimal."</p>
+  </div>
+</div>
+
+<div class="step-container">
+  <div class="step-visual">
+    <div class="step-number">5</div>
+    <div class="step-title">PO Review</div>
+    <div class="step-desc">Product owner approves</div>
+  </div>
+  <div class="step-content">
+    <h3>Step 5: Product owner review and approval</h3>
+    <p>The product owner can:</p>
+    <ul>
+      <li>Accept or reject the ranking</li>
+      <li>Reorder items or cut ones from the roadmap</li>
+      <li>Reject AI rationales and have them redrafted or rewritten</li>
+    </ul>
+    <p><strong>Signal:</strong> When PO approves, n8n moves the roadmap to the next stage.</p>
+  </div>
+</div>
+
+<div class="step-container">
+  <div class="step-visual">
+    <div class="step-number">6</div>
+    <div class="step-title">CTO Review</div>
+    <div class="step-desc">Engineering feasibility check</div>
+  </div>
+  <div class="step-content">
+    <h3>Step 6: CTO review for feasibility</h3>
+    <p>The CTO checks:</p>
+    <ul>
+      <li>Engineering feasibility and dependencies</li>
+      <li>Platform cost (compute, infrastructure)</li>
+      <li>Signs off on the plan</li>
+    </ul>
+    <p><strong>Signal:</strong> When CTO approves, the roadmap is ready to publish.</p>
+  </div>
+</div>
+
+<div class="step-container">
+  <div class="step-visual">
+    <div class="step-number">7</div>
+    <div class="step-title">Publish</div>
+    <div class="step-desc">S3 roadmap pack</div>
+  </div>
+  <div class="step-content">
+    <h3>Step 7: Publish the roadmap pack</h3>
+    <p>Once both approvals are in, n8n publishes to S3:</p>
+    <ul>
+      <li>Roadmap with every item linked to its data sources</li>
+      <li>Business case summary (impact numbers, effort, rationale)</li>
+      <li>Dashboard snapshot showing all source metrics</li>
+    </ul>
+    <p><strong>Output:</strong> Read-only link shared with CTO. Roadmap is repeatable: same data, same scoring rules, same answer every quarter.</p>
+  </div>
+</div>
+
+</main>
+
+</body>
+</html>
