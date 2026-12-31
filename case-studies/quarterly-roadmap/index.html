@@ -38,10 +38,10 @@ sup{line-height:0}
 .updated{font-family:var(--mono);font-size:13px;margin:0}
 .intro{display:flex;flex-direction:column;gap:20px}
 .done{border-top:1px solid var(--border);padding-top:16px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:8px 24px;margin-top:12px}
-.done h2{font-size:13px;line-height:24px;font-family:var(--mono);font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin:0}
+.done h2{font-size:13px;line-height:24px;font-family:var(--mono);font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin:0;grid-column:1}
 .done p{margin:0;font-size:17px;line-height:26px}
 .done p strong{color:var(--text);font-weight:600}
-.done ul{list-style:none;padding:0;margin:0}
+.done ul{list-style:none;padding:0;margin:0;grid-column:2}
 .done li{margin:0 0 6px;font-size:15px;line-height:24px;padding-left:0}
 .done li:last-child{margin-bottom:0}
 .tools{list-style:none;padding:0;margin:8px 0 10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
@@ -90,16 +90,14 @@ th{font-size:12px;font-weight:600;color:var(--text2);border-bottom-color:var(--t
   <p class="muted updated"><strong>Work in progress.</strong> Last updated 30 Dec 2026. The workflow ran on invented data; the live API integrations are not built yet.</p>
 
   <div class="done">
-    <div>
-      <h2>The workflow in brief</h2>
-      <ul>
-        <li><strong>The problem:</strong> feature requests arrive through six tools, so the team usually has no single view of which customers asked for what. Prioritisation is manual, often based on who spoke up loudest.</li>
-        <li><strong>What the workflow does:</strong> each week it gathers requests from <span class="tmi pk" aria-hidden="true"><img src="logos/salesforce-symbol.svg" alt=""></span>Salesforce, <span class="tmi pk" aria-hidden="true"><img src="logos/zendesk-symbol.svg" alt=""></span>Zendesk, and <span class="tmi pk" aria-hidden="true"><img src="logos/amplitude-symbol.svg" alt=""></span>Amplitude, groups them by theme, scores them on value and effort, and drafts a rationale for each ranked item.</li>
-        <li><strong>Who decides:</strong> the product owner approves, edits or rejects every ranking and rationale. The CTO checks feasibility and signs off. The workflow never publishes anything on its own.</li>
-        <li><strong>What is proven so far:</strong> the workflow ran end-to-end on invented data; the scoring rules are fixed and reproducible. <span class="tmi pk" aria-hidden="true"><img src="logos/claude-symbol.svg" alt=""></span>Claude drafted rationales for all 7 test items. Nothing has yet run on live customer data.</li>
-        <li><strong>What is still to do:</strong> connect the live data sources, test on real requests, measure the model's cost at real volume, and confirm the scoring rules match the product strategy.</li>
-      </ul>
-    </div>
+    <h2>The workflow in brief</h2>
+    <ul>
+      <li><strong>The problem:</strong> feature requests arrive through six tools, so the team usually has no single view of which customers asked for what. Prioritisation is manual, often based on who spoke up loudest.</li>
+      <li><strong>What the workflow does:</strong> each week it gathers requests from <span class="tmi pk" aria-hidden="true"><img src="logos/salesforce-symbol.svg" alt=""></span>Salesforce, <span class="tmi pk" aria-hidden="true"><img src="logos/zendesk-symbol.svg" alt=""></span>Zendesk, and <span class="tmi pk" aria-hidden="true"><img src="logos/amplitude-symbol.svg" alt=""></span>Amplitude, groups them by theme, scores them on value and effort, and drafts a rationale for each ranked item.</li>
+      <li><strong>Who decides:</strong> the product owner approves, edits or rejects every ranking and rationale. The CTO checks feasibility and signs off. The workflow never publishes anything on its own.</li>
+      <li><strong>What is proven so far:</strong> the workflow ran end-to-end on invented data; the scoring rules are fixed and reproducible. <span class="tmi pk" aria-hidden="true"><img src="logos/claude-symbol.svg" alt=""></span>Claude drafted rationales for all 7 test items. Nothing has yet run on live customer data.</li>
+      <li><strong>What is still to do:</strong> connect the live data sources, test on real requests, measure the model's cost at real volume, and confirm the scoring rules match the product strategy.</li>
+    </ul>
   </div>
 </header>
 
