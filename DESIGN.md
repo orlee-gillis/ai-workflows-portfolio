@@ -1,6 +1,6 @@
 # DESIGN.md
 
-How the AI workflows portfolio looks and why. Read this before you add or change a page. The values live in [`design-system/tokens.css`](design-system/tokens.css) and the examples in [`design-system/preview/`](design-system/preview/). This file explains the rules behind them.
+How the AI workflows portfolio looks and why. Read this before you add or change a page. This file explains the design rules and colour values used across the site. For the full design system documentation (including tokens and component previews), see the [`docs-as-code` repository](https://github.com/orlee-gillis/docs-as-code).
 
 Last updated 2026-12-06. The values were collected on 2026-12-02 from the pages as they are. The pages still carry their own copies of the values, so if a page and `tokens.css` disagree, fix the page.
 
@@ -57,7 +57,7 @@ Five rules that every page follows. They are the part of this system that is spe
 
 ### Components that carry these rules
 
-Examples are in `design-system/preview/components.html`.
+These components implement the five rules above and are used consistently across all case studies.
 
 | Component | Used for | Rule it carries |
 |---|---|---|
